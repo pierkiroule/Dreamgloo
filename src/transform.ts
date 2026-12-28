@@ -1,3 +1,4 @@
+import {rebaseLoops} from './loops.ts';
 import {bounds,uid,type Instance,type Point,type Project} from './engine.ts';
 export type Box={x:number;y:number;w:number;h:number};
 const radians=(r:number)=>r*Math.PI/180;
@@ -60,11 +61,12 @@ export function rasterFrame(b:Box,maxPixels=1200):RasterFrame{
 export const sourcePoint=(f:RasterFrame,p:Point):Point=>({x:f.x+p.x*f.units,y:f.y+p.y*f.units});
 export const rasterPoint=(f:RasterFrame,p:Point):Point=>({x:(p.x-f.x)/f.units,y:(p.y-f.y)/f.units});
 export function expandSymbolInstance(p:Project,parent:Instance):Instance[]|null{
- const s=p.symbols.find(s=>s.id===parent.ref);if(!s)return null;
+ const s=p.symbols.find(s=>s.id===parent.ref);if(!s||parent.loops?.length)return null;
  const offset=s.crop?center(bounds(s.crop)):{x:0,y:0};
  const handedness=(parent.flipX?-1:1)*(parent.flipY?-1:1);
  return s.children.map(n=>{const pos=mapPoint(parent,{x:n.x-offset.x,y:n.y-offset.y});
-  return {...n,id:uid(),...pos,scale:parent.scale*n.scale,rotation:parent.rotation+handedness*n.rotation,opacity:parent.opacity*n.opacity,depth:parent.depth,flipX:!!parent.flipX!==!!n.flipX,flipY:!!parent.flipY!==!!n.flipY};
+  const vector=(v:Point)=>{const a=mapPoint(parent,v);return {x:a.x-parent.x,y:a.y-parent.y}};
+  return {...n,id:uid(),...pos,loops:rebaseLoops(n.loops,vector,handedness),scale:parent.scale*n.scale,rotation:parent.rotation+handedness*n.rotation,opacity:parent.opacity*n.opacity,depth:parent.depth,flipX:!!parent.flipX!==!!n.flipX,flipY:!!parent.flipY!==!!n.flipY};
  });
 }
 export function decomposeSelection(p:Project,ids:string[]){

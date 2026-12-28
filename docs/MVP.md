@@ -4,3 +4,5 @@ P1 : Cutter avancé (Bézier, pinceau, gomme, contour), gestes multipoints (V0.3
 P2 : Stage Three.js véritable 2,5D, portails, animation par démonstration, timelines locales et pouvoirs.
 P3 : caméra, audioréactivité, export vidéo Mediabunny, moteur procédural fondé sur la collection locale.
 Aucun détourage automatique en lot ni IA, aucun corpus massif, aucun LLM Wiki obligatoire. Interface accessible aux enfants : validation utilisateur nécessaire.
+
+V0.7 : premier looper visuel (voir [Visual Loop Machine](VISUAL_LOOP_MACHINE.md)) : gestes de déplacement, oscillateurs, horloge maître, cycles imbriqués et synchronisés, stockage local. Caméra et exports animés restent à construire.
