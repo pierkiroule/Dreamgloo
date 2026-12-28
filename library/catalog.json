@@ -1,0 +1,1552 @@
+[
+  {
+    "recordId": "cma-102149",
+    "sourceTitle": "Pliers",
+    "sourceUrl": "https://clevelandart.org/art/1920.81",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1920.81/1920.81_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Pince",
+      "en": "Pliers"
+    },
+    "category": "tools",
+    "tags": [
+      "pliers",
+      "tools",
+      "vintage",
+      "Tools and Equipment"
+    ],
+    "width": 190,
+    "height": 647,
+    "id": "pliers-cma-102149",
+    "image": "fragments/pliers-cma-102149.webp",
+    "thumbnail": "thumbnails/pliers-cma-102149.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-105541",
+    "sourceTitle": "Black-Figure Amphora (Type B; Storage Vessel): Men and Horses",
+    "sourceUrl": "https://clevelandart.org/art/1923.645",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1923.645/1923.645_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Amphore",
+      "en": "Amphora"
+    },
+    "category": "curiosities",
+    "tags": [
+      "amphora",
+      "curiosities",
+      "vintage",
+      "Ceramic"
+    ],
+    "width": 415,
+    "height": 645,
+    "id": "amphora-cma-105541",
+    "image": "fragments/amphora-cma-105541.webp",
+    "thumbnail": "thumbnails/amphora-cma-105541.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-118475",
+    "sourceTitle": "Pendant",
+    "sourceUrl": "https://clevelandart.org/art/1939.509",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1939.509/1939.509_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Pendentif ailé",
+      "en": "Winged pendant"
+    },
+    "category": "curiosities",
+    "tags": [
+      "pendant",
+      "curiosities",
+      "vintage",
+      "Metalwork"
+    ],
+    "width": 404,
+    "height": 638,
+    "id": "winged-pendant-cma-118475",
+    "image": "fragments/winged-pendant-cma-118475.webp",
+    "thumbnail": "thumbnails/winged-pendant-cma-118475.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-119321",
+    "sourceTitle": "Sugar Scissors",
+    "sourceUrl": "https://clevelandart.org/art/1940.223",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1940.223/1940.223_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Jacob Hurd (American, 1702–1758)",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Ciseaux",
+      "en": "Scissors"
+    },
+    "category": "tools",
+    "tags": [
+      "scissors",
+      "tools",
+      "vintage",
+      "Silver"
+    ],
+    "width": 712,
+    "height": 255,
+    "id": "scissors-cma-119321",
+    "image": "fragments/scissors-cma-119321.webp",
+    "thumbnail": "thumbnails/scissors-cma-119321.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-119326",
+    "sourceTitle": "Teapot",
+    "sourceUrl": "https://clevelandart.org/art/1940.228",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1940.228/1940.228_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Nathaniel Hurd (American, 1730–1778)",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Théière",
+      "en": "Teapot"
+    },
+    "category": "curiosities",
+    "tags": [
+      "teapot",
+      "curiosities",
+      "vintage",
+      "Silver"
+    ],
+    "width": 646,
+    "height": 380,
+    "id": "teapot-cma-119326",
+    "image": "fragments/teapot-cma-119326.webp",
+    "thumbnail": "thumbnails/teapot-cma-119326.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-120821",
+    "sourceTitle": "Aeneas in the Underworld, Design for a Fan",
+    "sourceUrl": "https://clevelandart.org/art/1941.547",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1941.547/1941.547_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "François Boucher (French, 1703–1770)",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Éventail peint",
+      "en": "Painted fan"
+    },
+    "category": "curiosities",
+    "tags": [
+      "fan",
+      "curiosities",
+      "vintage",
+      "Drawing"
+    ],
+    "width": 984,
+    "height": 500,
+    "id": "painted-fan-cma-120821",
+    "image": "fragments/painted-fan-cma-120821.webp",
+    "thumbnail": "thumbnails/painted-fan-cma-120821.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-122512",
+    "sourceTitle": "Cat",
+    "sourceUrl": "https://clevelandart.org/art/1942.776",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1942.776/1942.776_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Chat",
+      "en": "Cat"
+    },
+    "category": "animals",
+    "tags": [
+      "cat",
+      "animals",
+      "vintage",
+      "Sculpture"
+    ],
+    "width": 354,
+    "height": 591,
+    "id": "cat-cma-122512",
+    "image": "fragments/cat-cma-122512.webp",
+    "thumbnail": "thumbnails/cat-cma-122512.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-124065",
+    "sourceTitle": "Ring",
+    "sourceUrl": "https://clevelandart.org/art/1944.69",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1944.69/1944.69_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Bague émeraude",
+      "en": "Emerald ring"
+    },
+    "category": "curiosities",
+    "tags": [
+      "ring",
+      "curiosities",
+      "vintage",
+      "Jewelry"
+    ],
+    "width": 438,
+    "height": 334,
+    "id": "emerald-ring-cma-124065",
+    "image": "fragments/emerald-ring-cma-124065.webp",
+    "thumbnail": "thumbnails/emerald-ring-cma-124065.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-126090",
+    "sourceTitle": "Head for a Feline Incense Burner",
+    "sourceUrl": "https://clevelandart.org/art/1948.308.b",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1948.308.b/1948.308.b_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Tête féline",
+      "en": "Feline head"
+    },
+    "category": "animals",
+    "tags": [
+      "incense burner",
+      "curiosities",
+      "vintage",
+      "Metalwork"
+    ],
+    "width": 371,
+    "height": 646,
+    "id": "feline-head-cma-126090",
+    "image": "fragments/feline-head-cma-126090.webp",
+    "thumbnail": "thumbnails/feline-head-cma-126090.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-126239",
+    "sourceTitle": "Bird-shaped Vessel",
+    "sourceUrl": "https://clevelandart.org/art/1948.458",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1948.458/1948.458_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Oiseau",
+      "en": "Bird"
+    },
+    "category": "animals",
+    "tags": [
+      "bird",
+      "animals",
+      "vintage",
+      "Metalwork"
+    ],
+    "width": 556,
+    "height": 703,
+    "id": "bird-cma-126239",
+    "image": "fragments/bird-cma-126239.webp",
+    "thumbnail": "thumbnails/bird-cma-126239.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-127704",
+    "sourceTitle": "Owl ",
+    "sourceUrl": "https://clevelandart.org/art/1950.370",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1950.370/1950.370_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Hibou",
+      "en": "Owl"
+    },
+    "category": "animals",
+    "tags": [
+      "owl",
+      "animals",
+      "vintage",
+      "Ceramic"
+    ],
+    "width": 523,
+    "height": 798,
+    "id": "owl-cma-127704",
+    "image": "fragments/owl-cma-127704.webp",
+    "thumbnail": "thumbnails/owl-cma-127704.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-128945",
+    "sourceTitle": "Figurine",
+    "sourceUrl": "https://clevelandart.org/art/1951.536",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1951.536/1951.536_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Figurine drapée",
+      "en": "Draped figure"
+    },
+    "category": "anatomy",
+    "tags": [
+      "figurine",
+      "curiosities",
+      "vintage",
+      "Sculpture"
+    ],
+    "width": 292,
+    "height": 650,
+    "id": "draped-figure-cma-128945",
+    "image": "fragments/draped-figure-cma-128945.webp",
+    "thumbnail": "thumbnails/draped-figure-cma-128945.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-130944",
+    "sourceTitle": "Scissors Case (Etui)",
+    "sourceUrl": "https://clevelandart.org/art/1953.632",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1953.632/1953.632_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Étui à ciseaux",
+      "en": "Scissors case"
+    },
+    "category": "tools",
+    "tags": [
+      "scissors",
+      "tools",
+      "vintage",
+      "Silver"
+    ],
+    "width": 312,
+    "height": 577,
+    "id": "scissors-case-cma-130944",
+    "image": "fragments/scissors-case-cma-130944.webp",
+    "thumbnail": "thumbnails/scissors-case-cma-130944.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-135162",
+    "sourceTitle": "Ear Spool",
+    "sourceUrl": "https://clevelandart.org/art/1958.191.a",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1958.191.a/1958.191.a_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Ornement d'oreille",
+      "en": "Ear ornament"
+    },
+    "category": "anatomy",
+    "tags": [
+      "ear",
+      "anatomy",
+      "vintage",
+      "Metalwork"
+    ],
+    "width": 649,
+    "height": 652,
+    "id": "ear-ornament-cma-135162",
+    "image": "fragments/ear-ornament-cma-135162.webp",
+    "thumbnail": "thumbnails/ear-ornament-cma-135162.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-136836",
+    "sourceTitle": "Eye",
+    "sourceUrl": "https://clevelandart.org/art/1961.327",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1961.327/1961.327_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Œil",
+      "en": "Eye"
+    },
+    "category": "anatomy",
+    "tags": [
+      "eye",
+      "anatomy",
+      "vintage",
+      "Portrait Miniature"
+    ],
+    "width": 628,
+    "height": 482,
+    "id": "eye-cma-136836",
+    "image": "fragments/eye-cma-136836.webp",
+    "thumbnail": "thumbnails/eye-cma-136836.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-140480",
+    "sourceTitle": "Spoon with Saint Paul as an Athlete",
+    "sourceUrl": "https://clevelandart.org/art/1964.39",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1964.39/1964.39_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Cuillère ancienne",
+      "en": "Antique spoon"
+    },
+    "category": "tools",
+    "tags": [
+      "spoon",
+      "curiosities",
+      "vintage",
+      "Metalwork"
+    ],
+    "width": 349,
+    "height": 762,
+    "id": "antique-spoon-cma-140480",
+    "image": "fragments/antique-spoon-cma-140480.webp",
+    "thumbnail": "thumbnails/antique-spoon-cma-140480.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-141163",
+    "sourceTitle": "Watch",
+    "sourceUrl": "https://clevelandart.org/art/1964.416",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1964.416/1964.416_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "John Ray (British); James Montague (British); Just and Son (British)",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Montre",
+      "en": "Watch"
+    },
+    "category": "instruments",
+    "tags": [
+      "watch",
+      "instruments",
+      "vintage",
+      "Jewelry"
+    ],
+    "width": 491,
+    "height": 650,
+    "id": "watch-cma-141163",
+    "image": "fragments/watch-cma-141163.webp",
+    "thumbnail": "thumbnails/watch-cma-141163.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-142441",
+    "sourceTitle": "Jug",
+    "sourceUrl": "https://clevelandart.org/art/1966.22",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1966.22/1966.22_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Cruche dorée",
+      "en": "Golden jug"
+    },
+    "category": "curiosities",
+    "tags": [
+      "jug",
+      "curiosities",
+      "vintage",
+      "Metalwork"
+    ],
+    "width": 588,
+    "height": 644,
+    "id": "golden-jug-cma-142441",
+    "image": "fragments/golden-jug-cma-142441.webp",
+    "thumbnail": "thumbnails/golden-jug-cma-142441.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-142773",
+    "sourceTitle": "Kremlin Tower Clock",
+    "sourceUrl": "https://clevelandart.org/art/1966.477",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1966.477/1966.477_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "House of Fabergé (Russian, 1842–1918)",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Horloge tour",
+      "en": "Tower clock"
+    },
+    "category": "instruments",
+    "tags": [
+      "clock",
+      "instruments",
+      "vintage",
+      "Timepiece"
+    ],
+    "width": 362,
+    "height": 677,
+    "id": "tower-clock-cma-142773",
+    "image": "fragments/tower-clock-cma-142773.webp",
+    "thumbnail": "thumbnails/tower-clock-cma-142773.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-143175",
+    "sourceTitle": "Clock",
+    "sourceUrl": "https://clevelandart.org/art/1967.153",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1967.153/1967.153_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "André-Charles Boulle (French, 1642–1732); Balthazar Martinot II (French, 1636–1714)",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Pendule",
+      "en": "Clock"
+    },
+    "category": "instruments",
+    "tags": [
+      "clock",
+      "instruments",
+      "vintage",
+      "Furniture and woodwork"
+    ],
+    "width": 495,
+    "height": 849,
+    "id": "clock-cma-143175",
+    "image": "fragments/clock-cma-143175.webp",
+    "thumbnail": "thumbnails/clock-cma-143175.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-144862",
+    "sourceTitle": "Inlay for a Mirror or Box: Lady and Flute",
+    "sourceUrl": "https://clevelandart.org/art/1969.78.7",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1969.78.7/1969.78.7_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Oiseau gravé",
+      "en": "Engraved bird"
+    },
+    "category": "animals",
+    "tags": [
+      "flute",
+      "instruments",
+      "vintage",
+      "Metalwork"
+    ],
+    "width": 635,
+    "height": 358,
+    "id": "engraved-bird-cma-144862",
+    "image": "fragments/engraved-bird-cma-144862.webp",
+    "thumbnail": "thumbnails/engraved-bird-cma-144862.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-148153",
+    "sourceTitle": "Helmet Mask",
+    "sourceUrl": "https://clevelandart.org/art/1975.152",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1975.152/1975.152_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Masque cornu",
+      "en": "Horned mask"
+    },
+    "category": "anatomy",
+    "tags": [
+      "helmet",
+      "curiosities",
+      "vintage",
+      "Mask"
+    ],
+    "width": 489,
+    "height": 658,
+    "id": "horned-mask-cma-148153",
+    "image": "fragments/horned-mask-cma-148153.webp",
+    "thumbnail": "thumbnails/horned-mask-cma-148153.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-148725",
+    "sourceTitle": "Box",
+    "sourceUrl": "https://clevelandart.org/art/1976.17",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1976.17/1976.17_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Thomas Heming (British, 1722/23–1801)",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Coffret doré",
+      "en": "Golden box"
+    },
+    "category": "curiosities",
+    "tags": [
+      "box",
+      "curiosities",
+      "vintage",
+      "Silver"
+    ],
+    "width": 620,
+    "height": 483,
+    "id": "golden-box-cma-148725",
+    "image": "fragments/golden-box-cma-148725.webp",
+    "thumbnail": "thumbnails/golden-box-cma-148725.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-148796",
+    "sourceTitle": "Statue of Heqat, the Frog Goddess",
+    "sourceUrl": "https://clevelandart.org/art/1976.5",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1976.5/1976.5_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Grenouille",
+      "en": "Frog"
+    },
+    "category": "animals",
+    "tags": [
+      "frog",
+      "animals",
+      "vintage",
+      "Sculpture"
+    ],
+    "width": 602,
+    "height": 539,
+    "id": "frog-cma-148796",
+    "image": "fragments/frog-cma-148796.webp",
+    "thumbnail": "thumbnails/frog-cma-148796.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-149146",
+    "sourceTitle": "Raft Cup",
+    "sourceUrl": "https://clevelandart.org/art/1977.7",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1977.7/1977.7_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Zhu Bishan (Chinese, c. 1300–after 1362)",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Radeau miniature",
+      "en": "Miniature raft"
+    },
+    "category": "curiosities",
+    "tags": [
+      "cup",
+      "curiosities",
+      "vintage",
+      "Silver"
+    ],
+    "width": 536,
+    "height": 577,
+    "id": "miniature-raft-cma-149146",
+    "image": "fragments/miniature-raft-cma-149146.webp",
+    "thumbnail": "thumbnails/miniature-raft-cma-149146.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-150488",
+    "sourceTitle": "Lily of the Valley Comb",
+    "sourceUrl": "https://clevelandart.org/art/1981.49",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1981.49/1981.49_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "René Lalique (French, 1860–1945)",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Peigne fleuri",
+      "en": "Floral comb"
+    },
+    "category": "tools",
+    "tags": [
+      "comb",
+      "curiosities",
+      "vintage",
+      "Jewelry"
+    ],
+    "width": 438,
+    "height": 619,
+    "id": "floral-comb-cma-150488",
+    "image": "fragments/floral-comb-cma-150488.webp",
+    "thumbnail": "thumbnails/floral-comb-cma-150488.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-151077",
+    "sourceTitle": "Dog",
+    "sourceUrl": "https://clevelandart.org/art/1983.1",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1983.1/1983.1_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Chien",
+      "en": "Dog"
+    },
+    "category": "animals",
+    "tags": [
+      "dog",
+      "animals",
+      "vintage",
+      "Sculpture"
+    ],
+    "width": 543,
+    "height": 535,
+    "id": "dog-cma-151077",
+    "image": "fragments/dog-cma-151077.webp",
+    "thumbnail": "thumbnails/dog-cma-151077.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-151714",
+    "sourceTitle": "Casement Window",
+    "sourceUrl": "https://clevelandart.org/art/1984.11",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1984.11/1984.11_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Frank Lloyd Wright (American, 1867–1959); Linden Glass Co. (American)",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Fenêtre",
+      "en": "Window"
+    },
+    "category": "architecture",
+    "tags": [
+      "window",
+      "architecture",
+      "vintage",
+      "Glass"
+    ],
+    "width": 431,
+    "height": 808,
+    "id": "window-cma-151714",
+    "image": "fragments/window-cma-151714.webp",
+    "thumbnail": "thumbnails/window-cma-151714.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-151472",
+    "sourceTitle": "Cover for a Box in the Form of a Snail",
+    "sourceUrl": "https://clevelandart.org/art/1983.46.1.b",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1983.46.1.b/1983.46.1.b_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Strasbourg Factory (France)",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Escargot",
+      "en": "Snail"
+    },
+    "category": "animals",
+    "tags": [
+      "snail",
+      "animals",
+      "vintage",
+      "Ceramic"
+    ],
+    "width": 554,
+    "height": 540,
+    "id": "snail-cma-151472",
+    "image": "fragments/snail-cma-151472.webp",
+    "thumbnail": "thumbnails/snail-cma-151472.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-154710",
+    "sourceTitle": "Bell (Lai Zhong)",
+    "sourceUrl": "https://clevelandart.org/art/1989.3",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1989.3/1989.3_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Cloche ancienne",
+      "en": "Ancient bell"
+    },
+    "category": "instruments",
+    "tags": [
+      "bell",
+      "instruments",
+      "vintage",
+      "Metalwork"
+    ],
+    "width": 396,
+    "height": 736,
+    "id": "ancient-bell-cma-154710",
+    "image": "fragments/ancient-bell-cma-154710.webp",
+    "thumbnail": "thumbnails/ancient-bell-cma-154710.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-154738",
+    "sourceTitle": "Palette in the Form of a Fish",
+    "sourceUrl": "https://clevelandart.org/art/1989.32",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1989.32/1989.32_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Poisson",
+      "en": "Fish"
+    },
+    "category": "animals",
+    "tags": [
+      "fish",
+      "animals",
+      "vintage",
+      "Tools and Equipment"
+    ],
+    "width": 866,
+    "height": 447,
+    "id": "fish-cma-154738",
+    "image": "fragments/fish-cma-154738.webp",
+    "thumbnail": "thumbnails/fish-cma-154738.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-155432",
+    "sourceTitle": "Crocodile Pendant",
+    "sourceUrl": "https://clevelandart.org/art/1990.160",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1990.160/1990.160_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Pendentif crocodile",
+      "en": "Crocodile pendant"
+    },
+    "category": "animals",
+    "tags": [
+      "pendant",
+      "curiosities",
+      "vintage",
+      "Metalwork"
+    ],
+    "width": 438,
+    "height": 559,
+    "id": "crocodile-pendant-cma-155432",
+    "image": "fragments/crocodile-pendant-cma-155432.webp",
+    "thumbnail": "thumbnails/crocodile-pendant-cma-155432.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-155499",
+    "sourceTitle": "Memorial head (nsodie)",
+    "sourceUrl": "https://clevelandart.org/art/1990.22",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1990.22/1990.22_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Tête sculptée",
+      "en": "Sculpted head"
+    },
+    "category": "anatomy",
+    "tags": [
+      "head",
+      "anatomy",
+      "vintage",
+      "Sculpture"
+    ],
+    "width": 492,
+    "height": 669,
+    "id": "sculpted-head-cma-155499",
+    "image": "fragments/sculpted-head-cma-155499.webp",
+    "thumbnail": "thumbnails/sculpted-head-cma-155499.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-156640",
+    "sourceTitle": "Woman with an Umbrella",
+    "sourceUrl": "https://clevelandart.org/art/1992.338",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1992.338/1992.338_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Pierre Bonnard (French, 1867–1947); Published by L'Estampeoriginale in the Album de la Revue blanche, 1895",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Femme au parapluie",
+      "en": "Woman with umbrella"
+    },
+    "category": "anatomy",
+    "tags": [
+      "umbrella",
+      "curiosities",
+      "vintage",
+      "Print"
+    ],
+    "width": 459,
+    "height": 735,
+    "id": "woman-with-umbrella-cma-156640",
+    "image": "fragments/woman-with-umbrella-cma-156640.webp",
+    "thumbnail": "thumbnails/woman-with-umbrella-cma-156640.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-159102",
+    "sourceTitle": "TLV Mirror with Multiple Nipples",
+    "sourceUrl": "https://clevelandart.org/art/1995.298",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1995.298/1995.298_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Miroir ancien",
+      "en": "Ancient mirror"
+    },
+    "category": "curiosities",
+    "tags": [
+      "mirror",
+      "tools",
+      "vintage",
+      "Metalwork"
+    ],
+    "width": 651,
+    "height": 655,
+    "id": "ancient-mirror-cma-159102",
+    "image": "fragments/ancient-mirror-cma-159102.webp",
+    "thumbnail": "thumbnails/ancient-mirror-cma-159102.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-160469",
+    "sourceTitle": "Hat (Kalyeem)",
+    "sourceUrl": "https://clevelandart.org/art/1998.29",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1998.29/1998.29_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Chapeau orné",
+      "en": "Ornate hat"
+    },
+    "category": "curiosities",
+    "tags": [
+      "hat",
+      "curiosities",
+      "vintage",
+      "Garment"
+    ],
+    "width": 530,
+    "height": 704,
+    "id": "ornate-hat-cma-160469",
+    "image": "fragments/ornate-hat-cma-160469.webp",
+    "thumbnail": "thumbnails/ornate-hat-cma-160469.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-163542",
+    "sourceTitle": "Helmet Mask",
+    "sourceUrl": "https://clevelandart.org/art/2004.84",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/2004.84/2004.84_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Masque vertical",
+      "en": "Vertical mask"
+    },
+    "category": "anatomy",
+    "tags": [
+      "mask",
+      "anatomy",
+      "vintage",
+      "Mask"
+    ],
+    "width": 215,
+    "height": 676,
+    "id": "vertical-mask-cma-163542",
+    "image": "fragments/vertical-mask-cma-163542.webp",
+    "thumbnail": "thumbnails/vertical-mask-cma-163542.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-168481",
+    "sourceTitle": "Snuff Spoon/Comb (intshengula or izintshengula)",
+    "sourceUrl": "https://clevelandart.org/art/2010.233",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/2010.233/2010.233_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Cuillère-peigne",
+      "en": "Spoon comb"
+    },
+    "category": "tools",
+    "tags": [
+      "comb",
+      "curiosities",
+      "vintage",
+      "Sculpture"
+    ],
+    "width": 743,
+    "height": 291,
+    "id": "spoon-comb-cma-168481",
+    "image": "fragments/spoon-comb-cma-168481.webp",
+    "thumbnail": "thumbnails/spoon-comb-cma-168481.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-172523",
+    "sourceTitle": "Finial with Bird (Harpy Eagle with Royal Flycatcher Crest?)",
+    "sourceUrl": "https://clevelandart.org/art/2015.3",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/2015.3/2015.3_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Oiseau fantastique",
+      "en": "Fantastic bird"
+    },
+    "category": "animals",
+    "tags": [
+      "bird",
+      "animals",
+      "vintage",
+      "Metalwork"
+    ],
+    "width": 455,
+    "height": 629,
+    "id": "fantastic-bird-cma-172523",
+    "image": "fragments/fantastic-bird-cma-172523.webp",
+    "thumbnail": "thumbnails/fantastic-bird-cma-172523.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-172541",
+    "sourceTitle": "Finial with Long-Beaked Bird",
+    "sourceUrl": "https://clevelandart.org/art/2015.4",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/2015.4/2015.4_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Oiseau à long bec",
+      "en": "Long-beaked bird"
+    },
+    "category": "animals",
+    "tags": [
+      "bird",
+      "animals",
+      "vintage",
+      "Metalwork"
+    ],
+    "width": 475,
+    "height": 637,
+    "id": "long-beaked-bird-cma-172541",
+    "image": "fragments/long-beaked-bird-cma-172541.webp",
+    "thumbnail": "thumbnails/long-beaked-bird-cma-172541.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-172659",
+    "sourceTitle": "Dancer Looking at the Sole of her Right Foot",
+    "sourceUrl": "https://clevelandart.org/art/1947.2028",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1947.2028/1947.2028_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Edgar Degas (French, 1834–1917)",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Danseuse",
+      "en": "Dancer"
+    },
+    "category": "anatomy",
+    "tags": [
+      "foot",
+      "anatomy",
+      "vintage",
+      "Sculpture"
+    ],
+    "width": 332,
+    "height": 749,
+    "id": "dancer-cma-172659",
+    "image": "fragments/dancer-cma-172659.webp",
+    "thumbnail": "thumbnails/dancer-cma-172659.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-302194",
+    "sourceTitle": "Portrait of a Man Holding a Watch",
+    "sourceUrl": "https://clevelandart.org/art/2017.105",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/2017.105/2017.105_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Pieter Cornelisz van Slingelandt (Dutch)",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Portrait à la montre",
+      "en": "Portrait with watch"
+    },
+    "category": "anatomy",
+    "tags": [
+      "watch",
+      "instruments",
+      "vintage",
+      "Painting"
+    ],
+    "width": 681,
+    "height": 886,
+    "id": "portrait-with-watch-cma-302194",
+    "image": "fragments/portrait-with-watch-cma-302194.webp",
+    "thumbnail": "thumbnails/portrait-with-watch-cma-302194.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-423613",
+    "sourceTitle": "Column Base",
+    "sourceUrl": "https://clevelandart.org/art/2021.5",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/2021.5/2021.5_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Base de colonne",
+      "en": "Column base"
+    },
+    "category": "architecture",
+    "tags": [
+      "column",
+      "architecture",
+      "vintage",
+      "Sculpture"
+    ],
+    "width": 613,
+    "height": 433,
+    "id": "column-base-cma-423613",
+    "image": "fragments/column-base-cma-423613.webp",
+    "thumbnail": "thumbnails/column-base-cma-423613.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-447828",
+    "sourceTitle": "Box with Butterfly",
+    "sourceUrl": "https://clevelandart.org/art/2022.149",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/2022.149/2022.149_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Seifū Yohei I (Japanese, 1801–1861)",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Boîte au papillon",
+      "en": "Butterfly box"
+    },
+    "category": "curiosities",
+    "tags": [
+      "butterfly",
+      "animals",
+      "vintage",
+      "Ceramic"
+    ],
+    "width": 512,
+    "height": 441,
+    "id": "butterfly-box-cma-447828",
+    "image": "fragments/butterfly-box-cma-447828.webp",
+    "thumbnail": "thumbnails/butterfly-box-cma-447828.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-95018",
+    "sourceTitle": "Door (left)",
+    "sourceUrl": "https://clevelandart.org/art/1915.565.1",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1915.565.1/1915.565.1_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Porte ouvragée",
+      "en": "Decorated door"
+    },
+    "category": "architecture",
+    "tags": [
+      "door",
+      "architecture",
+      "vintage",
+      "Furniture and woodwork"
+    ],
+    "width": 266,
+    "height": 876,
+    "id": "decorated-door-cma-95018",
+    "image": "fragments/decorated-door-cma-95018.webp",
+    "thumbnail": "thumbnails/decorated-door-cma-95018.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-95817",
+    "sourceTitle": "Helmet",
+    "sourceUrl": "https://clevelandart.org/art/1916.1502",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1916.1502/1916.1502_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Casque",
+      "en": "Helmet"
+    },
+    "category": "curiosities",
+    "tags": [
+      "helmet",
+      "curiosities",
+      "vintage",
+      "Arms and Armor"
+    ],
+    "width": 451,
+    "height": 809,
+    "id": "helmet-cma-95817",
+    "image": "fragments/helmet-cma-95817.webp",
+    "thumbnail": "thumbnails/helmet-cma-95817.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-96992",
+    "sourceTitle": "Box",
+    "sourceUrl": "https://clevelandart.org/art/1916.638",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1916.638/1916.638_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Boîte sphérique",
+      "en": "Round box"
+    },
+    "category": "curiosities",
+    "tags": [
+      "box",
+      "curiosities",
+      "vintage",
+      "Metalwork"
+    ],
+    "width": 539,
+    "height": 521,
+    "id": "round-box-cma-96992",
+    "image": "fragments/round-box-cma-96992.webp",
+    "thumbnail": "thumbnails/round-box-cma-96992.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-97472",
+    "sourceTitle": "Seal",
+    "sourceUrl": "https://clevelandart.org/art/1917.1043",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1917.1043/1917.1043_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Sceau turquoise",
+      "en": "Turquoise seal"
+    },
+    "category": "curiosities",
+    "tags": [
+      "seal",
+      "curiosities",
+      "vintage",
+      "Metalwork"
+    ],
+    "width": 523,
+    "height": 524,
+    "id": "turquoise-seal-cma-97472",
+    "image": "fragments/turquoise-seal-cma-97472.webp",
+    "thumbnail": "thumbnails/turquoise-seal-cma-97472.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-98887",
+    "sourceTitle": "Wedding Fan",
+    "sourceUrl": "https://clevelandart.org/art/1918.558",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1918.558/1918.558_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Non renseigné par le musée",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Éventail de mariage",
+      "en": "Wedding fan"
+    },
+    "category": "curiosities",
+    "tags": [
+      "fan",
+      "curiosities",
+      "vintage",
+      "Miscellaneous"
+    ],
+    "width": 443,
+    "height": 759,
+    "id": "wedding-fan-cma-98887",
+    "image": "fragments/wedding-fan-cma-98887.webp",
+    "thumbnail": "thumbnails/wedding-fan-cma-98887.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  },
+  {
+    "recordId": "cma-99259",
+    "sourceTitle": "Portland Vase",
+    "sourceUrl": "https://clevelandart.org/art/1918.823",
+    "mediaUrl": "https://openaccess-cdn.clevelandart.org/1918.823/1918.823_web.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Josiah Wedgwood and Sons (Britain, Staffordshire, est. 1759)",
+    "institution": "Cleveland Museum of Art",
+    "name": {
+      "fr": "Vase noir et blanc",
+      "en": "Black and white vase"
+    },
+    "category": "curiosities",
+    "tags": [
+      "vase",
+      "curiosities",
+      "vintage",
+      "Ceramic"
+    ],
+    "width": 670,
+    "height": 755,
+    "id": "black-and-white-vase-cma-99259",
+    "image": "fragments/black-and-white-vase-cma-99259.webp",
+    "thumbnail": "thumbnails/black-and-white-vase-cma-99259.webp",
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "anchors": []
+  }
+]
