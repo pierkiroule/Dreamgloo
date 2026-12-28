@@ -1,6 +1,6 @@
 # MVP refondu
-P0 : Finder CC0 multisource (Openverse, iNaturalist, Cleveland) et import local, découpe exclusivement manuelle (lasso, polygone, rectangle, ellipse), bibliothèque IndexedDB et export/import JSON, composer tactile, symboles récursifs, historique d'opérations, PWA.
+P0 : Finder CC0 multisource (Openverse, iNaturalist, Cleveland) et import local, découpe manuelle et assistance locale sur demande (lasso, polygone, rectangle, ellipse, baguette, contour), bibliothèque IndexedDB et export/import JSON, composer tactile, symboles récursifs, historique d'opérations, PWA.
 P1 : Cutter avancé (Bézier, pinceau, gomme, contour), gestes multipoints (V0.3 réalisés, validation tactile à poursuivre), édition de symboles existants, miniatures cadrées, export image/planche.
 P2 : Stage Three.js véritable 2,5D, portails, animation par démonstration, timelines locales et pouvoirs.
 P3 : caméra, audioréactivité, export vidéo Mediabunny, moteur procédural fondé sur la collection locale.
-Aucune segmentation, aucun corpus massif, aucun LLM Wiki obligatoire. Interface accessible aux enfants : validation utilisateur nécessaire.
+Aucun détourage automatique en lot ni IA, aucun corpus massif, aucun LLM Wiki obligatoire. Interface accessible aux enfants : validation utilisateur nécessaire.

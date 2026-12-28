@@ -20,3 +20,6 @@ Glisser avec un doigt ; pincer et tourner avec deux doigts. Pour un réglage à 
 
 ## Explorateur CC0 sans clé
 Openverse (20 résultats maximum par page anonyme), iNaturalist (photos du vivant CC0, vérifiées individuellement) et Cleveland Museum of Art (objets et œuvres dont les images sont explicitement CC0). Le mode Auto tente les sources en cascade. Aucun compte requis, aucun proxy ni serveur DreamGloo. La recherche Web n'est pas confidentielle : utiliser uniquement des termes génériques. Certains hôtes peuvent refuser l'import direct (repli fichier local avec provenance).
+
+## Smart Cutter V0.4
+Le Cutter ajoute pinceau/gomme, sélection de couleurs contiguës, contour assisté par contraste (tracer près du bord), formes régulières, inversion et lissage. Les masques vectoriels ont désormais plusieurs contours et des trous, sans altération de la photo. Perfect Freehand, Polygon Clipping et Magic Wand JS sont chargés à la demande et fonctionnent sans connexion. Loupe, zoom/panoramique à deux doigts, aperçu transparent, annuler/rétablir et retouche d'un fragment existant. Mettre à jour un fragment modifie les occurrences liées ; enregistrer une nouvelle découpe conserve l'ancien fragment. La baguette n'est pas une reconnaissance de sujet par IA et les contours complexes demandent des corrections manuelles.

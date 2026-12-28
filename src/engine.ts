@@ -1,7 +1,7 @@
 export type Point={x:number;y:number};
 // SVG/DOM points can have non-cloneable platform prototypes. Keep only numbers.
 export const plainPoint=(p:Point):Point=>({x:p.x,y:p.y});
-export type Mask={kind:'lasso'|'polygon'|'rect'|'ellipse';points:Point[]};
+export type Mask={kind:'lasso'|'polygon'|'rect'|'ellipse'|'compound';points:Point[];polygons?:Point[][][]};
 export type Photo={id:string;name:string;data:string;width:number;height:number;source?:string;license?:string;creator?:string;licenseUrl?:string;family?:string;tags?:string[];sourceTitle?:string;institution?:string;recordId?:string;mediaUrl?:string};
 export type Fragment={id:string;name:string;photoId:string;mask:Mask};
 export type Instance={id:string;ref:string;x:number;y:number;scale:number;rotation:number;opacity:number;depth:number;flipX?:boolean;flipY?:boolean};
@@ -11,19 +11,31 @@ export type Project={version:1;photos:Photo[];fragments:Fragment[];symbols:Symbo
 export const uid=()=>crypto.randomUUID();
 export const empty=():Project=>({version:1,photos:[],fragments:[],symbols:[],scene:[],history:[]});
 export function persistableProject(p:Project):Project{
- return {...p,fragments:p.fragments.map(f=>({...f,mask:{...f.mask,points:f.mask.points.map(plainPoint)}}))};
+ return {...p,fragments:p.fragments.map(f=>({...f,mask:{...f.mask,points:f.mask.points.map(plainPoint),...(f.mask.polygons?{polygons:f.mask.polygons.map(poly=>poly.map(ring=>ring.map(plainPoint)))}:{})}}))};
 }
+export function maskPoints(mask:Mask):Point[]{return mask.kind==='compound'?(mask.polygons??[]).flat(2):mask.points}
 export function bounds(mask:Mask){
- const xs=mask.points.map(p=>p.x),ys=mask.points.map(p=>p.y);
- const x=Math.min(...xs),y=Math.min(...ys);
- return {x,y,w:Math.max(...xs)-x,h:Math.max(...ys)-y};
+ const pts=maskPoints(mask);if(!pts.length)return {x:0,y:0,w:0,h:0};
+ let x=Infinity,y=Infinity,x2=-Infinity,y2=-Infinity;
+ for(const p of pts){x=Math.min(x,p.x);y=Math.min(y,p.y);x2=Math.max(x2,p.x);y2=Math.max(y2,p.y);}
+ return {x,y,w:x2-x,h:y2-y};
 }
+const ringPath=(pts:Point[])=>pts.length<2?'':pts.map((p,i)=>`${i?'L':'M'}${p.x} ${p.y}`).join(' ')+'Z';
 export function maskPath(mask:Mask){
+ if(mask.kind==='compound')return (mask.polygons??[]).map(poly=>poly.map(ringPath).join(' ')).join(' ');
  if(mask.points.length<2)return '';
  const {x,y,w,h}=bounds(mask);
  if(mask.kind==='rect')return `M${x} ${y}h${w}v${h}h-${w}Z`;
  if(mask.kind==='ellipse')return `M${x} ${y+h/2}a${w/2} ${h/2} 0 1 0 ${w} 0a${w/2} ${h/2} 0 1 0 -${w} 0Z`;
- return mask.points.map((p,i)=>`${i?'L':'M'}${p.x} ${p.y}`).join(' ')+'Z';
+ return ringPath(mask.points);
+}
+export function validMask(mask:Mask):boolean{
+ const point=(p:Point)=>!!p&&Number.isFinite(p.x)&&Number.isFinite(p.y);
+ if(!mask||!Array.isArray(mask.points)||!mask.points.every(point))return false;
+ if(mask.kind==='compound'){
+  if(!Array.isArray(mask.polygons)||!mask.polygons.length||!mask.polygons.every(poly=>Array.isArray(poly)&&poly.length>0&&poly.every(ring=>Array.isArray(ring)&&ring.length>=3&&ring.every(point))))return false;
+ }else if(!['lasso','polygon','rect','ellipse'].includes(mask.kind)||mask.points.length<2)return false;
+ const b=bounds(mask);return b.w>0&&b.h>0&&maskPoints(mask).length<=250000;
 }
 export function instance(ref:string,x=400,y=260):Instance{return {id:uid(),ref,x,y,scale:1,rotation:0,opacity:1,depth:0};}
 export function commitScene(p:Project,scene:Instance[],action:string):Project{
@@ -52,7 +64,7 @@ export function validateProject(raw:unknown):Project{
  const inst=(n:Instance)=>n&&str(n.id)&&str(n.ref)&&[n.x,n.y,n.scale,n.rotation,n.opacity,n.depth].every(num)&&n.scale>0&&(n.flipX===undefined||typeof n.flipX==='boolean')&&(n.flipY===undefined||typeof n.flipY==='boolean')&&n.opacity>=0&&n.opacity<=1;
  if(p.version!==1||!['photos','fragments','symbols','scene','history'].every(k=>Array.isArray((p as unknown as Record<string,unknown>)[k])))throw Error('Format non reconnu');
  const ids=[...p.photos,...p.fragments,...p.symbols].map(x=>x.id);
- if(new Set(ids).size!==ids.length||!p.photos.every(a=>str(a.id)&&str(a.name)&&typeof a.data==='string'&&/^data:image\/(png|jpeg|webp|gif);base64,/.test(a.data)&&num(a.width)&&num(a.height)&&a.width>0&&a.height>0)||!p.fragments.every(f=>str(f.id)&&str(f.name)&&p.photos.some(a=>a.id===f.photoId)&&f.mask&&['lasso','polygon','rect','ellipse'].includes(f.mask.kind)&&Array.isArray(f.mask.points)&&f.mask.points.length>=2&&f.mask.points.every(v=>num(v.x)&&num(v.y))&&bounds(f.mask).w>0&&bounds(f.mask).h>0)||!p.symbols.every(s=>str(s.id)&&str(s.name)&&Array.isArray(s.children)&&s.children.every(inst))||!p.scene.every(inst)||!p.history.every(e=>e&&str(e.id)&&num(e.time)&&str(e.action)&&Array.isArray(e.before)&&Array.isArray(e.after)&&e.before.every(inst)&&e.after.every(inst))||!validGraph(p))throw Error('Données ou références invalides');
+ if(new Set(ids).size!==ids.length||!p.photos.every(a=>str(a.id)&&str(a.name)&&typeof a.data==='string'&&/^data:image\/(png|jpeg|webp|gif);base64,/.test(a.data)&&num(a.width)&&num(a.height)&&a.width>0&&a.height>0)||!p.fragments.every(f=>str(f.id)&&str(f.name)&&p.photos.some(a=>a.id===f.photoId)&&validMask(f.mask))||!p.symbols.every(s=>str(s.id)&&str(s.name)&&Array.isArray(s.children)&&s.children.every(inst))||!p.scene.every(inst)||!p.history.every(e=>e&&str(e.id)&&num(e.time)&&str(e.action)&&Array.isArray(e.before)&&Array.isArray(e.after)&&e.before.every(inst)&&e.after.every(inst))||!validGraph(p))throw Error('Données ou références invalides');
  return p;
 }
 

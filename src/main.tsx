@@ -1,12 +1,13 @@
 import React,{useEffect,useId,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {searchablePhoto,photoRelations,plainPoint,persistableProject,bounds,maskPath,uid,empty,instance,group,commitScene,validateProject,type Project,type Photo,type Mask,type Point,type Instance} from './engine';
+import {searchablePhoto,photoRelations,persistableProject,bounds,maskPath,uid,empty,instance,group,commitScene,validateProject,type Project,type Photo,type Mask,type Instance} from './engine';
 import {center,selectionBounds,mirrorSelection,duplicateSelection} from './transform';
 import {load,save} from './storage';
 import {seedStarter,FAMILIES,STARTER} from './catalog';
 import {searchProvider,PROVIDERS,type Result,type SourceChoice,type Provider} from './finder';
 import './style.css';
 const ComposerStage=React.lazy(()=>import('./ComposerStage').then(m=>({default:m.ComposerStage})));
+const SmartCutter=React.lazy(()=>import('./SmartCutter').then(m=>({default:m.SmartCutter})));
 
 const photoPattern=/^image\/(png|jpeg|webp|gif)$/;
 async function readPhoto(blob:Blob,name:string,meta:Partial<Photo>={}):Promise<Photo>{
@@ -16,14 +17,11 @@ async function readPhoto(blob:Blob,name:string,meta:Partial<Photo>={}):Promise<P
  const img=new Image();img.src=data;await img.decode();
  return {...meta,id:uid(),name,data,width:img.naturalWidth,height:img.naturalHeight};
 }
-function at(svg:SVGSVGElement,clientX:number,clientY:number):Point{
- const p=svg.createSVGPoint();p.x=clientX;p.y=clientY;const m=svg.getScreenCTM();return plainPoint(m?p.matrixTransform(m.inverse()):p);
-}
 function FragmentView({p,refId}:{p:Project;refId:string}){
  const clip=useId();const f=p.fragments.find(f=>f.id===refId);const photo=p.photos.find(a=>a.id===f?.photoId);
  if(!f||!photo)return null;
  const b=bounds(f.mask),s=180/Math.max(b.w,b.h);
- return <g transform={`scale(${s}) translate(${-b.x-b.w/2} ${-b.y-b.h/2})`}><defs><clipPath id={clip}><path d={maskPath(f.mask)}/></clipPath></defs><image href={photo.data} width={photo.width} height={photo.height} clipPath={`url(#${clip})`}/></g>
+ return <g transform={`scale(${s}) translate(${-b.x-b.w/2} ${-b.y-b.h/2})`}><defs><clipPath id={clip}><path d={maskPath(f.mask)} clipRule={f.mask.kind==='compound'?'evenodd':'nonzero'}/></clipPath></defs><image href={photo.data} width={photo.width} height={photo.height} clipPath={`url(#${clip})`}/></g>
 }
 function NodeView({p,node,depth=0}:{p:Project;node:Instance;depth?:number}){
  if(depth>32)return null;const def=p.symbols.find(s=>s.id===node.ref);
@@ -34,16 +32,16 @@ function Thumb({p,id}:{p:Project;id:string}){
 }
 function App(){
  const [p,setP]=useState<Project>(empty),[ready,setReady]=useState(false),[tab,setTab]=useState('Trouver'),[message,setMessage]=useState(''),[storageStatus,setStorageStatus]=useState('Chargement…');
- const [photoId,setPhotoId]=useState(''),[mask,setMask]=useState<Mask>({kind:'lasso',points:[]}),[name,setName]=useState(''),[zoom,setZoom]=useState(1);
+ const [photoId,setPhotoId]=useState(''),[cutSession,setCutSession]=useState(0);
  const [q,setQ]=useState(''),[results,setResults]=useState<Result[]>([]),[busy,setBusy]=useState(false),[pending,setPending]=useState<Result|null>(null);
  const [sourceChoice,setSourceChoice]=useState<SourceChoice>('auto'),[resolvedSource,setResolvedSource]=useState<Provider|null>(null);
  const [webMode,setWebMode]=useState(false),[photoQuery,setPhotoQuery]=useState(''),[family,setFamily]=useState('Toutes'),[detailId,setDetailId]=useState(''),[page,setPage]=useState(1),[hasNext,setHasNext]=useState(false),[lastQuery,setLastQuery]=useState('');
  const [selected,setSelected]=useState<string[]>([]),[multi,setMulti]=useState(false),[depthMode,setDepthMode]=useState(false),[symbolName,setSymbolName]=useState('');
  const [redo,setRedo]=useState<Instance[][]>([]);const writeQueue=useRef(Promise.resolve());const saveVersion=useRef(0);
- const photo=p.photos.find(a=>a.id===photoId);const cutting=useRef(false);
+ const photo=p.photos.find(a=>a.id===photoId);
  useEffect(()=>{load().then(x=>seedStarter(x,readPhoto)).then(({project,failed})=>{setP(project);setReady(true);setStorageStatus('Local');if(failed)setMessage(failed+' photo(s) de départ indisponibles. Elles seront retentées au prochain lancement.');}).catch(e=>{setStorageStatus('Stockage indisponible');setMessage(String(e));})},[]);
  useEffect(()=>{if(!ready)return;const version=++saveVersion.current;setStorageStatus('Sauvegarde…');writeQueue.current=writeQueue.current.catch(()=>{}).then(()=>save(p)).then(()=>{if(version===saveVersion.current)setStorageStatus('Enregistré sur cet appareil')}).catch(e=>{setStorageStatus('Échec sauvegarde');setMessage(String(e))});},[p,ready]);
- function openPhoto(id:string){setPhotoId(id);setMask(m=>({...m,points:[]}));setZoom(1);setName('');setTab('Découper')}
+ function openPhoto(id:string){setPhotoId(id);setCutSession(s=>s+1);setTab('Découper')}
  async function addPhoto(blob:Blob,name:string,meta:Partial<Photo>={}){try{const a=await readPhoto(blob,name,meta);setP(old=>({...old,photos:[...old.photos,a]}));openPhoto(a.id);setMessage('Photo importée. Dessine ton fragment.')}catch(e){setMessage(String(e));throw e}}
  async function runSearch(query:string,nextPage=1,choice:SourceChoice=sourceChoice){if(!query.trim()||busy)return;setBusy(true);setMessage('');setPending(null);if(nextPage===1){setResults([]);setHasNext(false);setResolvedSource(null)}
  const candidates:Provider[]=nextPage>1&&resolvedSource?[resolvedSource]:choice==='auto'?['openverse','nature','museum']:[choice];
@@ -55,8 +53,11 @@ function App(){
  }finally{setBusy(false)}}
  function search(e:React.FormEvent){e.preventDefault();void runSearch(q)}
  async function importResult(r:Result){setBusy(true);try{const res=await fetch(r.url);if(!res.ok)throw Error('HTTP '+res.status);await addPhoto(await res.blob(),r.title||'Photo',{source:r.foreign_landing_url,license:r.license,licenseUrl:r.license_url,creator:r.creator,institution:r.institution,tags:[lastQuery].filter(Boolean)})}catch{setPending(r);setMessage('Import direct bloqué. Ouvre la source, vérifie les droits, télécharge la photo et importe-la manuellement.')}finally{setBusy(false)}}
- function saveCut(){if(!photo)return;const b=mask.points.length>1?bounds(mask):null;if(!b||b.w<2||b.h<2||(['lasso','polygon'].includes(mask.kind)&&mask.points.length<3)){setMessage('Dessine un contour fermé.');return}
- setP(old=>({...old,fragments:[...old.fragments,{id:uid(),photoId:photo.id,name:name.trim()||'Fragment '+(old.fragments.length+1),mask}]}));setMask(m=>({...m,points:[]}));setName('');setMessage('Fragment rangé dans la collection.');}
+ function saveCut(mask:Mask,name:string,existingId?:string):string{
+ const id=existingId||uid();if(!photo)return id;
+ const fragment={id,photoId:photo.id,name:name.trim()||'Fragment '+(p.fragments.length+1),mask};
+ setP(old=>({...old,fragments:existingId?old.fragments.map(f=>f.id===id?fragment:f):[...old.fragments,fragment]}));return id;
+ }
  function edit(next:Instance[],action:string){setP(old=>commitScene(old,next,action));setRedo([])}
  function add(ref:string){const n=instance(ref,400+Math.random()*40-20,260);edit([...p.scene,n],'add');setSelected([n.id]);setMulti(false);setTab('Assembler')}
  function update(key:keyof Instance,value:number){edit(p.scene.map(n=>selected.includes(n.id)?{...n,[key]:value}:n),'transform')}
@@ -94,7 +95,7 @@ function App(){
  <p className="subtle">{filteredPhotos.length} photo(s) · {p.photos.filter(a=>STARTER.some(s=>s.id===a.id)).length} photos de départ Smithsonian CC0</p>
  <div className="photos">{filteredPhotos.map(a=>{const r=photoRelations(p,a.id);return <article key={a.id}><button className="photo-preview" onClick={()=>showPhoto(a.id)}><img src={a.data} alt={a.name}/><strong>{a.name}</strong></button><small>{a.family||'Non classées'} · {r.fragments.length} fragment(s)</small><div className="inline"><button onClick={()=>showPhoto(a.id)}>Explorer</button><button onClick={()=>openPhoto(a.id)}>✂ Découper</button></div></article>})}</div>{!filteredPhotos.length&&<p>Aucune photo dans cette sélection.</p>}</>}
  </section>}
- {tab==='Découper'&&<section><h1>Découpe un fragment.</h1>{photo&&<button onClick={()=>showPhoto(photo.id)}>← {photo.name}</button>}{!photo?<p>Choisis d’abord une photo dans Trouver.</p>:<><div className="toolbar">{(['lasso','polygon','rect','ellipse'] as const).map((kind,i)=><button key={kind} className={mask.kind===kind?'chosen':''} onClick={()=>setMask({kind,points:[]})}>{['Lasso','Polygone','Rectangle','Ellipse'][i]}</button>)}<button onClick={()=>setMask(m=>({...m,points:m.points.slice(0,-1)}))}>↶ Point</button><button onClick={()=>setMask(m=>({...m,points:[]}))}>Effacer</button><label>Zoom <input type="range" min="1" max="3" step=".1" value={zoom} onChange={e=>setZoom(+e.target.value)}/></label></div><p className="subtle">{mask.kind==='polygon'?'Touche chaque sommet, puis enregistre.':'Dessine avec ton doigt ou la souris.'}</p><div className="cutwindow"><svg className="cut" style={{width:zoom*100+'%'}} viewBox={`0 0 ${photo.width} ${photo.height}`} onPointerDown={e=>{const pt=at(e.currentTarget,e.clientX,e.clientY);if(mask.kind==='polygon'){setMask(m=>({...m,points:[...m.points,pt]}));return}e.currentTarget.setPointerCapture(e.pointerId);cutting.current=true;setMask(m=>({...m,points:[pt,pt]}))}} onPointerMove={e=>{if(!cutting.current)return;const pt=at(e.currentTarget,e.clientX,e.clientY);setMask(m=>({...m,points:m.kind==='lasso'?[...m.points,pt]:[m.points[0],pt]}))}} onPointerUp={()=>{cutting.current=false}} onPointerCancel={()=>{cutting.current=false}}><image href={photo.data} width={photo.width} height={photo.height}/>{mask.points.length>1&&<path d={maskPath(mask)} fill="#fbf8dc" fillOpacity=".15" stroke="#fff" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeDasharray="5 3"/>}{mask.kind==='polygon'&&mask.points.map((v,i)=><circle key={i} cx={v.x} cy={v.y} r={Math.max(photo.width,photo.height)/180} fill="#e4b466"/>)}</svg></div><div className="inline"><input placeholder="Nom du fragment" value={name} onChange={e=>setName(e.target.value)}/><button className="primary" onClick={saveCut}>Garder le fragment</button></div><h2>Mes découpes</h2><div className="library">{p.fragments.filter(f=>f.photoId===photo.id).map(f=><button key={f.id} className="tile" onClick={()=>add(f.id)}><Thumb p={p} id={f.id}/>{f.name}</button>)}</div></>}</section>}
+ {tab==='Découper'&&<section><h1>Découpe un fragment.</h1>{photo&&<button onClick={()=>showPhoto(photo.id)}>← {photo.name}</button>}{!photo?<p>Choisis d’abord une photo dans la photothèque.</p>:<React.Suspense fallback={<p>Préparation du Cutter…</p>}><SmartCutter key={photo.id+'-'+cutSession} photo={photo} fragments={p.fragments.filter(f=>f.photoId===photo.id)} onSave={saveCut} onAdd={add} renderThumb={id=><Thumb p={p} id={id}/>}/></React.Suspense>}</section>}
  {tab==='Collection'&&<section><div className="heading"><h1>Ton cabinet de curiosités.</h1><p>Fragments et inventions, prêts à reprendre vie.</p></div><div className="toolbar"><input placeholder="Rechercher" value={q} onChange={e=>setQ(e.target.value)}/><button onClick={download}>Exporter le projet</button><label className="secondary">Restaurer<input type="file" accept=".json,application/json" onChange={e=>{const f=e.target.files?.[0];if(f)void restore(f);e.target.value=''}}/></label></div><div className="library">{choices.map(f=><button className="tile" key={f.id} onClick={()=>add(f.id)}><Thumb p={p} id={f.id}/><strong>{f.name}</strong><small>{'children'in f?'Invention':'Fragment'} · Ajouter</small></button>)}</div>{!choices.length&&<p>Ta collection attend tes premières découpes.</p>}</section>}
  {tab==='Assembler'&&<section><div className="heading compact"><h1>Assemble l’impossible.</h1><p>Déplace les fragments. Range une invention pour la réutiliser.</p></div><div className="toolbar"><button onClick={undo} disabled={!p.history.length}>↶ Annuler</button><button onClick={redoScene} disabled={!redo.length}>↷ Rétablir</button><button className={depthMode?'chosen':''} onClick={()=>setDepthMode(!depthMode)}>Profondeur</button><button onClick={()=>{if(confirm('Vider la scène ?')){edit([],'clear');setSelected([])}}}>Vider</button></div><p className="subtle">Glisse pour déplacer. Pince et tourne à deux doigts, ou utilise les poignées.</p><React.Suspense fallback={<div className="stage loading-stage">Préparation de l’atelier…</div>}><ComposerStage p={p} selected={selected} onSelect={setSelected} onCommit={edit} multi={multi} renderNode={n=><NodeView p={p} node={n}/>}/></React.Suspense><div className="toolbar"><button className={multi?'chosen':''} aria-pressed={multi} onClick={()=>setMulti(!multi)}>Sélection multiple</button><button onClick={()=>{setSelected(p.scene.map(n=>n.id));setMulti(false)}}>Tout sélectionner</button><button disabled={!selected.length} onClick={()=>{edit(p.scene.filter(n=>!selected.includes(n.id)),'remove');setSelected([])}}>Supprimer</button><button disabled={!selected.length} onClick={()=>{const d=duplicateSelection(p.scene,selected);edit(d.scene,'duplicate');setSelected(d.ids);setMulti(false)}}>⧉ Dupliquer</button><button disabled={!selected.length} onClick={()=>mirror('x')}>↔ Miroir</button><button disabled={!selected.length} onClick={()=>mirror('y')}>↕ Miroir</button></div>{active&&<div className="controls"><label>Opacité<input type="range" min="0.05" max="1" step=".05" value={active.opacity} onChange={e=>update('opacity',+e.target.value)}/></label>{depthMode&&<label>Plan<select value={active.depth} onChange={e=>update('depth',+e.target.value)}><option value="-1">Au loin</option><option value="0">Milieu</option><option value="1">Devant</option></select></label>}</div>}<div className="inline"><input placeholder="Nom de ton invention" value={symbolName} onChange={e=>setSymbolName(e.target.value)}/><button className="primary" disabled={!selected.length} onClick={createSymbol}>Ranger comme invention</button></div><h2>Ajouter un fragment ou une invention</h2><div className="library strip">{choices.map(f=><button className="tile" key={f.id} onClick={()=>add(f.id)}><Thumb p={p} id={f.id}/>{f.name}</button>)}</div></section>}
  </main>}<footer>Créations locales · aucune IA · prototype créatif, non destiné aux données cliniques réelles.</footer></div>
