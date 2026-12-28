@@ -8,7 +8,7 @@ import {load,save} from './storage';
 import {seedStarter,FAMILIES,STARTER} from './catalog';
 import {searchProvider,PROVIDERS,type Result,type SourceChoice,type Provider} from './finder';
 import './style.css';
-const VisualLooper=React.lazy(()=>import('./VisualLooper').then(m=>({default:m.VisualLooper})));
+const VisualLooper=React.lazy(()=>import('./MotionStudio').then(m=>({default:m.MotionStudio})));
 const ComposerStage=React.lazy(()=>import('./ComposerStage').then(m=>({default:m.ComposerStage})));
 const SmartCutter=React.lazy(()=>import('./SmartCutter').then(m=>({default:m.SmartCutter})));
 const InventionCutter=React.lazy(()=>import('./InventionCutter').then(m=>({default:m.InventionCutter})));

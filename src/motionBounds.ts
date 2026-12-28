@@ -9,13 +9,15 @@ function envelope(n:Instance,b:Box):Box{
  for(const l of n.loops??[])if(l.enabled){
   if(l.kind==='gesture')move+=sampleRadius(l.samples);
   if(l.kind==='oscillator'){move+=Math.hypot(l.x,l.y);zoom+=Math.abs(l.zoom)}
+  if(l.kind==='motion'){move+=(l.motion.kind==='path'?sampleRadius(l.motion.samples):100)*l.amplitude*n.scale;zoom+=.22*l.amplitude}
  }
  for(const q of n.rig?.pins??[]){
   let r=q.kind==='anchor'?0:(n.loops??[]).reduce((a,l)=>a+(l.kind==='pin'&&l.pinId===q.id&&l.enabled?sampleRadius(l.samples):0),0);
   if(q.kind==='joint'){const parent=n.rig?.pins.find(v=>v.id===q.parentId);if(parent)r+=(pinRadius.get(parent.id)??0)+2*Math.hypot(q.x-parent.x,q.y-parent.y)}
   pinRadius.set(q.id,r);pinMove=Math.max(pinMove,r);
  }
- const radius=(size(b)+pinMove)*n.scale*Math.exp(Math.min(5,zoom))+move;
+ const pivot=Math.hypot(n.pivot?.x??0,n.pivot?.y??0);
+ const radius=(size(b)+pinMove+pivot)*n.scale*Math.exp(Math.min(5,zoom))+move+pivot*n.scale;
  return {x:n.x-radius,y:n.y-radius,w:2*radius,h:2*radius};
 }
 // Stable conservative bounds for moving descendants. Mesh topology never changes with time.

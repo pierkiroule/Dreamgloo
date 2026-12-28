@@ -33,3 +33,10 @@ La même unité peut être un fragment, une invention, un personnage ou un morce
 
 ### V0.8.1 — Manipulation directe
 Tirer directement une image sans point crée et enregistre son premier mouvement en un geste. « + Point » autorise un point supplémentaire, posé ou tiré immédiatement. Relâcher démarre la lecture ; « Modifier » ramène au repos. Les poignées sont toujours au-dessus de la scène, indépendantes du rendu et des masques. La matrice du chemin imbriqué relie coordonnées locales et scène au repos, et la matrice écran SVG est figée au début du geste. Seuil tactile en pixels écran. Zoom facultatif, articulation pilotée par la direction du doigt et translation uniforme optimisée. Anciennes données compatibles.
+
+## V0.9 — Motion Stickers
+L'interface principale abandonne le maillage au profit des mouvements réutilisables. Un objet porte un pivot local (point de transformation, centre par défaut) et plusieurs clips. Le pivot ne change pas la géométrie au repos ; le calcul compensatoire conserve exactement sa position pendant une rotation ou une mise à l'échelle, y compris sous réflexion et transformation imbriquée. La translation reste dans le repère local de l'objet.
+- Six comportements procéduraux cycliques et bibliothèque locale de trajectoires dessinées (aller-retour). Glisser-déposer tactile/souris sur la scène, ou sélectionner puis toucher la carte. Pour les petits écrans, défilement automatique près des bords pendant le drag.
+- Clips indépendants : amplitude, durée quantifiée master/n, orientation de trajectoire, activation, suppression. Rotation aller-retour afin qu'une amplitude fractionnaire ne provoque pas de saut à la fermeture du cycle.
+- Chaque clip conserve une copie du mouvement, indépendante de la bibliothèque. Pivots et mouvements sérialisables dans les projets version 1 (champs optionnels). Groupement, navigation, déliaison et retouche demeurent sous les outils de structure.
+- Ancien maillage accessible lorsqu'un rig existe ; anciens gestes/oscillateurs lisibles et désactivables. Pas de caméra ni export animé dans cette version. Contrôle du drag and drop et de l'ergonomie sur téléphone encore requis.

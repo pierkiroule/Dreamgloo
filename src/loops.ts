@@ -1,3 +1,4 @@
+import {presetPose,rotateVector,validMotionAsset,type MotionAsset,type MotionPose} from './motions.ts';
 import type {Instance,Point,Project} from './engine.ts';
 
 export type LoopBase={id:string;duration:number;enabled:boolean};
@@ -5,7 +6,9 @@ export type GestureLoop=LoopBase&{kind:'gesture';samples:{t:number;x:number;y:nu
 export type OscillatorKind='sway'|'breathe'|'vibrate'|'turn';
 export type OscillatorLoop=LoopBase&{kind:'oscillator';preset:OscillatorKind;x:number;y:number;angle:number;zoom:number};
 export type PinLoop=LoopBase&{kind:'pin';pinId:string;samples:GestureLoop['samples']};
-export type VisualLoop=GestureLoop|OscillatorLoop|PinLoop;
+export type MotionLoop=LoopBase&{kind:'motion';motion:MotionAsset;amplitude:number;orientation:number};
+export type VisualLoop=GestureLoop|OscillatorLoop|PinLoop|MotionLoop;
+export const makeMotionLoop=(id:string,motion:MotionAsset,duration=4):MotionLoop=>({id,kind:'motion',motion,enabled:true,duration,amplitude:1,orientation:0});
 export const masterDuration=(p:Project)=>p.loopDuration??12;
 export const cycleCount=(master:number,duration:number)=>Math.max(1,Math.min(60,Math.round(master/duration)));
 export const cycleDuration=(master:number,duration:number)=>master/cycleCount(master,duration);
@@ -20,6 +23,7 @@ export const oscillator=(id:string,duration:number,preset:OscillatorKind):Oscill
 export function validLoop(l:VisualLoop):boolean{
  const finite=(v:unknown)=>typeof v==='number'&&Number.isFinite(v);
  if(!l||typeof l.id!=='string'||!l.id||typeof l.enabled!=='boolean'||!finite(l.duration)||l.duration<.01||l.duration>60)return false;
+ if(l.kind==='motion')return validMotionAsset(l.motion)&&finite(l.amplitude)&&l.amplitude>=0&&l.amplitude<=3&&finite(l.orientation)&&Math.abs(l.orientation)<=360;
  if(l.kind==='oscillator')return ['sway','breathe','vibrate','turn'].includes(l.preset)&&[l.x,l.y,l.angle,l.zoom].every(finite)&&Math.abs(l.zoom)<=5;
  return (l.kind==='gesture'||(l.kind==='pin'&&typeof l.pinId==='string'&&!!l.pinId))&&Array.isArray(l.samples)&&l.samples.length>=2&&l.samples.length<=1200&&l.samples[0]?.t===0&&l.samples[0]?.x===0&&l.samples[0]?.y===0&&l.samples.at(-1)?.t===1&&l.samples.every((s,i)=>s&&[s.t,s.x,s.y].every(finite)&&s.t>=0&&s.t<=1&&(!i||s.t>l.samples[i-1].t));
 }
@@ -43,17 +47,28 @@ function gesturePoint(samples:GestureLoop['samples'],u:number):Point{
  return {x:calc('x'),y:calc('y')};
 }
 export function gestureOffset(l:GestureLoop|PinLoop,time:number,master:number):Point{const phase=phaseAt(time,master,l.duration);return gesturePoint(l.samples,phase<=.5?phase*2:(1-phase)*2)}
+export function motionPose(motion:MotionAsset,phase:number):MotionPose{
+ if(motion.kind==='preset')return presetPose(motion.preset,phase);
+ const d=gesturePoint(motion.samples,phase<=.5?phase*2:(1-phase)*2);return {...d,angle:0,zoom:0};
+}
 export function animatedInstance(n:Instance,time:number,master:number):Instance{
  if(!n.loops?.length)return n;
  let x=0,y=0,angle=0,zoom=0;
+ const fx=n.flipX?-1:1,fy=n.flipY?-1:1;
+ const vector=(p:Point,scale:number,rotation:number)=>rotateVector({x:p.x*scale*fx,y:p.y*scale*fy},rotation);
  for(const l of n.loops){if(!l.enabled||l.kind==='pin')continue;const phase=phaseAt(time,master,l.duration);
   if(l.kind==='gesture'){const d=gesturePoint(l.samples,phase<=.5?phase*2:(1-phase)*2);x+=d.x;y+=d.y}
-  else {const wave=Math.sin(2*Math.PI*phase);x+=l.x*wave;y+=l.y*wave;angle+=l.angle*(l.preset==='turn'?phase:wave);zoom+=l.zoom*wave}
+  else if(l.kind==='motion'){
+   const d=motionPose(l.motion,phase),v=vector(rotateVector({x:d.x*l.amplitude,y:d.y*l.amplitude},l.orientation),n.scale,n.rotation);
+   x+=v.x;y+=v.y;angle+=d.angle*l.amplitude*fx*fy;zoom+=d.zoom*l.amplitude;
+  }else {const wave=Math.sin(2*Math.PI*phase);x+=l.x*wave;y+=l.y*wave;angle+=l.angle*(l.preset==='turn'?phase:wave);zoom+=l.zoom*wave}
  }
- return {...n,x:n.x+x,y:n.y+y,rotation:n.rotation+angle,scale:n.scale*Math.exp(Math.max(-5,Math.min(5,zoom)))};
+ const rotation=n.rotation+angle,scale=n.scale*Math.exp(Math.max(-5,Math.min(5,zoom)));
+ const pivot=n.pivot??{x:0,y:0},before=vector(pivot,n.scale,n.rotation),after=vector(pivot,scale,rotation);
+ return {...n,x:n.x+x+before.x-after.x,y:n.y+y+before.y-after.y,rotation,scale};
 }
 export function rebaseLoops(loops:VisualLoop[]|undefined,map:(p:Point)=>Point,handedness:number):VisualLoop[]|undefined{
- return loops?.map(l=>l.kind==='pin'?l:l.kind==='gesture'?{...l,samples:l.samples.map(s=>({...s,...map(s)}))}:{...l,...map(l),angle:l.angle*handedness});
+ return loops?.map(l=>l.kind==='pin'||l.kind==='motion'?l:l.kind==='gesture'?{...l,samples:l.samples.map(s=>({...s,...map(s)}))}:{...l,...map(l),angle:l.angle*handedness});
 }
 export function childrenAt(p:Project,path:string[]):Instance[]{
  let children=p.scene;

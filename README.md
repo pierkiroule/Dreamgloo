@@ -35,3 +35,6 @@ Dans **Animer**, choisis une invention, fixe son cycle et enregistre un déplace
 
 ### Édition fractale
 Dans Animer, entre dans une invention, groupe plusieurs éléments, ou délie une branche pour la rendre indépendante. Pose des points et tire-les pour enregistrer des boucles ; ancre ou articule un point si nécessaire. Chaque niveau possède son propre maillage d'animation.
+
+### Motion Stickers
+Dans Animer, glisse un mouvement sur une invention ou sélectionne-la puis touche une carte. Dessine tes propres mouvements pour les retrouver dans la bibliothèque. Déplace le pivot orange au repos et règle l'amplitude, la direction et la durée de chaque clip.
