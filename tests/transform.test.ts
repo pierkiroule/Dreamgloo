@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {empty,instance,group,validateProject} from '../src/engine.ts';
-import {center,duplicateSelection,gestureTransform,mapPoint,mirrorSelection,selectionBounds,transformSelection} from '../src/transform.ts';
+import {center,duplicateSelection,gestureTransform,mapPoint,mirrorSelection,selectionBounds,transformSelection,pickSceneNode} from '../src/transform.ts';
 const close=(a:number,b:number)=>assert(Math.abs(a-b)<1e-8,`${a} != ${b}`);
 const p0=()=>({...empty(),photos:[{id:'p',name:'photo',data:'data:image/png;base64,AA==',width:1000,height:1000}],fragments:[{id:'f',name:'cut',photoId:'p',mask:{kind:'rect' as const,points:[{x:100,y:100},{x:200,y:300}]}}]});
 test('selection bounds use clipped fragment rather than full source and follow nested transforms',()=>{
@@ -36,4 +36,11 @@ test('scale is bounded and old projects remain valid without mirror flags',()=>{
  assert.equal(transformSelection(p.scene,[a.id],pivot,pivot,1000)[0].scale,20);
  assert.equal(transformSelection(p.scene,[a.id],pivot,pivot,0)[0].scale,.05);
  assert.throws(()=>validateProject({...p,scene:[{...a,flipX:'true'}]}));
+});
+
+test('tap fallback selects visually topmost sticker and respects depth and empty space',()=>{
+ const p=p0(),a=instance('f',100,100),b=instance('f',100,100);assert.equal(pickSceneNode(p,[a,b],{x:100,y:100}),b.id);assert.equal(pickSceneNode(p,[{...a,depth:2},b],{x:100,y:100}),a.id);assert.equal(pickSceneNode(p,[a],{x:500,y:500}),undefined);
+});
+test('small and nested stickers remain selectable in a forgiving touch area',()=>{
+ let p=p0();const a=instance('f',220,220);a.scale=.1;p.scene=[a];assert.equal(pickSceneNode(p,p.scene,{x:230,y:220}),a.id);p=group(p,[a.id],'nested');assert.equal(pickSceneNode(p,p.scene,{x:230,y:220}),p.scene[0].id);
 });

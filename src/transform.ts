@@ -74,3 +74,10 @@ export function decomposeSelection(p:Project,ids:string[]){
  const scene=p.scene.flatMap(n=>{if(!ids.includes(n.id))return [n];const parts=expandSymbolInstance(p,n);if(!parts){selected.push(n.id);return [n]}changed=true;selected.push(...parts.map(x=>x.id));return parts});
  return {scene,ids:selected,changed};
 }
+
+// A transparent SVG region or a tiny sticker must still be selectable by touch.
+// Prefer actual painted DOM targets; this fallback uses expanded bounds in paint order.
+export function pickSceneNode(p:Project,scene:Instance[],point:Point,tolerance=12):string|undefined{
+ const ordered=[...scene].sort((a,b)=>a.depth-b.depth).reverse();
+ return ordered.find(n=>{const b=selectionBounds(p,[n],[n.id]);return b&&point.x>=b.x-tolerance&&point.x<=b.x+b.w+tolerance&&point.y>=b.y-tolerance&&point.y<=b.y+b.h+tolerance})?.id;
+}

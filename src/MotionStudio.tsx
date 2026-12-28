@@ -53,8 +53,8 @@ export function MotionStudio(props:Props){
  function tileMove(e:React.PointerEvent<HTMLButtonElement>){const d=drag.current;if(!d||d.id!==e.pointerId)return;if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)>7){d.moved=true;stop();setArmed(null);setPlacingPivot(false)}if(d.moved)setDragGhost({asset:d.asset,x:e.clientX,y:e.clientY})}
  function tileUp(e:React.PointerEvent<HTMLButtonElement>,cancel=false){const d=drag.current;if(!d||d.id!==e.pointerId)return;drag.current=null;lastPointer.current=performance.now();setDragGhost(null);if(cancel)return;if(!d.moved){tapAsset(d.asset);return}const path=targetPath(document.elementFromPoint(e.clientX,e.clientY));if(path)apply(d.asset,path);else setNote('Dépose le mouvement sur une image.')}
  function svgDown(e:React.PointerEvent<SVGSVGElement>){
-  if(e.button!==0||pivotDrag.current)return;
-  if((placingPivot||(e.target as Element).closest('[data-motion-pivot]'))&&node&&!playing&&mat){
+  if((e.pointerType==='mouse'&&e.button!==0)||pivotDrag.current)return;
+  if(placingPivot&&node&&!playing&&mat){
    const inv=invertMatrix(mat),screen=e.currentTarget.getScreenCTM()?.inverse();if(!inv||!screen)return;
    const start=applyMatrix(inv,new DOMPoint(e.clientX,e.clientY).matrixTransform(screen));
    const {base}=beginPivotPlacement(pivot,start,placingPivot);
@@ -85,7 +85,7 @@ export function MotionStudio(props:Props){
  {armed&&!placingPivot&&<div className="motion-armed">Dépose « {armed.name} » sur une image <button onClick={()=>setArmed(null)}>×</button></div>}
  </MotionStage>
  <div className="motion-crumb">{scope.length>0&&<button disabled={!!pivotDraft} onClick={back} aria-label="Remonter">←</button>}<span>Scène{scope.map((_,i)=>{const n=nodeAt(p,scope.slice(0,i+1));return n?' / '+nameOf(p,n.ref):''})}</span>{node&&<button disabled={playing||!!pivotDraft} onClick={()=>setFocus(!focus)}>{focus?'Vue large':'Zoom'}</button>}{def?.children.length? <button disabled={!!pivotDraft} onClick={()=>enter()}>Entrer ↳</button>:null}</div>
- {(scopeNodes.length>1||grouping)&&<div className="loop-objects motion-objects">{scopeNodes.map(n=><button key={n.id} disabled={!!pivotDraft} className={(grouping?members.includes(n.id):selected.at(-1)===n.id)?'chosen':''} onClick={()=>{const path=[...scope,n.id];if(armed)apply(armed,path);else choose(path)}}>{nameOf(p,n.ref)}</button>)}</div>}
+ {(scopeNodes.length>0||grouping)&&<div className="loop-objects motion-objects">{scopeNodes.map(n=><button key={n.id} disabled={!!pivotDraft} className={(grouping?members.includes(n.id):selected.at(-1)===n.id)?'chosen':''} onClick={()=>{const path=[...scope,n.id];if(armed)apply(armed,path);else choose(path)}}>{nameOf(p,n.ref)}</button>)}</div>}
  {grouping?<div className="toolbar"><button onClick={toggleGroup}>Annuler</button><button className="primary" disabled={members.length<2} onClick={group}>Créer une invention ({members.length})</button></div>:<>
  <div className="motion-library"><div className="motion-heading"><h2>Mouvements</h2><button disabled={(p.motions?.length??0)>=MAX_MOTIONS} onClick={()=>setDraw(!draw)}>{draw?'Fermer':'＋ Dessiner'}</button></div><p className="subtle">Glisse sur une image ou touche un mouvement.</p>
  {draw&&<MotionDraw count={p.motions?.length??0} onClose={()=>setDraw(false)} onSave={asset=>{if(validMotionAsset(asset)){onChange({...p,motions:[...(p.motions??[]),asset]});setDraw(false);setNote('Mouvement ajouté à ta bibliothèque.')}}}/>}

@@ -8,7 +8,7 @@ const FragmentView=React.memo(function FragmentView({p,refId}:{p:Project;refId:s
  const clip=useId();const f=p.fragments.find(f=>f.id===refId);const photo=p.photos.find(a=>a.id===f?.photoId);
  if(!f||!photo)return null;
  const b=bounds(f.mask),s=180/Math.max(b.w,b.h);
- return <g transform={`scale(${s}) translate(${-b.x-b.w/2} ${-b.y-b.h/2})`}><defs><clipPath id={clip}><path d={maskPath(f.mask)} clipRule={f.mask.kind==='compound'?'evenodd':'nonzero'}/></clipPath></defs><image style={{filter:isVector(photo.data)?undefined:photoFilter(p.photoStyle)}} href={photo.data} width={photo.width} height={photo.height} clipPath={`url(#${clip})`}/></g>
+ return <g transform={`scale(${s}) translate(${-b.x-b.w/2} ${-b.y-b.h/2})`}><rect x={b.x} y={b.y} width={b.w} height={b.h} fill="transparent" pointerEvents="all"/><defs><clipPath id={clip}><path d={maskPath(f.mask)} clipRule={f.mask.kind==='compound'?'evenodd':'nonzero'}/></clipPath></defs><image style={{filter:isVector(photo.data)?undefined:photoFilter(p.photoStyle)}} href={photo.data} width={photo.width} height={photo.height} clipPath={`url(#${clip})`}/></g>
 });
 type AnimationView={time:number;selection?:string};
 export function NodeView({p,node,depth=0,animation,path=[]}:{p:Project;node:Instance;depth?:number;animation?:AnimationView;path?:string[]}){

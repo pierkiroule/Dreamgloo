@@ -14,8 +14,7 @@
     "perfect-freehand": "1.2.3",
     "polygon-clipping": "0.15.7",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "react-moveable": "0.56.0"
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
