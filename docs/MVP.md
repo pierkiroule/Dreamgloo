@@ -1,4 +1,6 @@
-# MVP
-P0 : patrimoine photographique détouré et documenté (cible 200 fragments), recherche locale, quatre propositions à partir d'une intention, composition déterministe par seed, éditeur tactile (ajout, suppression, déplacement, rotation, échelle, calques), journal des événements, sauvegarde JSON et fonctionnement hors ligne. P1 : PDF A4/A3 de fragments et compositions, statistiques descriptives, annotations et comparaison locale. P2 : animation gestuelle, voix, export vidéo. Reporter reconnaissance physique, apprentissage collectif, cloud, paiement, dossiers patients avancés et Play.
-Sprint 1 : petit corpus de 20–30 fragments licites, 3 opérateurs, 4 propositions, édition et undo/replay ; valider esthétique avant extension. Sprint 2 : 200 fragments, 10 opérateurs, recherche et PWA. Sprint 3 : impression et statistiques. Sprint 4 : mémoire et apprentissage local explicite. Sprint 5 : animation/export.
-Critères : build et tests reproductibles, tactile fluide, scènes rejouables, aucun appel réseau en mode séance, provenance vérifiée, export/import sans perte. Objectif génération <1 s à mesurer sur appareil cible. Tester sans données réelles.
+# MVP refondu
+P0 : Finder Openverse CC0/PDM et import local, découpe exclusivement manuelle (lasso, polygone, rectangle, ellipse), bibliothèque IndexedDB et export/import JSON, composer tactile, symboles récursifs, historique d'opérations, PWA.
+P1 : Cutter avancé (Bézier, pinceau, gomme, contour), gestes multipoints, édition de symboles existants, miniatures cadrées, export image/planche.
+P2 : Stage Three.js véritable 2,5D, portails, animation par démonstration, timelines locales et pouvoirs.
+P3 : caméra, audioréactivité, export vidéo Mediabunny, moteur procédural fondé sur la collection locale.
+Aucune segmentation, aucun corpus massif, aucun LLM Wiki obligatoire. Interface accessible aux enfants : validation utilisateur nécessaire.

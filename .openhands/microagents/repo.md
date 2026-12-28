@@ -1,2 +1,2 @@
 # DreamGloo
-Lire AGENTS.md et STATUS.md au début de la tâche. Lire uniquement les documents utiles. Respecter le périmètre du sprint, tester, mettre à jour STATUS.md. Ne jamais utiliser de données cliniques réelles.
+Lire AGENTS.md, STATUS.md et docs/MVP.md. Refonte manuelle local-first. Pas de segmentation ni de corpus automatique, pas d'IA à l'exécution. Tester une brique à la fois, documenter.
