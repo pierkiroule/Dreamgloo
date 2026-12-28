@@ -1,13 +1,14 @@
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
+import {LIBRARY_MIME,type LibraryItem} from './stickyLibrary';
 import Moveable from 'react-moveable';
 import {type Instance,type Point,type Project} from './engine';
 import {center,gestureTransform,selectionBounds,transformSelection,type Box} from './transform';
-type Props={p:Project;selected:string[];onSelect:(ids:string[])=>void;onCommit:(scene:Instance[],action:string)=>void;renderNode:(n:Instance)=>React.ReactNode;multi:boolean};
+type Props={p:Project;selected:string[];onSelect:(ids:string[])=>void;onCommit:(scene:Instance[],action:string)=>void;renderNode:(n:Instance)=>React.ReactNode;multi:boolean;onLibraryDrop?:(item:LibraryItem,point:Point)=>void};
 type Gesture={ids:string[];base:Instance[];initial:Instance[];latest:Instance[];points:Map<number,Point>;start:Point[];changed:boolean};
 function at(svg:SVGSVGElement,x:number,y:number):Point{
  const m=svg.getScreenCTM();if(!m)return {x,y};const p=new DOMPoint(x,y).matrixTransform(m.inverse());return {x:p.x,y:p.y};
 }
-export function ComposerStage({p,selected,onSelect,onCommit,renderNode,multi}:Props){
+export function ComposerStage({p,selected,onSelect,onCommit,renderNode,multi,onLibraryDrop}:Props){
  const svg=useRef<SVGSVGElement>(null),stage=useRef<HTMLDivElement>(null),moveable=useRef<Moveable>(null);
  const [proxy,setProxy]=useState<HTMLDivElement|null>(null),[screen,setScreen]=useState<Box|null>(null),[preview,setPreview]=useState<Instance[]|null>(null),[touching,setTouching]=useState(false);
  const drag=useRef<Gesture|null>(null),handle=useRef<{base:Instance[];latest:Instance[];ids:string[];pivot:Point;changed:boolean}|null>(null);
@@ -49,7 +50,7 @@ export function ComposerStage({p,selected,onSelect,onCommit,renderNode,multi}:Pr
  function endHandle(){const h=handle.current;handle.current=null;setPreview(null);if(proxy)proxy.style.transform='';if(h?.changed)onCommit(h.latest,'transform');else moveable.current?.updateRect()}
  const previewBox=touching?selectionBounds(p,scene,selected):null;
  return <div className="stage" ref={stage}>
-  <svg ref={svg} aria-label="Scène tactile" viewBox="0 0 800 520" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={cancel} onLostPointerCapture={e=>{if(drag.current?.points.has(e.pointerId))cancel()}}>
+  <svg ref={svg} aria-label="Scène tactile" viewBox="0 0 800 520" onDragOver={e=>{if(e.dataTransfer.types.includes(LIBRARY_MIME)){e.preventDefault();e.dataTransfer.dropEffect='copy'}}} onDrop={e=>{if(!e.dataTransfer.types.includes(LIBRARY_MIME))return;e.preventDefault();try{const item=JSON.parse(e.dataTransfer.getData(LIBRARY_MIME)) as LibraryItem;if(!/^[a-z0-9-]+$/.test(item.id)||item.image!=='fragments/'+item.id+'.webp')return;onLibraryDrop?.(item,at(e.currentTarget,e.clientX,e.clientY))}catch{}}} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={cancel} onLostPointerCapture={e=>{if(drag.current?.points.has(e.pointerId))cancel()}}>
    {[...scene].sort((a,b)=>a.depth-b.depth).map(n=><g key={n.id} data-node-id={n.id}>{renderNode(n)}</g>)}
    {previewBox&&<rect x={previewBox.x} y={previewBox.y} width={previewBox.w} height={previewBox.h} fill="none" stroke="#a6773e" strokeWidth="1.5" strokeDasharray="5 4" vectorEffect="non-scaling-stroke" pointerEvents="none"/>}
   </svg>

@@ -1,0 +1,402 @@
+[
+  {
+    "record": "cma-102149",
+    "name": {
+      "fr": "Pince",
+      "en": "Pliers"
+    },
+    "category": "tools"
+  },
+  {
+    "record": "cma-105541",
+    "name": {
+      "fr": "Amphore",
+      "en": "Amphora"
+    },
+    "category": "curiosities"
+  },
+  {
+    "record": "cma-118475",
+    "name": {
+      "fr": "Pendentif ailé",
+      "en": "Winged pendant"
+    },
+    "category": "curiosities"
+  },
+  {
+    "record": "cma-119321",
+    "name": {
+      "fr": "Ciseaux",
+      "en": "Scissors"
+    },
+    "category": "tools"
+  },
+  {
+    "record": "cma-119326",
+    "name": {
+      "fr": "Théière",
+      "en": "Teapot"
+    },
+    "category": "curiosities"
+  },
+  {
+    "record": "cma-120821",
+    "name": {
+      "fr": "Éventail peint",
+      "en": "Painted fan"
+    },
+    "category": "curiosities"
+  },
+  {
+    "record": "cma-122512",
+    "name": {
+      "fr": "Chat",
+      "en": "Cat"
+    },
+    "category": "animals"
+  },
+  {
+    "record": "cma-124065",
+    "name": {
+      "fr": "Bague émeraude",
+      "en": "Emerald ring"
+    },
+    "category": "curiosities"
+  },
+  {
+    "record": "cma-126090",
+    "name": {
+      "fr": "Tête féline",
+      "en": "Feline head"
+    },
+    "category": "animals"
+  },
+  {
+    "record": "cma-126239",
+    "name": {
+      "fr": "Oiseau",
+      "en": "Bird"
+    },
+    "category": "animals"
+  },
+  {
+    "record": "cma-127704",
+    "name": {
+      "fr": "Hibou",
+      "en": "Owl"
+    },
+    "category": "animals"
+  },
+  {
+    "record": "cma-128945",
+    "name": {
+      "fr": "Figurine drapée",
+      "en": "Draped figure"
+    },
+    "category": "anatomy"
+  },
+  {
+    "record": "cma-130944",
+    "name": {
+      "fr": "Étui à ciseaux",
+      "en": "Scissors case"
+    },
+    "category": "tools"
+  },
+  {
+    "record": "cma-135162",
+    "name": {
+      "fr": "Ornement d'oreille",
+      "en": "Ear ornament"
+    },
+    "category": "anatomy"
+  },
+  {
+    "record": "cma-136836",
+    "name": {
+      "fr": "Œil",
+      "en": "Eye"
+    },
+    "category": "anatomy"
+  },
+  {
+    "record": "cma-140480",
+    "name": {
+      "fr": "Cuillère ancienne",
+      "en": "Antique spoon"
+    },
+    "category": "tools"
+  },
+  {
+    "record": "cma-141163",
+    "name": {
+      "fr": "Montre",
+      "en": "Watch"
+    },
+    "category": "instruments"
+  },
+  {
+    "record": "cma-142441",
+    "name": {
+      "fr": "Cruche dorée",
+      "en": "Golden jug"
+    },
+    "category": "curiosities"
+  },
+  {
+    "record": "cma-142773",
+    "name": {
+      "fr": "Horloge tour",
+      "en": "Tower clock"
+    },
+    "category": "instruments"
+  },
+  {
+    "record": "cma-143175",
+    "name": {
+      "fr": "Pendule",
+      "en": "Clock"
+    },
+    "category": "instruments"
+  },
+  {
+    "record": "cma-144862",
+    "name": {
+      "fr": "Oiseau gravé",
+      "en": "Engraved bird"
+    },
+    "category": "animals"
+  },
+  {
+    "record": "cma-148153",
+    "name": {
+      "fr": "Masque cornu",
+      "en": "Horned mask"
+    },
+    "category": "anatomy"
+  },
+  {
+    "record": "cma-148725",
+    "name": {
+      "fr": "Coffret doré",
+      "en": "Golden box"
+    },
+    "category": "curiosities"
+  },
+  {
+    "record": "cma-148796",
+    "name": {
+      "fr": "Grenouille",
+      "en": "Frog"
+    },
+    "category": "animals"
+  },
+  {
+    "record": "cma-149146",
+    "name": {
+      "fr": "Radeau miniature",
+      "en": "Miniature raft"
+    },
+    "category": "curiosities"
+  },
+  {
+    "record": "cma-150488",
+    "name": {
+      "fr": "Peigne fleuri",
+      "en": "Floral comb"
+    },
+    "category": "tools"
+  },
+  {
+    "record": "cma-151077",
+    "name": {
+      "fr": "Chien",
+      "en": "Dog"
+    },
+    "category": "animals"
+  },
+  {
+    "record": "cma-151714",
+    "name": {
+      "fr": "Fenêtre",
+      "en": "Window"
+    },
+    "category": "architecture"
+  },
+  {
+    "record": "cma-151472",
+    "name": {
+      "fr": "Escargot",
+      "en": "Snail"
+    },
+    "category": "animals"
+  },
+  {
+    "record": "cma-154710",
+    "name": {
+      "fr": "Cloche ancienne",
+      "en": "Ancient bell"
+    },
+    "category": "instruments"
+  },
+  {
+    "record": "cma-154738",
+    "name": {
+      "fr": "Poisson",
+      "en": "Fish"
+    },
+    "category": "animals"
+  },
+  {
+    "record": "cma-155432",
+    "name": {
+      "fr": "Pendentif crocodile",
+      "en": "Crocodile pendant"
+    },
+    "category": "animals"
+  },
+  {
+    "record": "cma-155499",
+    "name": {
+      "fr": "Tête sculptée",
+      "en": "Sculpted head"
+    },
+    "category": "anatomy"
+  },
+  {
+    "record": "cma-156640",
+    "name": {
+      "fr": "Femme au parapluie",
+      "en": "Woman with umbrella"
+    },
+    "category": "anatomy"
+  },
+  {
+    "record": "cma-159102",
+    "name": {
+      "fr": "Miroir ancien",
+      "en": "Ancient mirror"
+    },
+    "category": "curiosities"
+  },
+  {
+    "record": "cma-160469",
+    "name": {
+      "fr": "Chapeau orné",
+      "en": "Ornate hat"
+    },
+    "category": "curiosities"
+  },
+  {
+    "record": "cma-163542",
+    "name": {
+      "fr": "Masque vertical",
+      "en": "Vertical mask"
+    },
+    "category": "anatomy"
+  },
+  {
+    "record": "cma-168481",
+    "name": {
+      "fr": "Cuillère-peigne",
+      "en": "Spoon comb"
+    },
+    "category": "tools"
+  },
+  {
+    "record": "cma-172523",
+    "name": {
+      "fr": "Oiseau fantastique",
+      "en": "Fantastic bird"
+    },
+    "category": "animals"
+  },
+  {
+    "record": "cma-172541",
+    "name": {
+      "fr": "Oiseau à long bec",
+      "en": "Long-beaked bird"
+    },
+    "category": "animals"
+  },
+  {
+    "record": "cma-172659",
+    "name": {
+      "fr": "Danseuse",
+      "en": "Dancer"
+    },
+    "category": "anatomy"
+  },
+  {
+    "record": "cma-302194",
+    "name": {
+      "fr": "Portrait à la montre",
+      "en": "Portrait with watch"
+    },
+    "category": "anatomy"
+  },
+  {
+    "record": "cma-423613",
+    "name": {
+      "fr": "Base de colonne",
+      "en": "Column base"
+    },
+    "category": "architecture"
+  },
+  {
+    "record": "cma-447828",
+    "name": {
+      "fr": "Boîte au papillon",
+      "en": "Butterfly box"
+    },
+    "category": "curiosities"
+  },
+  {
+    "record": "cma-95018",
+    "name": {
+      "fr": "Porte ouvragée",
+      "en": "Decorated door"
+    },
+    "category": "architecture"
+  },
+  {
+    "record": "cma-95817",
+    "name": {
+      "fr": "Casque",
+      "en": "Helmet"
+    },
+    "category": "curiosities"
+  },
+  {
+    "record": "cma-96992",
+    "name": {
+      "fr": "Boîte sphérique",
+      "en": "Round box"
+    },
+    "category": "curiosities"
+  },
+  {
+    "record": "cma-97472",
+    "name": {
+      "fr": "Sceau turquoise",
+      "en": "Turquoise seal"
+    },
+    "category": "curiosities"
+  },
+  {
+    "record": "cma-98887",
+    "name": {
+      "fr": "Éventail de mariage",
+      "en": "Wedding fan"
+    },
+    "category": "curiosities"
+  },
+  {
+    "record": "cma-99259",
+    "name": {
+      "fr": "Vase noir et blanc",
+      "en": "Black and white vase"
+    },
+    "category": "curiosities"
+  }
+]

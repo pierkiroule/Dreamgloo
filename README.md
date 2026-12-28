@@ -38,3 +38,19 @@ Dans Animer, entre dans une invention, groupe plusieurs éléments, ou délie un
 
 ### Motion Stickers
 Dans Animer, glisse un mouvement sur une invention ou sélectionne-la puis touche une carte. Dessine tes propres mouvements pour les retrouver dans la bibliothèque. Déplace le pivot orange au repos et règle l'amplitude, la direction et la durée de chaque clip.
+
+### StickyLibrary
+
+Depuis la Photothèque ou directement dans Assembler, ouvre **Library**. Touche un fragment pour l'ajouter à la scène ; sur ordinateur, fais-le glisser de la grille intégrée à Assembler vers la scène. Les fragments sont des images WebP transparentes CC0, enregistrées en objets natifs dans le projet local. Favoris et recherche sont locaux. Les inventions sauvegardées et celles qui portent des boucles restent accessibles dans les onglets dédiés.
+
+Fabrication hors application (Python 3, Pillow, numpy, scipy) :
+
+```bash
+python -m pip install Pillow numpy scipy
+python scripts/build-library.py --work /tmp/sticky-library --providers cleveland
+# Examiner les planches contact-*.jpg, puis éditer scripts/library-review.json.
+python scripts/build-library.py --work /tmp/sticky-library --publish scripts/library-review.json
+npm test && npm run build
+```
+
+Le fichier de validation contient les notices effectivement retenues et les noms éditoriaux bilingues. Le détourage déterministe ne convient qu'aux fonds simples ; les candidats avec défauts importants sont exclus. Le Cleveland Museum of Art Open Access fournit les notices CC0. Les adaptateurs optionnels Met et Wikimedia utilisent exclusivement les données de licence originales, mais leurs API étaient indisponibles lors de cette collecte. Les fichiers sources ne sont pas inclus dans le dépôt. La collection existante et le découpage manuel restent inchangés.

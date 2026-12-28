@@ -1,0 +1,10 @@
+{
+ "animals":{"rabbit":"Lapin","bird":"Oiseau","fish":"Poisson","butterfly":"Papillon","snail":"Escargot","horse":"Cheval","cat":"Chat","dog":"Chien","frog":"Grenouille","owl":"Hibou","crab":"Crabe","turtle":"Tortue"},
+ "anatomy":{"eye":"Œil","hand":"Main","mouth":"Bouche","ear":"Oreille","head":"Tête","mask":"Masque","foot":"Pied"},
+ "instruments":{"compass":"Boussole","watch":"Montre","balance":"Balance","telescope":"Télescope","clock":"Horloge","bell":"Cloche","flute":"Flûte"},
+ "tools":{"hammer":"Marteau","pliers":"Pince","scissors":"Ciseaux","key":"Clé","sword":"Épée","knife":"Couteau","mirror":"Miroir"},
+ "nature":{"flame":"Flamme","cloud":"Nuage","leaf":"Feuille","flower":"Fleur","stone":"Pierre","shell":"Coquillage","coral":"Corail"},
+ "mechanisms":{"gear":"Engrenage","spring":"Ressort","wheel":"Roue","propeller":"Hélice","lock":"Serrure"},
+ "architecture":{"door":"Porte","window":"Fenêtre","staircase":"Escalier","column":"Colonne","arch":"Arche"},
+ "curiosities":{"balloon":"Montgolfière","crown":"Couronne","suitcase":"Valise","umbrella":"Parapluie","vase":"Vase","teapot":"Théière","bottle":"Bouteille","fan":"Éventail","chair":"Chaise","shoe":"Chaussure","hat":"Chapeau","lamp":"Lampe","cup":"Tasse","helmet":"Casque","basket":"Panier","jug":"Cruche","spoon":"Cuillère","comb":"Peigne","ring":"Bague","pendant":"Pendentif","figurine":"Figurine","incense burner":"Encensoir","amphora":"Amphore","seal":"Sceau","box":"Boîte","bowl":"Bol"}
+}

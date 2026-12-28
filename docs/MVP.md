@@ -12,3 +12,6 @@ V0.8 : édition fractale dans Animer, points locaux (mobile/ancre/articulation),
 V0.9 : bibliothèque de mouvements réutilisables, dessin de trajectoire, glisser-déposer et pivot local par instance. Le maillage devient avancé/compatibilité. Voir [Visual Loop Machine](VISUAL_LOOP_MACHINE.md).
 
 V0.9.1 : clarification du pivot, retrait du maillage actif (ancien format importable), horloge séparée du reste de l'interface et mouvements contextuels.
+
+### StickyLibrary (pack éditorial)
+Catalogue JSON par fragment (identité stable, nom bilingue, catégorie, provenance, licence CC0, image/miniature, dimensions, pivot normalisé et ancres extensibles). Pipeline hors runtime, validation éditoriale explicite. Import en Photo + Fragment natifs, instance réutilisable ; les médias importés vivent dans le projet IndexedDB. Le service worker précache seulement le catalogue et les ressources core existantes, puis met en cache les images effectivement consultées. Aucun moteur de segmentation automatique livré côté utilisateur.
