@@ -1,6 +1,8 @@
 # StickyStache
 Ancien nom : DreamGloo. Le dépôt et la base IndexedDB historiques sont conservés pour préserver les créations.
-Le studio de l'imaginaire vivant. Découpe. Assemble. Anime. Voyage. Rêve.
+Le collage photo à moustaches surréalistes !
+
+Cut. Stick. Loop. Forever.
 
 ## Prototype V0.1
 Trouver des photos via Openverse (CC0 exclusivement) ou importer les siennes, découper manuellement, constituer une bibliothèque locale, composer et ranger des inventions imbriquées. Le rendu SVG 2D préserve les masques et les définitions de symboles. Aucun serveur ni IA pour la création.
