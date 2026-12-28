@@ -1,2 +1,0 @@
-# Décisions
-2026-12-28 — abandon de la collecte massive, des modèles de segmentation et du LLM Wiki obligatoire. Patrimoine créé localement par l'utilisateur. SVG natif pour masque et scène du premier prototype : aucune dépendance graphique lourde. Three.js prévu ensuite sur le contrat de scène. Openverse CC0/PDM à la demande. IndexedDB et export JSON. Pro et Play réutiliseront le moteur. Aucun déploiement/merge autorisé dans cette tâche.
