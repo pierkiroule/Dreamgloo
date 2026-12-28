@@ -1,5 +1,5 @@
 # MVP refondu
-P0 : Finder Openverse CC0/PDM et import local, découpe exclusivement manuelle (lasso, polygone, rectangle, ellipse), bibliothèque IndexedDB et export/import JSON, composer tactile, symboles récursifs, historique d'opérations, PWA.
+P0 : Finder Openverse CC0 et import local, découpe exclusivement manuelle (lasso, polygone, rectangle, ellipse), bibliothèque IndexedDB et export/import JSON, composer tactile, symboles récursifs, historique d'opérations, PWA.
 P1 : Cutter avancé (Bézier, pinceau, gomme, contour), gestes multipoints, édition de symboles existants, miniatures cadrées, export image/planche.
 P2 : Stage Three.js véritable 2,5D, portails, animation par démonstration, timelines locales et pouvoirs.
 P3 : caméra, audioréactivité, export vidéo Mediabunny, moteur procédural fondé sur la collection locale.

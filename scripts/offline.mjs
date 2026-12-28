@@ -1,6 +1,6 @@
 import {readdir,readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-const files=['./','./index.html','./manifest.webmanifest','./icon.svg',...(await readdir('dist/assets')).map(x=>'./assets/'+x)];
+const files=['./','./index.html','./manifest.webmanifest','./icon.svg',...(await readdir('dist/starter')).map(x=>'./starter/'+x),...(await readdir('dist/assets')).map(x=>'./assets/'+x)];
 const hash=createHash('sha256');for(const f of files.slice(1))hash.update(await readFile('dist/'+f.slice(2)));
 await writeFile('dist/sw.js',`const CACHE='dreamgloo-${hash.digest('hex').slice(0,16)}';const FILES=${JSON.stringify(files)};
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));

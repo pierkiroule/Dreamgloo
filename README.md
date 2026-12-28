@@ -2,7 +2,7 @@
 Le studio de l'imaginaire vivant. Découpe. Assemble. Anime. Voyage. Rêve.
 
 ## Prototype V0.1
-Trouver des photos via Openverse (CC0/PDM) ou importer les siennes, découper manuellement, constituer une bibliothèque locale, composer et ranger des inventions imbriquées. Le rendu SVG 2D préserve les masques et les définitions de symboles. Aucun serveur ni IA pour la création.
+Trouver des photos via Openverse (CC0 exclusivement) ou importer les siennes, découper manuellement, constituer une bibliothèque locale, composer et ranger des inventions imbriquées. Le rendu SVG 2D préserve les masques et les définitions de symboles. Aucun serveur ni IA pour la création.
 ```sh
 npm ci
 npm test
@@ -11,3 +11,6 @@ npm run dev
 ```
 Node 22.18+ (tests TypeScript natifs), navigateur moderne. Pour tester la PWA hors ligne : npm run build puis npm run preview, charger une fois en ligne et attendre l'installation du service worker. Import/export JSON contient les photos : conserver le fichier en lieu sûr. Vérifier les droits à la source. La recherche nécessite Internet ; certains hôtes bloquent le téléchargement direct.
 Prototype non validé pour données cliniques. Voir STATUS.md.
+
+## Photothèque V0.2
+Dix photographies Smithsonian Open Access CC0 intégrées au pack local, avec provenance, familles et mots-clés. Les fiches relient chaque photo à ses fragments et inventions, y compris les symboles imbriqués. Le catalogue est dans `src/starter.json`. Les fichiers sont inclus dans le cache hors connexion. La recherche Web est filtrée sur CC0 ; télécharger manuellement si CORS bloque. Les métadonnées de licence ont été vérifiées sur les médias Smithsonian le 28 décembre 2026. Ne pas saisir de données patient dans une recherche Web.

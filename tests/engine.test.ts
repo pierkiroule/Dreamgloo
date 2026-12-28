@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {plainPoint,persistableProject,empty,instance,group,validGraph,validateProject,bounds,maskPath,commitScene} from '../src/engine.ts';
+import {searchablePhoto,photoRelations,plainPoint,persistableProject,empty,instance,group,validGraph,validateProject,bounds,maskPath,commitScene} from '../src/engine.ts';
 const fixture=()=>({...empty(),photos:[{id:'p',name:'test',data:'data:image/png;base64,AA==',width:100,height:100}],fragments:[{id:'f',name:'test',photoId:'p',mask:{kind:'rect' as const,points:[{x:10,y:15},{x:70,y:85}]}}]});
 test('manual cut geometry',()=>{const m=fixture().fragments[0].mask;assert.deepEqual(bounds(m),{x:10,y:15,w:60,h:70});assert.equal(maskPath(m),'M10 15h60v70h-60Z')});
 test('nested symbols retain distinct instances, offsets and references',()=>{const p=fixture();p.scene=[instance('f',100,100),instance('f',200,200)];const g=group(p,p.scene.map(n=>n.id),'pair');assert.equal(g.scene.length,1);assert.equal(g.symbols[0].children[0].x,-50);const h=group(g,g.scene.map(n=>n.id),'nested');assert.equal(h.symbols.length,2);assert.equal(h.symbols[1].children[0].ref,g.symbols[0].id);assert(validGraph(h));assert.deepEqual(validateProject(JSON.parse(JSON.stringify(h))),h)});
@@ -9,3 +9,5 @@ test('operation records previous and new state',()=>{const p=fixture();const q=c
 test('untrusted external image references rejected',()=>{const p=fixture();p.photos[0].data='https://example.com/image.jpg';assert.throws(()=>validateProject(p))});
 
 test('SVG-style points become plain cloneable coordinate records',()=>{class PlatformPoint{get x(){return 10} get y(){return 15} fn=()=>0;}const raw=new PlatformPoint(); assert.throws(()=>structuredClone(raw));assert.deepEqual(plainPoint(raw),{x:10,y:15});const p=fixture();p.fragments[0].mask.points[0]=raw;const safe=persistableProject(p);assert.deepEqual(structuredClone(safe).fragments[0].mask.points[0],{x:10,y:15});assert.deepEqual(validateProject(JSON.parse(JSON.stringify(safe))),safe);});
+test('photothèque search ignores accents, filters families and searches tags',()=>{const p=fixture();const a={...p.photos[0],name:'Érable',family:'Vivant',tags:['arbre','feuille']};assert(searchablePhoto(a,'erable feuille','Vivant'));assert(!searchablePhoto(a,'erable','Objets'));assert(!searchablePhoto(a,'oiseau'))});
+test('photo links follow fragments and nested inventions without duplicates',()=>{let p=fixture();p.scene=[instance('f')];p=group(p,p.scene.map(n=>n.id),'inner');p=group(p,p.scene.map(n=>n.id),'outer');const links=photoRelations(p,'p');assert.equal(links.fragments.length,1);assert.equal(links.symbols.length,2);assert.equal(links.sceneCount,1);assert.equal(photoRelations(p,'unknown').sceneCount,0)});
