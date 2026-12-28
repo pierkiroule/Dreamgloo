@@ -14,3 +14,6 @@ Prototype non validé pour données cliniques. Voir STATUS.md.
 
 ## Photothèque V0.2
 Dix photographies Smithsonian Open Access CC0 intégrées au pack local, avec provenance, familles et mots-clés. Les fiches relient chaque photo à ses fragments et inventions, y compris les symboles imbriqués. Le catalogue est dans `src/starter.json`. Les fichiers sont inclus dans le cache hors connexion. La recherche Web est filtrée sur CC0 ; télécharger manuellement si CORS bloque. Les métadonnées de licence ont été vérifiées sur les médias Smithsonian le 28 décembre 2026. Ne pas saisir de données patient dans une recherche Web.
+
+## Composer V0.3
+Glisser avec un doigt ; pincer et tourner avec deux doigts. Pour un réglage à la souris ou avec un doigt, les poignées Moveable entourent la sélection. Le mode sélection multiple permet d'ajouter ou retirer des éléments, puis de manipuler, dupliquer ou refléter le groupe. Les références aux images et symboles restent inchangées ; les nouvelles propriétés miroir sont facultatives dans les anciens projets. L'original et les masques sont conservés.

@@ -4,7 +4,7 @@ export const plainPoint=(p:Point):Point=>({x:p.x,y:p.y});
 export type Mask={kind:'lasso'|'polygon'|'rect'|'ellipse';points:Point[]};
 export type Photo={id:string;name:string;data:string;width:number;height:number;source?:string;license?:string;creator?:string;licenseUrl?:string;family?:string;tags?:string[];sourceTitle?:string;institution?:string;recordId?:string;mediaUrl?:string};
 export type Fragment={id:string;name:string;photoId:string;mask:Mask};
-export type Instance={id:string;ref:string;x:number;y:number;scale:number;rotation:number;opacity:number;depth:number};
+export type Instance={id:string;ref:string;x:number;y:number;scale:number;rotation:number;opacity:number;depth:number;flipX?:boolean;flipY?:boolean};
 export type SymbolDefinition={id:string;name:string;children:Instance[]};
 export type Operation={id:string;time:number;action:string;before:Instance[];after:Instance[]};
 export type Project={version:1;photos:Photo[];fragments:Fragment[];symbols:SymbolDefinition[];scene:Instance[];history:Operation[]};
@@ -49,7 +49,7 @@ export function validateProject(raw:unknown):Project{
  const p=raw as Project;
  const str=(s:unknown)=>typeof s==='string'&&s.length>0;
  const num=(n:unknown)=>typeof n==='number'&&Number.isFinite(n);
- const inst=(n:Instance)=>n&&str(n.id)&&str(n.ref)&&[n.x,n.y,n.scale,n.rotation,n.opacity,n.depth].every(num)&&n.scale>0&&n.opacity>=0&&n.opacity<=1;
+ const inst=(n:Instance)=>n&&str(n.id)&&str(n.ref)&&[n.x,n.y,n.scale,n.rotation,n.opacity,n.depth].every(num)&&n.scale>0&&(n.flipX===undefined||typeof n.flipX==='boolean')&&(n.flipY===undefined||typeof n.flipY==='boolean')&&n.opacity>=0&&n.opacity<=1;
  if(p.version!==1||!['photos','fragments','symbols','scene','history'].every(k=>Array.isArray((p as unknown as Record<string,unknown>)[k])))throw Error('Format non reconnu');
  const ids=[...p.photos,...p.fragments,...p.symbols].map(x=>x.id);
  if(new Set(ids).size!==ids.length||!p.photos.every(a=>str(a.id)&&str(a.name)&&typeof a.data==='string'&&/^data:image\/(png|jpeg|webp|gif);base64,/.test(a.data)&&num(a.width)&&num(a.height)&&a.width>0&&a.height>0)||!p.fragments.every(f=>str(f.id)&&str(f.name)&&p.photos.some(a=>a.id===f.photoId)&&f.mask&&['lasso','polygon','rect','ellipse'].includes(f.mask.kind)&&Array.isArray(f.mask.points)&&f.mask.points.length>=2&&f.mask.points.every(v=>num(v.x)&&num(v.y))&&bounds(f.mask).w>0&&bounds(f.mask).h>0)||!p.symbols.every(s=>str(s.id)&&str(s.name)&&Array.isArray(s.children)&&s.children.every(inst))||!p.scene.every(inst)||!p.history.every(e=>e&&str(e.id)&&num(e.time)&&str(e.action)&&Array.isArray(e.before)&&Array.isArray(e.after)&&e.before.every(inst)&&e.after.every(inst))||!validGraph(p))throw Error('Données ou références invalides');
