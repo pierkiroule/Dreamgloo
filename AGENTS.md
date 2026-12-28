@@ -1,4 +1,4 @@
-# DreamGloo — agent instructions
+# StickyStache — agent instructions (repository Dreamgloo)
 Studio of living photographic imagination. React/Vite/TypeScript, local-first, user-created photo library, manual, user-guided cuts only. Local deterministic color/edge assistance initiated by the user is allowed. No mass collection, automatic bulk segmentation, runtime AI, backend or paid API.
 Read STATUS.md and docs/MVP.md first. Keep tasks small and test actual behavior. No patient data in git, remote logs or prompts. No diagnosis or inferred symbolism. User assets remain local. Verify rights at original sources; never invent provenance.
 Preserve non-destructive masks, stable IDs, reusable nested symbol definitions/instances, versioned project data and operation history. Keep render-independent engine. Build/test before reporting success. Update STATUS.md. Feature branch only unless owner authorizes merge/deploy. No clinical use until privacy/security validated.

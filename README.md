@@ -1,4 +1,5 @@
-# DreamGloo•°
+# StickyStache
+Ancien nom : DreamGloo. Le dépôt et la base IndexedDB historiques sont conservés pour préserver les créations.
 Le studio de l'imaginaire vivant. Découpe. Assemble. Anime. Voyage. Rêve.
 
 ## Prototype V0.1

@@ -31,7 +31,7 @@ function Thumb({p,id}:{p:Project;id:string}){
  return <svg viewBox="-180 -180 360 360" aria-hidden="true"><NodeView p={p} node={{id,ref:id,x:0,y:0,scale:1,rotation:0,opacity:1,depth:0}}/></svg>
 }
 function App(){
- const [p,setP]=useState<Project>(empty),[ready,setReady]=useState(false),[tab,setTab]=useState('Trouver'),[message,setMessage]=useState(''),[storageStatus,setStorageStatus]=useState('Chargement…');
+ const [p,setP]=useState<Project>(empty),[ready,setReady]=useState(false),[tab,setTab]=useState('Accueil'),[message,setMessage]=useState(''),[storageStatus,setStorageStatus]=useState('Chargement…');
  const [photoId,setPhotoId]=useState(''),[cutSession,setCutSession]=useState(0);
  const [q,setQ]=useState(''),[results,setResults]=useState<Result[]>([]),[busy,setBusy]=useState(false),[pending,setPending]=useState<Result|null>(null);
  const [sourceChoice,setSourceChoice]=useState<SourceChoice>('auto'),[resolvedSource,setResolvedSource]=useState<Provider|null>(null);
@@ -64,7 +64,7 @@ function App(){
  function mirror(axis:'x'|'y'){const b=selectionBounds(p,p.scene,selected);if(b)edit(mirrorSelection(p.scene,selected,center(b),axis),'mirror-'+axis)}
  function undo(){const last=p.history.at(-1);if(!last)return;setRedo(x=>[...x,p.scene]);setP(old=>({...old,scene:last.before,history:old.history.slice(0,-1)}));setSelected([])}
  function redoScene(){const next=redo.at(-1);if(!next)return;setP(old=>commitScene(old,next,'redo'));setRedo(x=>x.slice(0,-1))}
- function download(){const url=URL.createObjectURL(new Blob([JSON.stringify(persistableProject(p))],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='dreamgloo-projet.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+ function download(){const url=URL.createObjectURL(new Blob([JSON.stringify(persistableProject(p))],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='stickystache-projet.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
  async function restore(file:File){try{const value=validateProject(JSON.parse(await file.text()));if(!confirm('Remplacer la collection actuelle ? Exporte-la avant si nécessaire.'))return;setP(value);setSelected([]);setRedo([]);setPhotoId('');setTab('Collection');setMessage('Projet restauré.')}catch(e){setMessage(String(e))}}
  function createSymbol(){if(!selected.length)return;setP(old=>group(old,selected,symbolName.trim()||'Invention '+(old.symbols.length+1)));setSelected([]);setSymbolName('');setRedo([]);setMessage('Invention rangée dans ta collection.')}
  const choices=[...p.fragments,...p.symbols].filter(f=>!q||tab!=='Collection'||f.name.toLocaleLowerCase().includes(q.toLocaleLowerCase()));
@@ -74,10 +74,16 @@ function App(){
  function showPhoto(id:string){setDetailId(id);setWebMode(false);setTab('Trouver')}
  function updatePhoto(id:string,patch:Partial<Photo>){setP(old=>({...old,photos:old.photos.map(a=>a.id===id?{...a,...patch}:a)}))}
  const active=p.scene.find(n=>n.id===selected.at(-1));
- return <div className="app"><header><div className="brand">dreamgloo<span>•°</span><small>Le studio de l’imaginaire vivant</small></div><div className="local">{storageStatus}</div></header>
- <nav>{[['Trouver','＋'],['Découper','✂'],['Collection','▦'],['Assembler','◈']].map(([t,i])=><button key={t} className={tab===t?'active':''} onClick={()=>{setTab(t);setMessage('');setQ('')}}><span>{i}</span>{t==='Trouver'?'Photothèque':t}</button>)}</nav>
+ function goTo(t:string){setTab(t);setMessage('');setQ('');if(t==='Trouver'){setDetailId('');setWebMode(false)}}
+ return <div className="app"><header><button className="sticky-brand" onClick={()=>goTo('Accueil')} aria-label="StickyStache, accueil"><img src={import.meta.env.BASE_URL+'brand/icon-192.png'} alt=""/><span>Sticky<span>Stache</span></span></button><div className="local">{storageStatus}</div></header>
+ <nav aria-label="Navigation principale">{[['Accueil','⌂'],['Trouver','＋'],['Découper','✂'],['Collection','▦'],['Assembler','◈']].map(([t,i])=><button key={t} className={tab===t?'active':''} aria-current={tab===t?'page':undefined} onClick={()=>goTo(t)}><span aria-hidden="true">{i}</span>{t==='Trouver'?'Photothèque':t}</button>)}</nav>
  {!ready?<main><p>{storageStatus}</p></main>:<main>
  {message&&<div className="notice" role="status">{message}<button aria-label="Fermer" onClick={()=>setMessage('')}>×</button></div>}
+ {tab==='Accueil'&&<section className="home-studio" aria-labelledby="home-title">
+ <div className="home-hero"><div className="home-logo"><img src={import.meta.env.BASE_URL+'brand/stickystache.webp'} alt="StickyStache : appareil photo à moustache retroussée" width="768" height="768" fetchPriority="high"/></div><div className="home-copy"><h1 id="home-title">Les images<br/>impossibles<span>.</span></h1><p>Un atelier de collage pour transformer le réel en mondes imaginaires. Une photo, un fragment, une invention.</p><div className="home-actions"><button className="primary" onClick={()=>goTo('Trouver')}>Entrer dans l’atelier <span aria-hidden="true">→</span></button>{p.scene.length>0&&<button className="secondary" onClick={()=>goTo('Assembler')}>Reprendre ma composition</button>}</div></div></div>
+ <div className="home-flow" aria-label="Les trois étapes de l’atelier"><button onClick={()=>goTo('Trouver')}><span className="home-step-icon" aria-hidden="true">＋</span><span><strong>Choisis</strong><small>Explore les photos ou prends les tiennes.</small></span><span aria-hidden="true">↗</span></button><button onClick={()=>goTo(photo?'Découper':'Trouver')}><span className="home-step-icon" aria-hidden="true">✂</span><span><strong>Découpe</strong><small>Libère un fragment de son image.</small></span><span aria-hidden="true">↗</span></button><button onClick={()=>goTo(p.fragments.length||p.symbols.length?'Assembler':'Trouver')}><span className="home-step-icon" aria-hidden="true">◈</span><span><strong>Assemble</strong><small>Invente quelque chose d’inattendu.</small></span><span aria-hidden="true">↗</span></button></div>
+ <div className="home-privacy"><span>Ton atelier reste sur cet appareil.</span><span>Sans compte · Sans IA</span></div>
+ </section>}
  {tab==='Trouver'&&<section>
  <div className="heading"><h1>Photothèque</h1><p>Explore les images, leurs fragments et leurs inventions.</p></div>
  <div className="toolbar library-switch"><button className={!webMode?'chosen':''} onClick={()=>{setWebMode(false);setDetailId('')}}>Mes photos · {p.photos.length}</button><button className={webMode?'chosen':''} onClick={()=>{setWebMode(true);setDetailId('')}}>Explorer le web CC0</button></div>
