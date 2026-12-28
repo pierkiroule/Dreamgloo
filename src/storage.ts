@@ -1,4 +1,4 @@
-import {empty,validateProject,type Project} from './engine';
+import {persistableProject,empty,validateProject,type Project} from './engine';
 const open=()=>new Promise<IDBDatabase>((resolve,reject)=>{
  const r=indexedDB.open('dreamgloo-studio',1);
  r.onupgradeneeded=()=>r.result.createObjectStore('projects');
@@ -13,7 +13,10 @@ export async function load():Promise<Project>{
 }
 export async function save(p:Project):Promise<void>{
  const db=await open();return new Promise((resolve,reject)=>{
- const t=db.transaction('projects','readwrite');t.objectStore('projects').put(p,'current');
+ try {
+ const t=db.transaction('projects','readwrite');
  t.oncomplete=()=>{db.close();resolve()};t.onerror=()=>{db.close();reject(t.error)};t.onabort=()=>{db.close();reject(t.error)};
+ t.objectStore('projects').put(persistableProject(p),'current');
+ }catch(error){db.close();reject(error)}
  });
 }

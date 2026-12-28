@@ -1,4 +1,6 @@
 export type Point={x:number;y:number};
+// SVG/DOM points can have non-cloneable platform prototypes. Keep only numbers.
+export const plainPoint=(p:Point):Point=>({x:p.x,y:p.y});
 export type Mask={kind:'lasso'|'polygon'|'rect'|'ellipse';points:Point[]};
 export type Photo={id:string;name:string;data:string;width:number;height:number;source?:string;license?:string;creator?:string;licenseUrl?:string};
 export type Fragment={id:string;name:string;photoId:string;mask:Mask};
@@ -8,6 +10,9 @@ export type Operation={id:string;time:number;action:string;before:Instance[];aft
 export type Project={version:1;photos:Photo[];fragments:Fragment[];symbols:SymbolDefinition[];scene:Instance[];history:Operation[]};
 export const uid=()=>crypto.randomUUID();
 export const empty=():Project=>({version:1,photos:[],fragments:[],symbols:[],scene:[],history:[]});
+export function persistableProject(p:Project):Project{
+ return {...p,fragments:p.fragments.map(f=>({...f,mask:{...f.mask,points:f.mask.points.map(plainPoint)}}))};
+}
 export function bounds(mask:Mask){
  const xs=mask.points.map(p=>p.x),ys=mask.points.map(p=>p.y);
  const x=Math.min(...xs),y=Math.min(...ys);

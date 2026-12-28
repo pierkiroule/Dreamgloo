@@ -1,6 +1,6 @@
 import React,{useEffect,useId,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {bounds,maskPath,uid,empty,instance,group,commitScene,validateProject,type Project,type Photo,type Mask,type Point,type Instance} from './engine';
+import {plainPoint,persistableProject,bounds,maskPath,uid,empty,instance,group,commitScene,validateProject,type Project,type Photo,type Mask,type Point,type Instance} from './engine';
 import {load,save} from './storage';
 import './style.css';
 
@@ -14,7 +14,7 @@ async function readPhoto(blob:Blob,name:string,meta:Partial<Photo>={}):Promise<P
  return {...meta,id:uid(),name,data,width:img.naturalWidth,height:img.naturalHeight};
 }
 function at(svg:SVGSVGElement,clientX:number,clientY:number):Point{
- const p=svg.createSVGPoint();p.x=clientX;p.y=clientY;const m=svg.getScreenCTM();return m?p.matrixTransform(m.inverse()):p;
+ const p=svg.createSVGPoint();p.x=clientX;p.y=clientY;const m=svg.getScreenCTM();return plainPoint(m?p.matrixTransform(m.inverse()):p);
 }
 function FragmentView({p,refId}:{p:Project;refId:string}){
  const clip=useId();const f=p.fragments.find(f=>f.id===refId);const photo=p.photos.find(a=>a.id===f?.photoId);
@@ -54,7 +54,7 @@ function App(){
  function update(key:keyof Instance,value:number){edit(p.scene.map(n=>selected.includes(n.id)?{...n,[key]:value}:n),'transform')}
  function undo(){const last=p.history.at(-1);if(!last)return;setRedo(x=>[...x,p.scene]);setP(old=>({...old,scene:last.before,history:old.history.slice(0,-1)}));setSelected([])}
  function redoScene(){const next=redo.at(-1);if(!next)return;setP(old=>commitScene(old,next,'redo'));setRedo(x=>x.slice(0,-1))}
- function download(){const url=URL.createObjectURL(new Blob([JSON.stringify(p)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='dreamgloo-projet.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+ function download(){const url=URL.createObjectURL(new Blob([JSON.stringify(persistableProject(p))],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='dreamgloo-projet.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
  async function restore(file:File){try{const value=validateProject(JSON.parse(await file.text()));if(!confirm('Remplacer la collection actuelle ? Exporte-la avant si nécessaire.'))return;setP(value);setSelected([]);setRedo([]);setPhotoId('');setTab('Collection');setMessage('Projet restauré.')}catch(e){setMessage(String(e))}}
  function createSymbol(){if(!selected.length)return;setP(old=>group(old,selected,symbolName.trim()||'Invention '+(old.symbols.length+1)));setSelected([]);setSymbolName('');setRedo([]);setMessage('Invention rangée dans ta collection.')}
  const choices=[...p.fragments,...p.symbols].filter(f=>!q||tab!=='Collection'||f.name.toLocaleLowerCase().includes(q.toLocaleLowerCase()));
