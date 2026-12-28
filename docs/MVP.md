@@ -10,3 +10,5 @@ V0.7 : premier looper visuel (voir [Visual Loop Machine](VISUAL_LOOP_MACHINE.md)
 V0.8 : édition fractale dans Animer, points locaux (mobile/ancre/articulation), triangulation et geste cyclique, groupement/déliaison/retouche à chaque niveau, compatibilité anciens projets. Voir le chapitre V0.8 de [Visual Loop Machine](VISUAL_LOOP_MACHINE.md).
 
 V0.9 : bibliothèque de mouvements réutilisables, dessin de trajectoire, glisser-déposer et pivot local par instance. Le maillage devient avancé/compatibilité. Voir [Visual Loop Machine](VISUAL_LOOP_MACHINE.md).
+
+V0.9.1 : clarification du pivot, retrait du maillage actif (ancien format importable), horloge séparée du reste de l'interface et mouvements contextuels.

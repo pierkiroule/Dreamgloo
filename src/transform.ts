@@ -61,7 +61,7 @@ export function rasterFrame(b:Box,maxPixels=1200):RasterFrame{
 export const sourcePoint=(f:RasterFrame,p:Point):Point=>({x:f.x+p.x*f.units,y:f.y+p.y*f.units});
 export const rasterPoint=(f:RasterFrame,p:Point):Point=>({x:(p.x-f.x)/f.units,y:(p.y-f.y)/f.units});
 export function expandSymbolInstance(p:Project,parent:Instance):Instance[]|null{
- const s=p.symbols.find(s=>s.id===parent.ref);if(!s||parent.loops?.length||parent.rig?.pins.length)return null;
+ const s=p.symbols.find(s=>s.id===parent.ref);if(!s||parent.loops?.some(l=>l.kind!=='pin'))return null;
  const offset=s.crop?center(bounds(s.crop)):{x:0,y:0};
  const handedness=(parent.flipX?-1:1)*(parent.flipY?-1:1);
  return s.children.map(n=>{const pos=mapPoint(parent,{x:n.x-offset.x,y:n.y-offset.y});

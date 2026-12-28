@@ -1,3 +1,4 @@
+import {recoverLegacyMotion} from './legacyMotion.ts';
 import {validMotionLibrary,type MotionAsset} from './motions.ts';
 import {validRig,type Rig} from './rig.ts';
 import {validLoop,type VisualLoop} from './loops.ts';
@@ -71,7 +72,7 @@ export function validateProject(raw:unknown):Project{
  if(!validMotionLibrary(p.motions)||p.version!==1||(p.loopDuration!==undefined&&(!Number.isInteger(p.loopDuration)||p.loopDuration<1||p.loopDuration>60))||!['photos','fragments','symbols','scene','history'].every(k=>Array.isArray((p as unknown as Record<string,unknown>)[k])))throw Error('Format non reconnu');
  const ids=[...p.photos,...p.fragments,...p.symbols].map(x=>x.id);
  if(new Set(ids).size!==ids.length||!p.photos.every(a=>str(a.id)&&str(a.name)&&typeof a.data==='string'&&/^data:image\/(png|jpeg|webp|gif);base64,/.test(a.data)&&num(a.width)&&num(a.height)&&a.width>0&&a.height>0)||!p.fragments.every(f=>str(f.id)&&str(f.name)&&p.photos.some(a=>a.id===f.photoId)&&validMask(f.mask))||!p.symbols.every(s=>str(s.id)&&str(s.name)&&Array.isArray(s.children)&&s.children.every(inst)&&(s.crop===undefined||(validMask(s.crop)&&s.children.length===1&&p.symbols.some(src=>src.id===s.children[0].ref)&&s.children[0].x===0&&s.children[0].y===0&&s.children[0].scale===1&&s.children[0].rotation===0&&s.children[0].opacity===1&&!s.children[0].flipX&&!s.children[0].flipY)))||!p.scene.every(inst)||!p.history.every(e=>e&&str(e.id)&&num(e.time)&&str(e.action)&&Array.isArray(e.before)&&Array.isArray(e.after)&&e.before.every(inst)&&e.after.every(inst))||!validGraph(p))throw Error('Données ou références invalides');
- return p;
+ return recoverLegacyMotion(p);
 }
 
 export function searchablePhoto(photo:Photo,query:string,family='Toutes'):boolean{
