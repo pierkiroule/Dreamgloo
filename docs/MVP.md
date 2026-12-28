@@ -24,3 +24,6 @@ Bibliothèque éditoriale de stickers préanimés, manipulation indivisible, tem
 
 ### Groupes et plans
 Niveau 0 = scène. Niveau 1+ = groupes de stickers indivisibles ou de groupes. Entrée par double-tap ou bouton, navigation par retour. Les groupes créés par l'utilisateur sont dégroupables ; si leur mouvement parent est actif, il doit être retiré avant de dégrouper pour ne pas perdre l'animation. Chaque niveau a son ordre Dessus/Dessous et ses pivots. Le moteur conserve une limite de profondeur de 32, y compris les parties internes.
+
+### Atelier à écran unique
+Le diorama est le centre de l'interface : barre basse fixe (Stickers, Jouer/Stop, Grouper, Annuler), retour de groupe et liste des objets en haut. Un tap sur un sticker ouvre ses commandes ; un double-tap sur un groupe entre dans son niveau. Les panneaux Stickers, Objets, Anime, Plus et Projet se ferment pour libérer la scène. Les commandes contextuelles ne redimensionnent pas la scène afin de garder les gestes précis. Lecture sans outils de sélection. Les exports restent SVG animé, SVG fixe et JSON.
