@@ -4,7 +4,7 @@ import {blankMask,brushMask,colorSelection,combineMask,gradient,invertMask,regul
 type Tool='lasso'|'polygon'|'rect'|'ellipse'|'wand'|'contour'|'brush'|'eraser'|'hand';
 type Camera={x:number;y:number;w:number;h:number};
 type Raster={data:Uint8ClampedArray;width:number;height:number;edges:Float32Array};
-type Props={photo:Photo;fragments:Fragment[];onSave:(mask:Mask,name:string,id?:string)=>string;onAdd:(id:string)=>void;renderThumb:(id:string)=>React.ReactNode};
+type Props={photo:Photo;fragments:Fragment[];onSave:(mask:Mask,name:string,id?:string)=>string;onAdd:(id:string)=>void;renderThumb:(id:string)=>React.ReactNode;startFull?:boolean;initialFragment?:Fragment;variation?:boolean};
 const tools:[Tool,string,string][]=[['lasso','〰','Lasso'],['contour','⌁','Contour'],['wand','✦','Baguette'],['polygon','⬠','Polygone'],['rect','□','Rectangle'],['ellipse','○','Ellipse'],['brush','＋','Pinceau'],['eraser','−','Gomme'],['hand','✋','Navigation']];
 const hint:Record<Tool,string>={lasso:'Dessine autour du sujet.',contour:'Suis le bord approximativement : le tracé se cale sur les contrastes proches.',wand:'Touche une couleur pour sélectionner la zone connectée. Ajuste la tolérance.',polygon:'Touche les sommets puis ferme le contour.',rect:'Trace un rectangle.',ellipse:'Trace une ellipse.',brush:'Peins les zones à garder.',eraser:'Efface les zones à retirer. Le pinceau peut les restaurer.',hand:'Déplace la photo. Deux doigts pour zoomer.'};
 const midpoint=(a:Point,b:Point):Point=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
@@ -16,11 +16,12 @@ function clampCamera(c:Camera,w:number,h:number):Camera{
 function at(svg:SVGSVGElement,x:number,y:number):Point{
  const m=svg.getScreenCTM();if(!m)return {x,y};const p=new DOMPoint(x,y).matrixTransform(m.inverse());return {x:p.x,y:p.y};
 }
-export function SmartCutter({photo,fragments,onSave,onAdd,renderThumb}:Props){
+export function SmartCutter({photo,fragments,onSave,onAdd,renderThumb,startFull=false,initialFragment,variation=false}:Props){
  const w=photo.width,h=photo.height,full={x:0,y:0,w,h};
- const [mask,setMask]=useState<Mask>(blankMask),[tool,setTool]=useState<Tool>('lasso'),[mode,setMode]=useState<'replace'|'add'|'erase'>('replace');
+ const initialMask=():Mask=>startFull?{kind:'rect',points:[{x:0,y:0},{x:w,y:h}]}:blankMask();
+ const [mask,setMask]=useState<Mask>(()=>initialFragment?.mask??initialMask()),[tool,setTool]=useState<Tool>(startFull?'eraser':'lasso'),[mode,setMode]=useState<'replace'|'add'|'erase'>('replace');
  const [draft,setDraft]=useState<Point[]>([]),[polygon,setPolygon]=useState<Point[]>([]),[history,setHistory]=useState<Mask[]>([]),[redo,setRedo]=useState<Mask[]>([]);
- const [name,setName]=useState(''),[editing,setEditing]=useState<string|undefined>(),[notice,setNotice]=useState(''),[camera,setCamera]=useState<Camera>(full),[preview,setPreview]=useState(false),[size,setSize]=useState(28),[tolerance,setTolerance]=useState(28),[rasterReady,setRasterReady]=useState(false),[loupe,setLoupe]=useState<Point|null>(null);
+ const [name,setName]=useState(initialFragment?.name??''),[editing,setEditing]=useState<string|undefined>(initialFragment?.id),[notice,setNotice]=useState(''),[camera,setCamera]=useState<Camera>(full),[preview,setPreview]=useState(false),[size,setSize]=useState(28),[tolerance,setTolerance]=useState(28),[rasterReady,setRasterReady]=useState(false),[loupe,setLoupe]=useState<Point|null>(null);
  const clip=useId(),lensClip=useId(),svgRef=useRef<SVGSVGElement>(null),raster=useRef<Raster|null>(null),draftRef=useRef<Point[]>([]),pointers=useRef(new Map<number,Point>());
  const pinch=useRef<{camera:Camera;anchor:Point;mid:Point;length:number;scale:number}|null>(null),pan=useRef<{camera:Camera;screen:Point;scale:number}|null>(null),drawing=useRef<number|null>(null);
  useEffect(()=>{let active=true;setRasterReady(false);const img=new Image();img.src=photo.data;img.decode().then(()=>{
@@ -68,9 +69,9 @@ export function SmartCutter({photo,fragments,onSave,onAdd,renderThumb}:Props){
  }
  function cancel(){pointers.current.clear();pinch.current=null;pan.current=null;drawing.current=null;updateDraft([]);setLoupe(null)}
  function zoom(factor:number){const cx=camera.x+camera.w/2,cy=camera.y+camera.h/2;setCamera(clampCamera({x:cx-camera.w/factor/2,y:cy-camera.h/factor/2,w:camera.w/factor,h:camera.h/factor},w,h))}
- function fresh(){setEditing(undefined);setName('');setHistory([]);setRedo([]);setMask(blankMask());setPolygon([]);setPreview(false);setNotice('');setMode('replace');setTool('lasso')}
+ function fresh(){setEditing(undefined);setName('');setHistory([]);setRedo([]);setMask(initialMask());setPolygon([]);setPreview(false);setNotice('');setMode('replace');setTool(startFull?'eraser':'lasso')}
  function loadFragment(f:Fragment){setEditing(f.id);setName(f.name);setMask(f.mask);setHistory([]);setRedo([]);setPolygon([]);setPreview(false);setNotice('Ce fragment peut être affiné. Une mise à jour modifiera aussi ses occurrences dans les inventions.');setTool('eraser')}
- function save(){const next=polygon.length?closePolygon():mask;if(!next||!validMask(next)){setNotice('Dessine d’abord un contour fermé.');return}const label=name.trim()||fragments.find(f=>f.id===editing)?.name||'Fragment '+(fragments.length+1);const id=onSave(next,label,editing);setName(label);setEditing(id);setMask(next);setPolygon([]);setNotice('Fragment enregistré. Tu peux le retoucher ou commencer une nouvelle découpe.')}
+ function save(){const next=polygon.length?closePolygon():mask;if(!next||!validMask(next)){setNotice('Dessine d’abord un contour fermé.');return}const label=name.trim()||fragments.find(f=>f.id===editing)?.name||(variation?'Variation ':'Fragment ')+(fragments.length+1);let id:string;try{id=onSave(next,label,editing)}catch(e){setNotice(String(e));return;}setName(label);setEditing(id);setMask(next);setPolygon([]);setNotice(variation?'Variation enregistrée. L’invention source reste intacte.':'Fragment enregistré. Tu peux le retoucher ou commencer une nouvelle découpe.')}
  const draftPath=draft.length>=2?maskPath({kind:tool==='rect'||tool==='ellipse'?tool:'lasso',points:draft}):'';
  const polygonLine=polygon.map(p=>`${p.x},${p.y}`).join(' ');
  const freeStroke=draft.map(p=>`${p.x},${p.y}`).join(' ');
@@ -98,7 +99,7 @@ export function SmartCutter({photo,fragments,onSave,onAdd,renderThumb}:Props){
    {loupe&&<svg className="cutter-loupe" viewBox={`${loupe.x-lensSize/2} ${loupe.y-lensSize/2} ${lensSize} ${lensSize}`} aria-hidden="true"><defs><clipPath id={lensClip}><circle cx={loupe.x} cy={loupe.y} r={lensSize/2}/></clipPath></defs><image href={photo.data} width={w} height={h} clipPath={`url(#${lensClip})`}/><path d={`M${loupe.x-lensSize/10} ${loupe.y}h${lensSize/5} M${loupe.x} ${loupe.y-lensSize/10}v${lensSize/5}`} stroke="white" strokeWidth="1" vectorEffect="non-scaling-stroke"/><path d={path} fill="none" stroke="#fff3ab" strokeWidth="1" vectorEffect="non-scaling-stroke"/></svg>}
   </div>
   {tool==='polygon'&&polygon.length>0&&<div className="inline"><button onClick={()=>setPolygon(old=>old.slice(0,-1))}>Retirer un point</button><button className="primary" disabled={polygon.length<3} onClick={closePolygon}>Fermer le contour</button></div>}
-  <div className="inline cutter-save"><input aria-label="Nom du fragment" placeholder="Nom du fragment" value={name} onChange={e=>setName(e.target.value)}/><button className="primary" disabled={!hasMask&&polygon.length<3} onClick={save}>{editing?'Mettre à jour':'Garder le fragment'}</button><button onClick={fresh}>Nouvelle découpe</button></div>
-  <h2>Mes découpes</h2><div className="library">{fragments.map(f=><article className="tile" key={f.id}>{renderThumb(f.id)}<strong>{f.name}</strong><div className="inline"><button onClick={()=>loadFragment(f)}>Retoucher</button><button onClick={()=>onAdd(f.id)}>Assembler</button></div></article>)}</div>
+  <div className="inline cutter-save"><input aria-label="Nom du fragment" placeholder="Nom du fragment" value={name} onChange={e=>setName(e.target.value)}/><button className="primary" disabled={!hasMask&&polygon.length<3} onClick={save}>{editing?'Mettre à jour':variation?'Garder la variation':'Garder le fragment'}</button><button onClick={fresh}>Nouvelle découpe</button></div>
+  <h2>{variation?'Variations liées':'Mes découpes'}</h2><div className="library">{fragments.map(f=><article className="tile" key={f.id}>{renderThumb(f.id)}<strong>{f.name}</strong><div className="inline"><button onClick={()=>loadFragment(f)}>Retoucher</button><button onClick={()=>onAdd(f.id)}>Assembler</button></div></article>)}</div>
  </div>
 }

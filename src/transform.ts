@@ -9,6 +9,7 @@ function corners(b:Box):Point[]{return [{x:b.x,y:b.y},{x:b.x+b.w,y:b.y},{x:b.x+b
 function refPoints(p:Project,id:string,depth=0):Point[]{
  if(depth>32)return [];
  const s=p.symbols.find(s=>s.id===id);
+ if(s?.crop){const b=bounds(s.crop);return corners({x:-b.w/2,y:-b.h/2,w:b.w,h:b.h})}
  if(s)return s.children.flatMap(n=>refPoints(p,n.ref,depth+1).map(v=>mapPoint(n,v)));
  const f=p.fragments.find(f=>f.id===id);if(!f)return [];
  const b=bounds(f.mask),scale=180/Math.max(b.w,b.h);
@@ -43,4 +44,31 @@ export function mirrorSelection(scene:Instance[],ids:string[],pivot:Point,axis:'
 export function duplicateSelection(scene:Instance[],ids:string[]){
  const copies=scene.filter(n=>ids.includes(n.id)).map(n=>({...n,id:uid(),x:n.x+24,y:n.y+24}));
  return {scene:[...scene,...copies],ids:copies.map(n=>n.id)};
+}
+
+export function referenceBounds(p:Project,ref:string):Box|null{
+ const root:Instance={id:'root',ref,x:0,y:0,scale:1,rotation:0,opacity:1,depth:0};
+ return selectionBounds(p,[root],[root.id]);
+}
+export type RasterFrame={x:number;y:number;w:number;h:number;width:number;height:number;units:number};
+export function rasterFrame(b:Box,maxPixels=1200):RasterFrame{
+ const pad=Math.max(b.w,b.h)*.025,units=Math.max(b.w+2*pad,b.h+2*pad)/maxPixels;
+ if(!Number.isFinite(units)||units<=0)throw Error('Invention vide.');
+ const width=Math.max(1,Math.ceil((b.w+2*pad)/units)),height=Math.max(1,Math.ceil((b.h+2*pad)/units));
+ return {x:b.x-pad,y:b.y-pad,w:width*units,h:height*units,width,height,units};
+}
+export const sourcePoint=(f:RasterFrame,p:Point):Point=>({x:f.x+p.x*f.units,y:f.y+p.y*f.units});
+export const rasterPoint=(f:RasterFrame,p:Point):Point=>({x:(p.x-f.x)/f.units,y:(p.y-f.y)/f.units});
+export function expandSymbolInstance(p:Project,parent:Instance):Instance[]|null{
+ const s=p.symbols.find(s=>s.id===parent.ref);if(!s)return null;
+ const offset=s.crop?center(bounds(s.crop)):{x:0,y:0};
+ const handedness=(parent.flipX?-1:1)*(parent.flipY?-1:1);
+ return s.children.map(n=>{const pos=mapPoint(parent,{x:n.x-offset.x,y:n.y-offset.y});
+  return {...n,id:uid(),...pos,scale:parent.scale*n.scale,rotation:parent.rotation+handedness*n.rotation,opacity:parent.opacity*n.opacity,depth:parent.depth,flipX:!!parent.flipX!==!!n.flipX,flipY:!!parent.flipY!==!!n.flipY};
+ });
+}
+export function decomposeSelection(p:Project,ids:string[]){
+ const selected:string[]=[];let changed=false;
+ const scene=p.scene.flatMap(n=>{if(!ids.includes(n.id))return [n];const parts=expandSymbolInstance(p,n);if(!parts){selected.push(n.id);return [n]}changed=true;selected.push(...parts.map(x=>x.id));return parts});
+ return {scene,ids:selected,changed};
 }
