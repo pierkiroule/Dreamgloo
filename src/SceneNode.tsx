@@ -17,7 +17,7 @@ export function NodeView({p,node,depth=0,animation,path=[]}:{p:Project;node:Inst
  const current=[...path,node.id],key=JSON.stringify(current);
  const tempo=Math.max(0,Math.min(8,(animation?.tempo??1)*(node.tempo??1)));
  const pose=animation?animatedInstance(node,animation.time,masterDuration(p),tempo):node;
- const children=def?.children.map(n=><NodeView key={n.id} p={p} node={n} depth={depth+1} animation={animation?{...animation,tempo}:undefined} path={current}/>);
+ const children=def&&[...def.children].sort((a,b)=>a.depth-b.depth).map(n=><NodeView key={n.id} p={p} node={n} depth={depth+1} animation={animation?{...animation,tempo}:undefined} path={current}/>);
  const b=def?.crop?bounds(def.crop):null;
  const content=def?def.crop&&b?<g transform={`translate(${-b.x-b.w/2} ${-b.y-b.h/2})`}><defs><clipPath id={clip}><path d={maskPath(def.crop)} clipRule={def.crop.kind==='compound'?'evenodd':'nonzero'}/></clipPath></defs><g clipPath={`url(#${clip})`}>{children}</g></g>:children:<FragmentView p={p} refId={node.ref}/>;
  return <g data-loop-path={animation?key:undefined} transform={`translate(${pose.x} ${pose.y}) rotate(${pose.rotation}) scale(${pose.scale*(pose.flipX?-1:1)} ${pose.scale*(pose.flipY?-1:1)})`} opacity={pose.opacity}>

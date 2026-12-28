@@ -64,7 +64,7 @@ export function expandSymbolInstance(p:Project,parent:Instance):Instance[]|null{
  const s=p.symbols.find(s=>s.id===parent.ref);if(!s||s.atomic||parent.loops?.some(l=>l.kind!=='pin'))return null;
  const offset=s.crop?center(bounds(s.crop)):{x:0,y:0};
  const handedness=(parent.flipX?-1:1)*(parent.flipY?-1:1);
- return s.children.map(n=>{const pos=mapPoint(parent,{x:n.x-offset.x,y:n.y-offset.y});
+ return [...s.children].sort((a,b)=>a.depth-b.depth).map(n=>{const pos=mapPoint(parent,{x:n.x-offset.x,y:n.y-offset.y});
   const vector=(v:Point)=>{const a=mapPoint(parent,v);return {x:a.x-parent.x,y:a.y-parent.y}};
   return {...n,id:uid(),...pos,loops:rebaseLoops(n.loops,vector,handedness),scale:parent.scale*n.scale,rotation:parent.rotation+handedness*n.rotation,opacity:parent.opacity*n.opacity,depth:parent.depth,tempo:Math.min(8,(parent.tempo??1)*(n.tempo??1)),flipX:!!parent.flipX!==!!n.flipX,flipY:!!parent.flipY!==!!n.flipY};
  });

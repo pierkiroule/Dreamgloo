@@ -21,3 +21,6 @@ Priorité actuelle : stickers SVG originaux, composition récursive, mouvements 
 
 ### Diorama vivant
 Bibliothèque éditoriale de stickers préanimés, manipulation indivisible, tempo par sticker, export SVG autonome animé ou fixe. Pas de Finder, import de médias, Cutter, vectorisation ou édition des pièces internes en interface. Les parties restent un détail du moteur.
+
+### Groupes et plans
+Niveau 0 = scène. Niveau 1+ = groupes de stickers indivisibles ou de groupes. Entrée par double-tap ou bouton, navigation par retour. Les groupes créés par l'utilisateur sont dégroupables ; si leur mouvement parent est actif, il doit être retiré avant de dégrouper pour ne pas perdre l'animation. Chaque niveau a son ordre Dessus/Dessous et ses pivots. Le moteur conserve une limite de profondeur de 32, y compris les parties internes.

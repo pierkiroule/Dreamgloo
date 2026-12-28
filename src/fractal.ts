@@ -26,7 +26,7 @@ export function decomposeAt(p:Project,path:string[]):Project{
 }
 export function groupAt(p:Project,scope:string[],ids:string[],name?:string):{project:Project;path:string[]}{
  const parent=nodeAt(p,scope),def=p.symbols.find(s=>s.id===parent?.ref),nodes=scope.length?def?.children:p.scene;
- if(!nodes||def?.crop)return {project:p,path:[]};
+ if(!nodes||def?.crop||def?.atomic)return {project:p,path:[]};
  const selected=nodes.filter(n=>ids.includes(n.id));if(selected.length<2)return {project:p,path:[]};
  const first=selected[0],x=selected.reduce((a,n)=>a+n.x,0)/selected.length,y=selected.reduce((a,n)=>a+n.y,0)/selected.length;
  const symbol={id:uid(),name:name?.trim()||'Invention '+(p.symbols.length+1),children:selected.map(n=>({...n,x:n.x-x,y:n.y-y}))};

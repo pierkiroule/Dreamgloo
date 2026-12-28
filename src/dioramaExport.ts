@@ -15,7 +15,7 @@ export function renderDioramaSvg(p:Project,animated=true):string{
   let last=poses[0].rotation;const angles=poses.map((q,i)=>{if(i)last+=((q.rotation-last+180)%360+360)%360-180;return format(last)});
   const ts=[transform('translate',poses.map(q=>format(q.x)+' '+format(q.y))),transform('rotate',angles),transform('scale',poses.map(q=>format(q.scale*(q.flipX?-1:1))+' '+format(q.scale*(q.flipY?-1:1))))];
   const def=p.symbols.find(s=>s.id===n.ref);let content='';
-  if(def){content=def.children.map(c=>node(c,depth+1,tempo)).join('');if(def.crop){const b=bounds(def.crop),id='clip'+(++clipId);content=`<g transform="translate(${-b.x-b.w/2} ${-b.y-b.h/2})"><defs><clipPath id="${id}"><path d="${maskPath(def.crop)}" clip-rule="evenodd"/></clipPath></defs><g clip-path="url(#${id})">${content}</g></g>`}}
+  if(def){content=[...def.children].sort((a,b)=>a.depth-b.depth).map(c=>node(c,depth+1,tempo)).join('');if(def.crop){const b=bounds(def.crop),id='clip'+(++clipId);content=`<g transform="translate(${-b.x-b.w/2} ${-b.y-b.h/2})"><defs><clipPath id="${id}"><path d="${maskPath(def.crop)}" clip-rule="evenodd"/></clipPath></defs><g clip-path="url(#${id})">${content}</g></g>`}}
   else {const f=p.fragments.find(f=>f.id===n.ref),photo=p.photos.find(a=>a.id===f?.photoId);if(!f||!photo||!(safeVectorData(photo.data)||/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(photo.data)))return '';
    const b=bounds(f.mask),id='clip'+(++clipId);content=`<g transform="scale(${180/Math.max(b.w,b.h)}) translate(${-b.x-b.w/2} ${-b.y-b.h/2})"><defs><clipPath id="${id}"><path d="${maskPath(f.mask)}" clip-rule="evenodd"/></clipPath></defs><image href="${photo.data}" width="${photo.width}" height="${photo.height}" clip-path="url(#${id})"/></g>`;
   }
