@@ -1,10 +1,11 @@
+import {photoFilter,type PhotoStyle} from './photoStyle';
 import React,{useEffect,useId,useRef,useState} from 'react';
 import {bounds,maskPath,validMask,type Fragment,type Mask,type Photo,type Point} from './engine';
 import {blankMask,brushMask,colorSelection,combineMask,gradient,invertMask,regularizeMask,smoothMask,snapContour} from './cutGeometry';
 type Tool='lasso'|'polygon'|'rect'|'ellipse'|'wand'|'contour'|'brush'|'eraser'|'hand';
 type Camera={x:number;y:number;w:number;h:number};
 type Raster={data:Uint8ClampedArray;width:number;height:number;edges:Float32Array};
-type Props={photo:Photo;fragments:Fragment[];onSave:(mask:Mask,name:string,id?:string)=>string;onAdd:(id:string)=>void;renderThumb:(id:string)=>React.ReactNode;startFull?:boolean;initialFragment?:Fragment;variation?:boolean};
+type Props={photo:Photo;fragments:Fragment[];onSave:(mask:Mask,name:string,id?:string)=>string;onAdd:(id:string)=>void;renderThumb:(id:string)=>React.ReactNode;startFull?:boolean;initialFragment?:Fragment;variation?:boolean;photoStyle?:PhotoStyle};
 const tools:[Tool,string,string][]=[['lasso','〰','Lasso'],['contour','⌁','Contour'],['wand','✦','Baguette'],['polygon','⬠','Polygone'],['rect','□','Rectangle'],['ellipse','○','Ellipse'],['brush','＋','Pinceau'],['eraser','−','Gomme'],['hand','✋','Navigation']];
 const hint:Record<Tool,string>={lasso:'Dessine autour du sujet.',contour:'Suis le bord approximativement : le tracé se cale sur les contrastes proches.',wand:'Touche une couleur pour sélectionner la zone connectée. Ajuste la tolérance.',polygon:'Touche les sommets puis ferme le contour.',rect:'Trace un rectangle.',ellipse:'Trace une ellipse.',brush:'Peins les zones à garder.',eraser:'Efface les zones à retirer. Le pinceau peut les restaurer.',hand:'Déplace la photo. Deux doigts pour zoomer.'};
 const midpoint=(a:Point,b:Point):Point=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
@@ -16,7 +17,7 @@ function clampCamera(c:Camera,w:number,h:number):Camera{
 function at(svg:SVGSVGElement,x:number,y:number):Point{
  const m=svg.getScreenCTM();if(!m)return {x,y};const p=new DOMPoint(x,y).matrixTransform(m.inverse());return {x:p.x,y:p.y};
 }
-export function SmartCutter({photo,fragments,onSave,onAdd,renderThumb,startFull=false,initialFragment,variation=false}:Props){
+export function SmartCutter({photo,fragments,onSave,onAdd,renderThumb,startFull=false,initialFragment,variation=false,photoStyle}:Props){
  const w=photo.width,h=photo.height,full={x:0,y:0,w,h};
  const initialMask=():Mask=>startFull?{kind:'rect',points:[{x:0,y:0},{x:w,y:h}]}:blankMask();
  const [mask,setMask]=useState<Mask>(()=>initialFragment?.mask??initialMask()),[tool,setTool]=useState<Tool>(startFull?'eraser':'lasso'),[mode,setMode]=useState<'replace'|'add'|'erase'>('replace');
@@ -90,13 +91,13 @@ export function SmartCutter({photo,fragments,onSave,onAdd,renderThumb,startFull=
   <div className="smart-viewport">
    <svg ref={svgRef} aria-label="Photographie à découper" className="smart-canvas" viewBox={`${camera.x} ${camera.y} ${camera.w} ${camera.h}`} style={{aspectRatio:`${w} / ${h}`}} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={cancel} onLostPointerCapture={e=>{if(pointers.current.has(e.pointerId))cancel()}}>
     <defs><clipPath id={clip}><path d={path} clipRule="evenodd"/></clipPath></defs>
-    {(!preview||!hasMask)&&<image href={photo.data} width={w} height={h}/>}
-    {hasMask&&<>{!preview&&<rect width={w} height={h} fill="#171c19" opacity=".46" pointerEvents="none"/>}<image href={photo.data} width={w} height={h} clipPath={`url(#${clip})`} pointerEvents="none"/>{!preview&&<path d={path} fill="none" stroke="#fff9d9" strokeWidth="1.5" strokeDasharray="5 3" vectorEffect="non-scaling-stroke" pointerEvents="none"/>}</>}
+    {(!preview||!hasMask)&&<image style={{filter:variation?'none':photoFilter(photoStyle)}} href={photo.data} width={w} height={h}/>}
+    {hasMask&&<>{!preview&&<rect width={w} height={h} fill="#171c19" opacity=".46" pointerEvents="none"/>}<image style={{filter:variation?'none':photoFilter(photoStyle)}} href={photo.data} width={w} height={h} clipPath={`url(#${clip})`} pointerEvents="none"/>{!preview&&<path d={path} fill="none" stroke="#fff9d9" strokeWidth="1.5" strokeDasharray="5 3" vectorEffect="non-scaling-stroke" pointerEvents="none"/>}</>}
     {draftPath&&tool!=='brush'&&tool!=='eraser'&&<path d={draftPath} fill="#fff9d9" fillOpacity=".15" stroke="#c7efde" strokeWidth="2" vectorEffect="non-scaling-stroke" pointerEvents="none"/>}
     {(tool==='brush'||tool==='eraser')&&draft.length>0&&<><polyline points={freeStroke} fill="none" stroke={tool==='eraser'?'#f19d9b':'#9ee3b5'} strokeWidth={brushSize()} strokeLinecap="round" strokeLinejoin="round" opacity=".65" pointerEvents="none"/>{draft.length===1&&<circle cx={draft[0].x} cy={draft[0].y} r={brushSize()/2} fill={tool==='eraser'?'#f19d9b':'#9ee3b5'} opacity=".65"/>}</>}
     {polygon.length>0&&<><polyline points={polygonLine} fill="none" stroke="#fff9d9" strokeWidth="2" vectorEffect="non-scaling-stroke"/>{polygon.map((p,i)=><circle key={i} cx={p.x} cy={p.y} r={camera.w/180} fill="#e9bb71"/>)}</>}
    </svg>
-   {loupe&&<svg className="cutter-loupe" viewBox={`${loupe.x-lensSize/2} ${loupe.y-lensSize/2} ${lensSize} ${lensSize}`} aria-hidden="true"><defs><clipPath id={lensClip}><circle cx={loupe.x} cy={loupe.y} r={lensSize/2}/></clipPath></defs><image href={photo.data} width={w} height={h} clipPath={`url(#${lensClip})`}/><path d={`M${loupe.x-lensSize/10} ${loupe.y}h${lensSize/5} M${loupe.x} ${loupe.y-lensSize/10}v${lensSize/5}`} stroke="white" strokeWidth="1" vectorEffect="non-scaling-stroke"/><path d={path} fill="none" stroke="#fff3ab" strokeWidth="1" vectorEffect="non-scaling-stroke"/></svg>}
+   {loupe&&<svg className="cutter-loupe" viewBox={`${loupe.x-lensSize/2} ${loupe.y-lensSize/2} ${lensSize} ${lensSize}`} aria-hidden="true"><defs><clipPath id={lensClip}><circle cx={loupe.x} cy={loupe.y} r={lensSize/2}/></clipPath></defs><image style={{filter:variation?'none':photoFilter(photoStyle)}} href={photo.data} width={w} height={h} clipPath={`url(#${lensClip})`}/><path d={`M${loupe.x-lensSize/10} ${loupe.y}h${lensSize/5} M${loupe.x} ${loupe.y-lensSize/10}v${lensSize/5}`} stroke="white" strokeWidth="1" vectorEffect="non-scaling-stroke"/><path d={path} fill="none" stroke="#fff3ab" strokeWidth="1" vectorEffect="non-scaling-stroke"/></svg>}
   </div>
   {tool==='polygon'&&polygon.length>0&&<div className="inline"><button onClick={()=>setPolygon(old=>old.slice(0,-1))}>Retirer un point</button><button className="primary" disabled={polygon.length<3} onClick={closePolygon}>Fermer le contour</button></div>}
   <div className="inline cutter-save"><input aria-label="Nom du fragment" placeholder="Nom du fragment" value={name} onChange={e=>setName(e.target.value)}/><button className="primary" disabled={!hasMask&&polygon.length<3} onClick={save}>{editing?'Mettre à jour':variation?'Garder la variation':'Garder le fragment'}</button><button onClick={fresh}>Nouvelle découpe</button></div>
