@@ -37,10 +37,10 @@ add('cup','Tasse','Cup','curiosities',part('Anse',e(191,137,37,43,gold)+e(191,13
 add('gear','Engrenage','Gear','mechanisms',path(Array.from({length:48},(_,i)=>{let a=i*Math.PI/24;let rad=i%4<2?112:91;return (i?'L':'M')+(128+rad*Math.cos(a)).toFixed(1)+' '+(128+rad*Math.sin(a)).toFixed(1)}).join('')+'Z',gold)+e(128,128,65,65,teal)+e(128,128,30,30,cream));
 add('flame','Flamme','Flame','nature',path('M128 10C144 83 216 98 206 168Q196 237 128 241Q35 230 46 150Q50 112 86 87Q78 139 107 141Q130 113 128 10Z',red)+path('M128 137Q182 197 128 229Q83 208 128 137Z',gold,'none'));
 const wrap=(body,x=0,y=0,w=256,h=256)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}">${body}</svg>`;
-await rm('public/library',{recursive:true,force:true});await mkdir('public/library/fragments',{recursive:true});await mkdir('public/library/thumbnails',{recursive:true});
+await rm('public/stickers-v1',{recursive:true,force:true});await mkdir('public/stickers-v1/fragments',{recursive:true});await mkdir('public/stickers-v1/thumbnails',{recursive:true});
 const catalog=[];
-for(const i of items){const full=wrap(i.parts.map(p=>p.body).join(''));const image='fragments/'+i.id+'.svg',thumbnail='thumbnails/'+i.id+'.svg';await writeFile('public/library/'+image,full);await writeFile('public/library/'+thumbnail,full);
- const parts=[];for(const [index,p] of i.parts.entries()){const [x,y,width,height]=p.box;const file='fragments/'+i.id+'-'+index+'.svg';await writeFile('public/library/'+file,wrap(p.body,x,y,width,height));parts.push({name:p.name,x,y,width,height,image:file})}
+for(const i of items){const full=wrap(i.parts.map(p=>p.body).join(''));const image='fragments/'+i.id+'.svg',thumbnail='thumbnails/'+i.id+'.svg';await writeFile('public/stickers-v1/'+image,full);await writeFile('public/stickers-v1/'+thumbnail,full);
+ const parts=[];for(const [index,p] of i.parts.entries()){const [x,y,width,height]=p.box;const file='fragments/'+i.id+'-'+index+'.svg';await writeFile('public/stickers-v1/'+file,wrap(p.body,x,y,width,height));parts.push({name:p.name,x,y,width,height,image:file})}
  catalog.push({id:i.id,name:{fr:i.fr,en:i.en},category:i.category,tags:['retro','vector',i.en.toLowerCase()],image,thumbnail,license:'Original',licenseUrl:'',sourceUrl:'https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs',author:'StickyStache',institution:'Atelier StickyStache',sourceTitle:'Collection originale',recordId:i.id,mediaUrl:image,width:256,height:256,pivot:{x:.5,y:.5},parts});
 }
-await writeFile('public/library/catalog.json',JSON.stringify(catalog,null,2)+'\n');console.log(catalog.length+' stickers originaux');
+await writeFile('public/stickers-v1/catalog.json',JSON.stringify(catalog,null,2)+'\n');await writeFile('src/stickerCatalog.json',JSON.stringify(catalog,null,2)+'\n');console.log(catalog.length+' stickers originaux');

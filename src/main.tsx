@@ -87,7 +87,7 @@ function App(){
    const fresh=empty();
    await writeQueue.current.catch(()=>{});
    await save(fresh);
-   try{localStorage.removeItem('sticky-library-favorites')}catch{}
+   try{localStorage.removeItem('sticky-library-favorites');localStorage.removeItem('sticky-svg-favorites-v1')}catch{}
    setP(fresh);setSelected([]);setRedo([]);setAnimReturnPath([]);setPhotoId('');setCutFragmentId('');setInventionTarget(null);setDetailId('');setShowSticky(false);setQ('');setTab('Accueil');setMessage('Atelier réinitialisé. Tes créations personnelles ont été effacées.');
   }catch(e){setMessage('Réinitialisation incomplète : '+String(e))}
   finally{setReady(true)}

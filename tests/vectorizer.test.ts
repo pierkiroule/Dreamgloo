@@ -28,6 +28,6 @@ test('reject SVG scripts, external references, event handlers and invalid region
  assert.throws(()=>tracePixels(new Uint8ClampedArray(4),1000,1000));
 });
 test('all generated catalogue assets have valid SVG parts and original provenance',()=>{
- const library=JSON.parse(readFileSync('public/library/catalog.json','utf8'));assert.equal(library.length,30);
- for(const sticker of library){assert.equal(sticker.license,'Original');assert.ok(safeVectorData(svgData(readFileSync('public/library/'+sticker.thumbnail,'utf8'))));const parts=sticker.parts.map((p:any)=>({...p,svg:readFileSync('public/library/'+p.image,'utf8')}));assert.ok(parts.every((p:any)=>safeVectorData(svgData(p.svg))));validateProject(insertVector(empty(),{name:sticker.name.fr,width:sticker.width,height:sticker.height,parts}));}
+ const library=JSON.parse(readFileSync('public/stickers-v1/catalog.json','utf8'));assert.equal(library.length,30);assert.deepEqual(library,JSON.parse(readFileSync('src/stickerCatalog.json','utf8')));
+ for(const sticker of library){assert.equal(sticker.license,'Original');assert.ok(safeVectorData(svgData(readFileSync('public/stickers-v1/'+sticker.thumbnail,'utf8'))));const parts=sticker.parts.map((p:any)=>({...p,svg:readFileSync('public/stickers-v1/'+p.image,'utf8')}));assert.ok(parts.every((p:any)=>safeVectorData(svgData(p.svg))));validateProject(insertVector(empty(),{name:sticker.name.fr,width:sticker.width,height:sticker.height,parts}));}
 });
