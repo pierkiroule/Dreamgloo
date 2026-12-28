@@ -6,3 +6,5 @@ P3 : caméra, audioréactivité, export vidéo Mediabunny, moteur procédural fo
 Aucun détourage automatique en lot ni IA, aucun corpus massif, aucun LLM Wiki obligatoire. Interface accessible aux enfants : validation utilisateur nécessaire.
 
 V0.7 : premier looper visuel (voir [Visual Loop Machine](VISUAL_LOOP_MACHINE.md)) : gestes de déplacement, oscillateurs, horloge maître, cycles imbriqués et synchronisés, stockage local. Caméra et exports animés restent à construire.
+
+V0.8 : édition fractale dans Animer, points locaux (mobile/ancre/articulation), triangulation et geste cyclique, groupement/déliaison/retouche à chaque niveau, compatibilité anciens projets. Voir le chapitre V0.8 de [Visual Loop Machine](VISUAL_LOOP_MACHINE.md).

@@ -32,3 +32,6 @@ Une invention de la collection peut être redécoupée, comme une photo : le Sma
 
 ### Visual Loop Machine
 Dans **Animer**, choisis une invention, fixe son cycle et enregistre un déplacement avec REC, ou ajoute un oscillateur. Entre dans une invention par double-tap pour animer ses éléments. Les durées s'alignent sur le cycle maître (60 s maximum) et les boucles restent dans les projets JSON et la bibliothèque locale. Voir [le plan Visual Loop Machine](docs/VISUAL_LOOP_MACHINE.md).
+
+### Édition fractale
+Dans Animer, entre dans une invention, groupe plusieurs éléments, ou délie une branche pour la rendre indépendante. Pose des points et tire-les pour enregistrer des boucles ; ancre ou articule un point si nécessaire. Chaque niveau possède son propre maillage d'animation.

@@ -20,3 +20,13 @@ V4 : déformation, émetteur de fragments, physique cyclique. Toute nouvelle ani
 
 ## Limites de validation
 Tests Node du moteur, compilation TS et build Vite. Rendu SVG/tactile réel, performances mobiles et export animé à valider. Uniquement déplacement gestuel mono-doigt dans V1 ; rotation/échelle via oscillateurs simples. Pas de squelette, caméra, physique ni export animé dans cette version. Cohérence visuelle de tous les raccords dépendra aussi du futur moteur de rendu/export.
+
+## V0.8 — édition fractale par points
+La même unité peut être un fragment, une invention, un personnage ou un morceau d'une invention. Chaque instance porte son propre `rig` (points locaux) et ses boucles. Les enfants d'une définition réutilisée restent liés par défaut.
+- Un seul geste pour animer : sélectionner l'objet, « + Points », toucher pour poser des points mobiles, puis tirer un point. Au relâchement, sa trajectoire est mémorisée comme aller-retour cyclique. Tirer à nouveau remplace sa propre piste, sans affecter les autres.
+- Un point mobile déplace la matière ; un point seul translate la totalité. Une ancre fixe retient la matière. Une articulation dépend d'un point antérieur et conserve sa longueur de liaison (commande par déplacement tangentiel).
+- Triangulation de Delaunay, affine par triangle via SVG, poids fixes pour les sommets périphériques. Les photos et masques restent originaux ; aucun aplatissement persisté. Les ancêtres et descendants combinent leur animation ; une enveloppe stable couvre les déplacements des descendants.
+- Double-tap ou « Entrer », fil d'Ariane et remontée. Grouper plusieurs éléments frères crée une nouvelle définition réutilisable en conservant les rigs et boucles internes. Délier effectue une copie à l'écriture le long du chemin sélectionné, sans dupliquer les images. Retouche du fragment ou du masque de variation via Cutter, puis retour au chemin animé. Une invention simple peut être redécoupée en nouvelle variante dans la collection.
+- Les anciens oscillateurs et gestes restent lisibles et désactivables dans une section repliée.
+- Limites : 24 points par instance ; pas encore de cinématique inverse multios ni de contrôle anti-repliement des triangles ; la décomposition d'un parent portant des points ou des boucles est protégée. La décomposition d'un enfant d'une variante masquée est également bloquée pour conserver la structure du masque. Les parties de définition sont partagées tant que non déliées.
+- Le modèle et l'interpolation sont testés automatiquement ; les jointures visuelles des triangles, la fluidité de maillages imbriqués et le parcours tactile doivent être validés en navigateur sur smartphone avant élargissement.
