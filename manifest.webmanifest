@@ -1,5 +1,5 @@
 {
-  "name": "StickyStache",
+  "name": "StickyStache — Le collage photo à moustaches surréalistes !",
   "short_name": "StickyStache",
   "start_url": "./",
   "scope": "./",
@@ -20,5 +20,5 @@
       "purpose": "any"
     }
   ],
-  "description": "Le studio des images impossibles. Découpe, assemble, rêve."
+  "description": "Le collage photo à moustaches surréalistes !"
 }
