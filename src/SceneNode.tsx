@@ -10,13 +10,14 @@ const FragmentView=React.memo(function FragmentView({p,refId}:{p:Project;refId:s
  const b=bounds(f.mask),s=180/Math.max(b.w,b.h);
  return <g transform={`scale(${s}) translate(${-b.x-b.w/2} ${-b.y-b.h/2})`}><rect x={b.x} y={b.y} width={b.w} height={b.h} fill="transparent" pointerEvents="all"/><defs><clipPath id={clip}><path d={maskPath(f.mask)} clipRule={f.mask.kind==='compound'?'evenodd':'nonzero'}/></clipPath></defs><image style={{filter:isVector(photo.data)?undefined:photoFilter(p.photoStyle)}} href={photo.data} width={photo.width} height={photo.height} clipPath={`url(#${clip})`}/></g>
 });
-type AnimationView={time:number;selection?:string};
+type AnimationView={time:number;selection?:string;tempo?:number};
 export function NodeView({p,node,depth=0,animation,path=[]}:{p:Project;node:Instance;depth?:number;animation?:AnimationView;path?:string[]}){
  const clip=useId();
  if(depth>32)return null;const def=p.symbols.find(s=>s.id===node.ref);
  const current=[...path,node.id],key=JSON.stringify(current);
- const pose=animation?animatedInstance(node,animation.time,masterDuration(p)):node;
- const children=def?.children.map(n=><NodeView key={n.id} p={p} node={n} depth={depth+1} animation={animation} path={current}/>);
+ const tempo=Math.max(0,Math.min(8,(animation?.tempo??1)*(node.tempo??1)));
+ const pose=animation?animatedInstance(node,animation.time,masterDuration(p),tempo):node;
+ const children=def?.children.map(n=><NodeView key={n.id} p={p} node={n} depth={depth+1} animation={animation?{...animation,tempo}:undefined} path={current}/>);
  const b=def?.crop?bounds(def.crop):null;
  const content=def?def.crop&&b?<g transform={`translate(${-b.x-b.w/2} ${-b.y-b.h/2})`}><defs><clipPath id={clip}><path d={maskPath(def.crop)} clipRule={def.crop.kind==='compound'?'evenodd':'nonzero'}/></clipPath></defs><g clipPath={`url(#${clip})`}>{children}</g></g>:children:<FragmentView p={p} refId={node.ref}/>;
  return <g data-loop-path={animation?key:undefined} transform={`translate(${pose.x} ${pose.y}) rotate(${pose.rotation}) scale(${pose.scale*(pose.flipX?-1:1)} ${pose.scale*(pose.flipY?-1:1)})`} opacity={pose.opacity}>

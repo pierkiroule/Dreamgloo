@@ -1,6 +1,6 @@
 # StickyStache — Le collage surréaliste de stickers animés
 
-**Direction actuelle :** collection originale de stickers SVG, Atelier direct et Looper récursif. `node scripts/build-stickers.mjs` reconstruit le catalogue. Pas de vectorisation ni d’import d’image dans le parcours principal. Les anciennes données restent compatibles. Les sections historiques ci-dessous documentent les versions photo précédentes et ne décrivent pas toutes l’interface actuelle.
+**Direction actuelle :** atelier de dioramas avec 30 stickers SVG originaux déjà animés. Ils restent indivisibles ; seules la composition, la mise en scène, la vitesse et l’export SVG sont proposés. Aucun import de médias ni outil de découpage. `node scripts/build-stickers.mjs` reconstruit le catalogue et les aperçus animés. Les anciennes données restent lisibles. Les sections historiques ci-dessous documentent les versions précédentes.
 
 # StickyStache
 Ancien nom : DreamGloo. Le dépôt et la base IndexedDB historiques sont conservés pour préserver les créations.

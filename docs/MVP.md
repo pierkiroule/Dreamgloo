@@ -18,3 +18,6 @@ Catalogue JSON par fragment (identité stable, nom bilingue, catégorie, provena
 
 ## Pivot produit — StickyStache Vector Studio
 Priorité actuelle : stickers SVG originaux, composition récursive, mouvements cycliques et recoloration. Le Vectorizer est retiré pour simplifier le parcours ; aucun import raster dans le parcours principal. Les projets SVG historiques restent lisibles. La bibliothèque photographique n'est plus distribuée. Export JSON local conservé.
+
+### Diorama vivant
+Bibliothèque éditoriale de stickers préanimés, manipulation indivisible, tempo par sticker, export SVG autonome animé ou fixe. Pas de Finder, import de médias, Cutter, vectorisation ou édition des pièces internes en interface. Les parties restent un détail du moteur.

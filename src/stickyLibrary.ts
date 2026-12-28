@@ -1,7 +1,8 @@
+import type {StickerAnimation} from './vectorStickers.ts';
 import {commitScene,instance,type Photo,type Project,type Point} from './engine.ts';
-export type LibraryItem={id:string;name:{fr:string;en:string};category:string;tags:string[];image:string;thumbnail:string;license:'CC0'|'Public domain'|'Original';licenseUrl:string;sourceUrl:string;author:string;institution:string;sourceTitle:string;recordId:string;mediaUrl:string;width:number;height:number;pivot:Point;anchors?:Point[];parts?:{name:string;x:number;y:number;width:number;height:number;image:string}[]};
+export type LibraryItem={id:string;name:{fr:string;en:string};category:string;tags:string[];image:string;thumbnail:string;license:'CC0'|'Public domain'|'Original';licenseUrl:string;sourceUrl:string;author:string;institution:string;sourceTitle:string;recordId:string;mediaUrl:string;width:number;height:number;pivot:Point;anchors?:Point[];parts?:{name:string;x:number;y:number;width:number;height:number;image:string;animation?:StickerAnimation}[]};
 export const LIBRARY_MIME='application/x-stickystache-fragment';
-export const libraryBase=()=>import.meta.env.BASE_URL+'stickers-v1/';
+export const libraryBase=()=>import.meta.env.BASE_URL+'stickers-v2/';
 export function filterLibrary(items:LibraryItem[],query:string,category:string,favoritesOnly:boolean,favorites:string[]){
  const n=(s:string)=>s.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
  const words=n(query).trim().split(/\s+/).filter(Boolean);

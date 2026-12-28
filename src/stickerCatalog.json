@@ -9,6 +9,7 @@
     "tags": [
       "retro",
       "vector",
+      "animé",
       "eye"
     ],
     "image": "fragments/eye.svg",
@@ -42,7 +43,14 @@
         "y": 80,
         "width": 100,
         "height": 100,
-        "image": "fragments/eye-1.svg"
+        "image": "fragments/eye-1.svg",
+        "animation": {
+          "duration": 3,
+          "x": 14,
+          "y": 0,
+          "angle": 0,
+          "zoom": 0
+        }
       }
     ]
   },
@@ -56,6 +64,7 @@
     "tags": [
       "retro",
       "vector",
+      "animé",
       "lips"
     ],
     "image": "fragments/lips.svg",
@@ -89,7 +98,18 @@
         "y": 120,
         "width": 238,
         "height": 80,
-        "image": "fragments/lips-1.svg"
+        "image": "fragments/lips-1.svg",
+        "animation": {
+          "duration": 1.5,
+          "x": 0,
+          "y": 9,
+          "angle": 0,
+          "zoom": 0.06,
+          "pivot": [
+            128,
+            128
+          ]
+        }
       }
     ]
   },
@@ -103,6 +123,7 @@
     "tags": [
       "retro",
       "vector",
+      "animé",
       "moustache"
     ],
     "image": "fragments/moustache.svg",
@@ -128,7 +149,14 @@
         "y": 0,
         "width": 256,
         "height": 256,
-        "image": "fragments/moustache-0.svg"
+        "image": "fragments/moustache-0.svg",
+        "animation": {
+          "duration": 3,
+          "x": 0,
+          "y": 0,
+          "angle": 9,
+          "zoom": 0
+        }
       }
     ]
   },
@@ -142,6 +170,7 @@
     "tags": [
       "retro",
       "vector",
+      "animé",
       "hand"
     ],
     "image": "fragments/hand.svg",
@@ -167,7 +196,18 @@
         "y": 0,
         "width": 256,
         "height": 256,
-        "image": "fragments/hand-0.svg"
+        "image": "fragments/hand-0.svg",
+        "animation": {
+          "duration": 3,
+          "x": 0,
+          "y": 0,
+          "angle": 18,
+          "zoom": 0,
+          "pivot": [
+            128,
+            220
+          ]
+        }
       }
     ]
   },
@@ -181,6 +221,7 @@
     "tags": [
       "retro",
       "vector",
+      "animé",
       "bird"
     ],
     "image": "fragments/bird.svg",
@@ -214,7 +255,18 @@
         "y": 96,
         "width": 98,
         "height": 61,
-        "image": "fragments/bird-1.svg"
+        "image": "fragments/bird-1.svg",
+        "animation": {
+          "duration": 1.2,
+          "x": 0,
+          "y": 0,
+          "angle": 32,
+          "zoom": 0,
+          "pivot": [
+            142,
+            131
+          ]
+        }
       },
       {
         "name": "Pattes",
@@ -222,7 +274,18 @@
         "y": 192,
         "width": 85,
         "height": 52,
-        "image": "fragments/bird-2.svg"
+        "image": "fragments/bird-2.svg",
+        "animation": {
+          "duration": 2,
+          "x": 0,
+          "y": 0,
+          "angle": 12,
+          "zoom": 0,
+          "pivot": [
+            146,
+            199
+          ]
+        }
       }
     ]
   },
@@ -236,6 +299,7 @@
     "tags": [
       "retro",
       "vector",
+      "animé",
       "fish"
     ],
     "image": "fragments/fish.svg",
@@ -261,7 +325,18 @@
         "y": 65,
         "width": 78,
         "height": 129,
-        "image": "fragments/fish-0.svg"
+        "image": "fragments/fish-0.svg",
+        "animation": {
+          "duration": 1.2,
+          "x": 0,
+          "y": 0,
+          "angle": 22,
+          "zoom": 0,
+          "pivot": [
+            180,
+            128
+          ]
+        }
       },
       {
         "name": "Corps",
@@ -277,7 +352,18 @@
         "y": 122,
         "width": 71,
         "height": 52,
-        "image": "fragments/fish-2.svg"
+        "image": "fragments/fish-2.svg",
+        "animation": {
+          "duration": 1.2,
+          "x": 0,
+          "y": 0,
+          "angle": -12,
+          "zoom": 0,
+          "pivot": [
+            120,
+            130
+          ]
+        }
       }
     ]
   },
@@ -291,6 +377,7 @@
     "tags": [
       "retro",
       "vector",
+      "animé",
       "butterfly"
     ],
     "image": "fragments/butterfly.svg",
@@ -316,7 +403,18 @@
         "y": 30,
         "width": 123,
         "height": 185,
-        "image": "fragments/butterfly-0.svg"
+        "image": "fragments/butterfly-0.svg",
+        "animation": {
+          "duration": 1.2,
+          "x": 0,
+          "y": 0,
+          "angle": 18,
+          "zoom": 0,
+          "pivot": [
+            124,
+            132
+          ]
+        }
       },
       {
         "name": "Aile droite",
@@ -324,7 +422,18 @@
         "y": 30,
         "width": 123,
         "height": 185,
-        "image": "fragments/butterfly-1.svg"
+        "image": "fragments/butterfly-1.svg",
+        "animation": {
+          "duration": 1.2,
+          "x": 0,
+          "y": 0,
+          "angle": -18,
+          "zoom": 0,
+          "pivot": [
+            132,
+            132
+          ]
+        }
       },
       {
         "name": "Corps",
@@ -346,6 +455,7 @@
     "tags": [
       "retro",
       "vector",
+      "animé",
       "rabbit"
     ],
     "image": "fragments/rabbit.svg",
@@ -371,7 +481,18 @@
         "y": 5,
         "width": 122,
         "height": 136,
-        "image": "fragments/rabbit-0.svg"
+        "image": "fragments/rabbit-0.svg",
+        "animation": {
+          "duration": 3,
+          "x": 0,
+          "y": 0,
+          "angle": 12,
+          "zoom": 0,
+          "pivot": [
+            128,
+            110
+          ]
+        }
       },
       {
         "name": "Tête",
@@ -393,6 +514,7 @@
     "tags": [
       "retro",
       "vector",
+      "animé",
       "cat"
     ],
     "image": "fragments/cat.svg",
@@ -418,7 +540,14 @@
         "y": 0,
         "width": 256,
         "height": 256,
-        "image": "fragments/cat-0.svg"
+        "image": "fragments/cat-0.svg",
+        "animation": {
+          "duration": 4,
+          "x": 0,
+          "y": 0,
+          "angle": 8,
+          "zoom": 0
+        }
       }
     ]
   },
@@ -432,6 +561,7 @@
     "tags": [
       "retro",
       "vector",
+      "animé",
       "snail"
     ],
     "image": "fragments/snail.svg",
@@ -465,7 +595,18 @@
         "y": 47,
         "width": 154,
         "height": 154,
-        "image": "fragments/snail-1.svg"
+        "image": "fragments/snail-1.svg",
+        "animation": {
+          "duration": 4,
+          "x": 0,
+          "y": 0,
+          "angle": 8,
+          "zoom": 0,
+          "pivot": [
+            108,
+            124
+          ]
+        }
       }
     ]
   },
@@ -479,6 +620,7 @@
     "tags": [
       "retro",
       "vector",
+      "animé",
       "sun"
     ],
     "image": "fragments/sun.svg",
@@ -504,7 +646,14 @@
         "y": 0,
         "width": 256,
         "height": 256,
-        "image": "fragments/sun-0.svg"
+        "image": "fragments/sun-0.svg",
+        "animation": {
+          "duration": 6,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "zoom": 0.08
+        }
       }
     ]
   },
@@ -518,6 +667,7 @@
     "tags": [
       "retro",
       "vector",
+      "animé",
       "moon"
     ],
     "image": "fragments/moon.svg",
@@ -543,7 +693,14 @@
         "y": 0,
         "width": 256,
         "height": 256,
-        "image": "fragments/moon-0.svg"
+        "image": "fragments/moon-0.svg",
+        "animation": {
+          "duration": 6,
+          "x": 0,
+          "y": -12,
+          "angle": 8,
+          "zoom": 0
+        }
       }
     ]
   },
@@ -557,6 +714,7 @@
     "tags": [
       "retro",
       "vector",
+      "animé",
       "cloud"
     ],
     "image": "fragments/cloud.svg",
@@ -582,7 +740,14 @@
         "y": 0,
         "width": 256,
         "height": 256,
-        "image": "fragments/cloud-0.svg"
+        "image": "fragments/cloud-0.svg",
+        "animation": {
+          "duration": 4,
+          "x": 10,
+          "y": 0,
+          "angle": 0,
+          "zoom": 0
+        }
       }
     ]
   },
@@ -596,6 +761,7 @@
     "tags": [
       "retro",
       "vector",
+      "animé",
       "flower"
     ],
     "image": "fragments/flower.svg",
@@ -629,7 +795,18 @@
         "y": 13,
         "width": 166,
         "height": 166,
-        "image": "fragments/flower-1.svg"
+        "image": "fragments/flower-1.svg",
+        "animation": {
+          "duration": 6,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "zoom": 0.12,
+          "pivot": [
+            128,
+            96
+          ]
+        }
       }
     ]
   },
@@ -643,6 +820,7 @@
     "tags": [
       "retro",
       "vector",
+      "animé",
       "star"
     ],
     "image": "fragments/star.svg",
@@ -668,7 +846,14 @@
         "y": 0,
         "width": 256,
         "height": 256,
-        "image": "fragments/star-0.svg"
+        "image": "fragments/star-0.svg",
+        "animation": {
+          "duration": 3,
+          "x": 0,
+          "y": -8,
+          "angle": 12,
+          "zoom": 0.06
+        }
       }
     ]
   },
@@ -682,6 +867,7 @@
     "tags": [
       "retro",
       "vector",
+      "animé",
       "tree"
     ],
     "image": "fragments/tree.svg",
@@ -707,7 +893,18 @@
         "y": 0,
         "width": 256,
         "height": 256,
-        "image": "fragments/tree-0.svg"
+        "image": "fragments/tree-0.svg",
+        "animation": {
+          "duration": 6,
+          "x": 0,
+          "y": 0,
+          "angle": 5,
+          "zoom": 0,
+          "pivot": [
+            128,
+            230
+          ]
+        }
       }
     ]
   },
@@ -721,6 +918,7 @@
     "tags": [
       "retro",
       "vector",
+      "animé",
       "key"
     ],
     "image": "fragments/key.svg",
@@ -746,7 +944,18 @@
         "y": 0,
         "width": 256,
         "height": 256,
-        "image": "fragments/key-0.svg"
+        "image": "fragments/key-0.svg",
+        "animation": {
+          "duration": 4,
+          "x": 0,
+          "y": 0,
+          "angle": 25,
+          "zoom": 0,
+          "pivot": [
+            79,
+            79
+          ]
+        }
       }
     ]
   },
@@ -760,6 +969,7 @@
     "tags": [
       "retro",
       "vector",
+      "animé",
       "scissors"
     ],
     "image": "fragments/scissors.svg",
@@ -785,7 +995,18 @@
         "y": 10,
         "width": 188,
         "height": 222,
-        "image": "fragments/scissors-0.svg"
+        "image": "fragments/scissors-0.svg",
+        "animation": {
+          "duration": 2,
+          "x": 0,
+          "y": 0,
+          "angle": 12,
+          "zoom": 0,
+          "pivot": [
+            128,
+            131
+          ]
+        }
       },
       {
         "name": "Lame droite",
@@ -793,7 +1014,18 @@
         "y": 10,
         "width": 188,
         "height": 222,
-        "image": "fragments/scissors-1.svg"
+        "image": "fragments/scissors-1.svg",
+        "animation": {
+          "duration": 2,
+          "x": 0,
+          "y": 0,
+          "angle": -12,
+          "zoom": 0,
+          "pivot": [
+            128,
+            131
+          ]
+        }
       },
       {
         "name": "Rivet",
@@ -815,6 +1047,7 @@
     "tags": [
       "retro",
       "vector",
+      "animé",
       "door"
     ],
     "image": "fragments/door.svg",
@@ -848,7 +1081,18 @@
         "y": 29,
         "width": 116,
         "height": 215,
-        "image": "fragments/door-1.svg"
+        "image": "fragments/door-1.svg",
+        "animation": {
+          "duration": 4,
+          "x": 4,
+          "y": 0,
+          "angle": 6,
+          "zoom": 0,
+          "pivot": [
+            66,
+            130
+          ]
+        }
       }
     ]
   },
@@ -862,6 +1106,7 @@
     "tags": [
       "retro",
       "vector",
+      "animé",
       "window"
     ],
     "image": "fragments/window.svg",
@@ -887,7 +1132,14 @@
         "y": 0,
         "width": 256,
         "height": 256,
-        "image": "fragments/window-0.svg"
+        "image": "fragments/window-0.svg",
+        "animation": {
+          "duration": 6,
+          "x": 0,
+          "y": 0,
+          "angle": 3,
+          "zoom": 0
+        }
       }
     ]
   },
@@ -901,6 +1153,7 @@
     "tags": [
       "retro",
       "vector",
+      "animé",
       "clock"
     ],
     "image": "fragments/clock.svg",
@@ -934,7 +1187,19 @@
         "y": 51,
         "width": 81,
         "height": 104,
-        "image": "fragments/clock-1.svg"
+        "image": "fragments/clock-1.svg",
+        "animation": {
+          "duration": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 360,
+          "zoom": 0,
+          "pivot": [
+            128,
+            128
+          ],
+          "turn": true
+        }
       }
     ]
   },
@@ -948,6 +1213,7 @@
     "tags": [
       "retro",
       "vector",
+      "animé",
       "camera"
     ],
     "image": "fragments/camera.svg",
@@ -973,7 +1239,14 @@
         "y": 0,
         "width": 256,
         "height": 256,
-        "image": "fragments/camera-0.svg"
+        "image": "fragments/camera-0.svg",
+        "animation": {
+          "duration": 4,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "zoom": 0.07
+        }
       }
     ]
   },
@@ -987,6 +1260,7 @@
     "tags": [
       "retro",
       "vector",
+      "animé",
       "umbrella"
     ],
     "image": "fragments/umbrella.svg",
@@ -1012,7 +1286,18 @@
         "y": 20,
         "width": 240,
         "height": 117,
-        "image": "fragments/umbrella-0.svg"
+        "image": "fragments/umbrella-0.svg",
+        "animation": {
+          "duration": 4,
+          "x": 0,
+          "y": 0,
+          "angle": 10,
+          "zoom": 0,
+          "pivot": [
+            128,
+            128
+          ]
+        }
       },
       {
         "name": "Manche",
@@ -1034,6 +1319,7 @@
     "tags": [
       "retro",
       "vector",
+      "animé",
       "heart"
     ],
     "image": "fragments/heart.svg",
@@ -1059,7 +1345,14 @@
         "y": 0,
         "width": 256,
         "height": 256,
-        "image": "fragments/heart-0.svg"
+        "image": "fragments/heart-0.svg",
+        "animation": {
+          "duration": 1.2,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "zoom": 0.13
+        }
       }
     ]
   },
@@ -1073,6 +1366,7 @@
     "tags": [
       "retro",
       "vector",
+      "animé",
       "balloon"
     ],
     "image": "fragments/balloon.svg",
@@ -1106,7 +1400,18 @@
         "y": 3,
         "width": 148,
         "height": 188,
-        "image": "fragments/balloon-1.svg"
+        "image": "fragments/balloon-1.svg",
+        "animation": {
+          "duration": 4,
+          "x": 0,
+          "y": -10,
+          "angle": 5,
+          "zoom": 0,
+          "pivot": [
+            128,
+            165
+          ]
+        }
       }
     ]
   },
@@ -1120,6 +1425,7 @@
     "tags": [
       "retro",
       "vector",
+      "animé",
       "hat"
     ],
     "image": "fragments/hat.svg",
@@ -1145,7 +1451,14 @@
         "y": 0,
         "width": 256,
         "height": 256,
-        "image": "fragments/hat-0.svg"
+        "image": "fragments/hat-0.svg",
+        "animation": {
+          "duration": 3,
+          "x": 0,
+          "y": -12,
+          "angle": 8,
+          "zoom": 0
+        }
       }
     ]
   },
@@ -1159,6 +1472,7 @@
     "tags": [
       "retro",
       "vector",
+      "animé",
       "rocket"
     ],
     "image": "fragments/rocket.svg",
@@ -1184,7 +1498,18 @@
         "y": 175,
         "width": 90,
         "height": 81,
-        "image": "fragments/rocket-0.svg"
+        "image": "fragments/rocket-0.svg",
+        "animation": {
+          "duration": 0.8,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "zoom": 0.18,
+          "pivot": [
+            128,
+            183
+          ]
+        }
       },
       {
         "name": "Fusée",
@@ -1192,7 +1517,14 @@
         "y": 3,
         "width": 178,
         "height": 209,
-        "image": "fragments/rocket-1.svg"
+        "image": "fragments/rocket-1.svg",
+        "animation": {
+          "duration": 4,
+          "x": 0,
+          "y": -8,
+          "angle": 0,
+          "zoom": 0
+        }
       }
     ]
   },
@@ -1206,6 +1538,7 @@
     "tags": [
       "retro",
       "vector",
+      "animé",
       "cup"
     ],
     "image": "fragments/cup.svg",
@@ -1247,7 +1580,18 @@
         "y": 1,
         "width": 87,
         "height": 65,
-        "image": "fragments/cup-2.svg"
+        "image": "fragments/cup-2.svg",
+        "animation": {
+          "duration": 2,
+          "x": 4,
+          "y": -6,
+          "angle": 0,
+          "zoom": 0.1,
+          "pivot": [
+            128,
+            58
+          ]
+        }
       }
     ]
   },
@@ -1261,6 +1605,7 @@
     "tags": [
       "retro",
       "vector",
+      "animé",
       "gear"
     ],
     "image": "fragments/gear.svg",
@@ -1286,7 +1631,19 @@
         "y": 0,
         "width": 256,
         "height": 256,
-        "image": "fragments/gear-0.svg"
+        "image": "fragments/gear-0.svg",
+        "animation": {
+          "duration": 6,
+          "x": 0,
+          "y": 0,
+          "angle": 360,
+          "zoom": 0,
+          "pivot": [
+            128,
+            128
+          ],
+          "turn": true
+        }
       }
     ]
   },
@@ -1300,6 +1657,7 @@
     "tags": [
       "retro",
       "vector",
+      "animé",
       "flame"
     ],
     "image": "fragments/flame.svg",
@@ -1325,7 +1683,18 @@
         "y": 0,
         "width": 256,
         "height": 256,
-        "image": "fragments/flame-0.svg"
+        "image": "fragments/flame-0.svg",
+        "animation": {
+          "duration": 1.2,
+          "x": 0,
+          "y": 0,
+          "angle": 5,
+          "zoom": 0.1,
+          "pivot": [
+            128,
+            230
+          ]
+        }
       }
     ]
   }

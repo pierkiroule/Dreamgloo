@@ -51,12 +51,12 @@ export function motionPose(motion:MotionAsset,phase:number):MotionPose{
  if(motion.kind==='preset')return presetPose(motion.preset,phase);
  const d=gesturePoint(motion.samples,phase<=.5?phase*2:(1-phase)*2);return {...d,angle:0,zoom:0};
 }
-export function animatedInstance(n:Instance,time:number,master:number):Instance{
- if(!n.loops?.length)return n;
+export function animatedInstance(n:Instance,time:number,master:number,tempo=1):Instance{
+ if(!n.loops?.length||tempo<=0)return n;
  let x=0,y=0,angle=0,zoom=0;
  const fx=n.flipX?-1:1,fy=n.flipY?-1:1;
  const vector=(p:Point,scale:number,rotation:number)=>rotateVector({x:p.x*scale*fx,y:p.y*scale*fy},rotation);
- for(const l of n.loops){if(!l.enabled||l.kind==='pin')continue;const phase=phaseAt(time,master,l.duration);
+ for(const l of n.loops){if(!l.enabled||l.kind==='pin')continue;const phase=phaseAt(time,master,l.duration/tempo);
   if(l.kind==='gesture'){const d=gesturePoint(l.samples,phase<=.5?phase*2:(1-phase)*2);x+=d.x;y+=d.y}
   else if(l.kind==='motion'){
    const d=motionPose(l.motion,phase),v=vector(rotateVector({x:d.x*l.amplitude,y:d.y*l.amplitude},l.orientation),n.scale,n.rotation);
@@ -72,7 +72,7 @@ export function rebaseLoops(loops:VisualLoop[]|undefined,map:(p:Point)=>Point,ha
 }
 export function childrenAt(p:Project,path:string[]):Instance[]{
  let children=p.scene;
- for(const id of path){const node=children.find(n=>n.id===id);if(!node)return [];children=p.symbols.find(s=>s.id===node.ref)?.children??[];}
+ for(const id of path){const node=children.find(n=>n.id===id);if(!node)return [];const def=p.symbols.find(s=>s.id===node.ref);children=def?.atomic?[]:def?.children??[];}
  return children;
 }
 export function nodeAt(p:Project,path:string[]){

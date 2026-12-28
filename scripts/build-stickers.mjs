@@ -36,11 +36,36 @@ add('rocket','Fusée','Rocket','curiosities',part('Flamme',path('M98 183Q79 224 
 add('cup','Tasse','Cup','curiosities',part('Anse',e(191,137,37,43,gold)+e(191,137,21,24,cream),[147,87,88,100]),part('Tasse',path('M40 87L177 87L167 171Q155 212 109 212Q55 212 48 171Z',red)+e(109,87,69,18,cream)+e(109,87,51,10,brown,'none'),[32,61,152,159]),part('Vapeur',path('M88 58Q65 33 91 8M128 57Q151 30 134 8','none',teal,7),[65,1,87,65]));
 add('gear','Engrenage','Gear','mechanisms',path(Array.from({length:48},(_,i)=>{let a=i*Math.PI/24;let rad=i%4<2?112:91;return (i?'L':'M')+(128+rad*Math.cos(a)).toFixed(1)+' '+(128+rad*Math.sin(a)).toFixed(1)}).join('')+'Z',gold)+e(128,128,65,65,teal)+e(128,128,30,30,cream));
 add('flame','Flamme','Flame','nature',path('M128 10C144 83 216 98 206 168Q196 237 128 241Q35 230 46 150Q50 112 86 87Q78 139 107 141Q130 113 128 10Z',red)+path('M128 137Q182 197 128 229Q83 208 128 137Z',gold,'none'));
+// Choreography authored with the vector art: local pivots are in artwork coordinates.
+const move=(duration,x=0,y=0,angle=0,zoom=0,pivot,turn=false)=>({duration,x,y,angle,zoom,...(pivot?{pivot}:{}),...(turn?{turn:true}:{})});
+const choreography={
+ eye:{1:move(3,14,0)},lips:{1:move(1.5,0,9,0,.06,[128,128])},moustache:{0:move(3,0,0,9)},hand:{0:move(3,0,0,18,0,[128,220])},
+ bird:{1:move(1.2,0,0,32,0,[142,131]),2:move(2,0,0,12,0,[146,199])},fish:{0:move(1.2,0,0,22,0,[180,128]),2:move(1.2,0,0,-12,0,[120,130])},
+ butterfly:{0:move(1.2,0,0,18,0,[124,132]),1:move(1.2,0,0,-18,0,[132,132])},rabbit:{0:move(3,0,0,12,0,[128,110])},cat:{0:move(4,0,0,8)},
+ snail:{1:move(4,0,0,8,0,[108,124])},sun:{0:move(6,0,0,0,.08)},moon:{0:move(6,0,-12,8)},cloud:{0:move(4,10,0)},
+ flower:{1:move(6,0,0,0,.12,[128,96])},star:{0:move(3,0,-8,12,.06)},tree:{0:move(6,0,0,5,0,[128,230])},
+ key:{0:move(4,0,0,25,0,[79,79])},scissors:{0:move(2,0,0,12,0,[128,131]),1:move(2,0,0,-12,0,[128,131])},
+ door:{1:move(4,4,0,6,0,[66,130])},window:{0:move(6,0,0,3)},clock:{1:move(12,0,0,360,0,[128,128],true)},
+ camera:{0:move(4,0,0,0,.07)},umbrella:{0:move(4,0,0,10,0,[128,128])},heart:{0:move(1.2,0,0,0,.13)},
+ balloon:{1:move(4,0,-10,5,0,[128,165])},hat:{0:move(3,0,-12,8)},rocket:{0:move(.8,0,0,0,.18,[128,183]),1:move(4,0,-8)},
+ cup:{2:move(2,4,-6,0,.1,[128,58])},gear:{0:move(6,0,0,360,0,[128,128],true)},flame:{0:move(1.2,0,0,5,.1,[128,230])}
+};
+const previewPart=(part,m)=>{
+ if(!m)return part.body;
+ const [x,y,w,h]=part.box,px=m.pivot?.[0]??x+w/2,py=m.pivot?.[1]??y+h/2;
+ const times=Array.from({length:17},(_,i)=>i/16);
+ const wave=times.map(t=>Math.sin(t*2*Math.PI));
+ const dur=m.duration+'s',attr=' attributeName="transform" dur="'+dur+'" repeatCount="indefinite" calcMode="linear"';
+ const translate=wave.map(v=>[m.x*v,m.y*v].map(n=>n.toFixed(3)).join(' ')).join(';');
+ const rotate=times.map((t,i)=>((m.turn?t:wave[i])*m.angle).toFixed(3)).join(';');
+ const scale=wave.map(v=>Math.exp(m.zoom*v).toFixed(4)).join(';');
+ return `<g><animateTransform${attr} type="translate" values="${translate}"/><g transform="translate(${px} ${py})"><g><animateTransform${attr} type="rotate" values="${rotate}"/><g><animateTransform${attr} type="scale" values="${scale}"/><g transform="translate(${-px} ${-py})">${part.body}</g></g></g></g></g>`;
+};
 const wrap=(body,x=0,y=0,w=256,h=256)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}">${body}</svg>`;
-await rm('public/stickers-v1',{recursive:true,force:true});await mkdir('public/stickers-v1/fragments',{recursive:true});await mkdir('public/stickers-v1/thumbnails',{recursive:true});
+await rm('public/stickers-v2',{recursive:true,force:true});await mkdir('public/stickers-v2/fragments',{recursive:true});await mkdir('public/stickers-v2/thumbnails',{recursive:true});
 const catalog=[];
-for(const i of items){const full=wrap(i.parts.map(p=>p.body).join(''));const image='fragments/'+i.id+'.svg',thumbnail='thumbnails/'+i.id+'.svg';await writeFile('public/stickers-v1/'+image,full);await writeFile('public/stickers-v1/'+thumbnail,full);
- const parts=[];for(const [index,p] of i.parts.entries()){const [x,y,width,height]=p.box;const file='fragments/'+i.id+'-'+index+'.svg';await writeFile('public/stickers-v1/'+file,wrap(p.body,x,y,width,height));parts.push({name:p.name,x,y,width,height,image:file})}
- catalog.push({id:i.id,name:{fr:i.fr,en:i.en},category:i.category,tags:['retro','vector',i.en.toLowerCase()],image,thumbnail,license:'Original',licenseUrl:'',sourceUrl:'https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs',author:'StickyStache',institution:'Atelier StickyStache',sourceTitle:'Collection originale',recordId:i.id,mediaUrl:image,width:256,height:256,pivot:{x:.5,y:.5},parts});
+for(const i of items){const full=wrap(i.parts.map(p=>p.body).join(''));const image='fragments/'+i.id+'.svg',thumbnail='thumbnails/'+i.id+'.svg';await writeFile('public/stickers-v2/'+image,full);await writeFile('public/stickers-v2/'+thumbnail,wrap(i.parts.map((p,index)=>previewPart(p,choreography[i.id]?.[index])).join('')));
+ const parts=[];for(const [index,p] of i.parts.entries()){const [x,y,width,height]=p.box;const file='fragments/'+i.id+'-'+index+'.svg';await writeFile('public/stickers-v2/'+file,wrap(p.body,x,y,width,height));parts.push({name:p.name,x,y,width,height,image:file,...(choreography[i.id]?.[index]?{animation:choreography[i.id][index]}:{})})}
+ catalog.push({id:i.id,name:{fr:i.fr,en:i.en},category:i.category,tags:['retro','vector','animé',i.en.toLowerCase()],image,thumbnail,license:'Original',licenseUrl:'',sourceUrl:'https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs',author:'StickyStache',institution:'Atelier StickyStache',sourceTitle:'Collection originale',recordId:i.id,mediaUrl:image,width:256,height:256,pivot:{x:.5,y:.5},parts});
 }
-await writeFile('public/stickers-v1/catalog.json',JSON.stringify(catalog,null,2)+'\n');await writeFile('src/stickerCatalog.json',JSON.stringify(catalog,null,2)+'\n');console.log(catalog.length+' stickers originaux');
+await writeFile('public/stickers-v2/catalog.json',JSON.stringify(catalog,null,2)+'\n');await writeFile('src/stickerCatalog.json',JSON.stringify(catalog,null,2)+'\n');console.log(catalog.length+' stickers originaux');
