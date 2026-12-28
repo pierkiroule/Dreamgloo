@@ -1,5 +1,5 @@
 {
-  "name": "StickyStache — Le collage photo à moustaches surréalistes !",
+  "name": "StickyStache — Le collage surréaliste de stickers animés !",
   "short_name": "StickyStache",
   "start_url": "./",
   "scope": "./",
@@ -20,5 +20,5 @@
       "purpose": "any"
     }
   ],
-  "description": "Le collage photo à moustaches surréalistes !"
+  "description": "Le collage surréaliste de stickers animés !"
 }

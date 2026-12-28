@@ -1,5 +1,5 @@
 import {commitScene,instance,type Photo,type Project,type Point} from './engine.ts';
-export type LibraryItem={id:string;name:{fr:string;en:string};category:string;tags:string[];image:string;thumbnail:string;license:'CC0'|'Public domain';licenseUrl:string;sourceUrl:string;author:string;institution:string;sourceTitle:string;recordId:string;mediaUrl:string;width:number;height:number;pivot:Point;anchors?:Point[]};
+export type LibraryItem={id:string;name:{fr:string;en:string};category:string;tags:string[];image:string;thumbnail:string;license:'CC0'|'Public domain'|'Original';licenseUrl:string;sourceUrl:string;author:string;institution:string;sourceTitle:string;recordId:string;mediaUrl:string;width:number;height:number;pivot:Point;anchors?:Point[];parts?:{name:string;x:number;y:number;width:number;height:number;image:string}[]};
 export const LIBRARY_MIME='application/x-stickystache-fragment';
 export const libraryBase=()=>import.meta.env.BASE_URL+'library/';
 export function filterLibrary(items:LibraryItem[],query:string,category:string,favoritesOnly:boolean,favorites:string[]){

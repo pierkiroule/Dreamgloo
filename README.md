@@ -1,3 +1,7 @@
+# StickyStache — Le collage surréaliste de stickers animés
+
+**Direction actuelle :** collection originale de stickers SVG, Vectorizer local, Composer et Looper récursifs. `node scripts/build-stickers.mjs` reconstruit le catalogue. Le prototype de vectorisation utilise des contours polygonaux et une palette fixe, sans IA ni dépendance nouvelle. Les anciennes données restent compatibles. Les sections historiques ci-dessous documentent les versions photo précédentes et ne décrivent pas toutes l’interface actuelle.
+
 # StickyStache
 Ancien nom : DreamGloo. Le dépôt et la base IndexedDB historiques sont conservés pour préserver les créations.
 Le collage photo à moustaches surréalistes !
