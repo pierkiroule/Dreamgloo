@@ -1,0 +1,6 @@
+# DreamGloo — agent instructions
+DreamGloo is a local-first living photographic collage studio. Pro first (psychologists, trainers), Play later, same independent engine.
+Read STATUS.md and docs/MVP.md before coding; consult docs/ARCHITECTURE.md, docs/HERITAGE.md and docs/PRIVACY.md only as relevant. Keep context and token use small. One vertical slice per task. Prefer proven libraries over reinventing. Do not implement future features prematurely.
+Non-negotiable: React/Vite/TypeScript, offline after installation, no runtime generative AI, no patient data in network, logs, git or agent prompts. No automatic psychological interpretation. Stable asset IDs, versioned scene JSON and event journal from day one. Separate patient memory, practitioner preferences and generic creative learning. Never learn across patients by default.
+Verify licenses before using any code, model or photo; never invent provenance. No paid services without approval. Use synthetic fixtures only in tests. No deployment, merge or license change without owner approval. Work on a feature branch, test build and relevant behavior, report failures honestly, update STATUS.md and docs/DECISIONS.md when appropriate. Do not claim tests passed unless executed.
+Public repository: do not commit secrets, private clinical data or proprietary corpus without owner approval.
