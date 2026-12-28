@@ -17,3 +17,6 @@ Dix photographies Smithsonian Open Access CC0 intégrées au pack local, avec pr
 
 ## Composer V0.3
 Glisser avec un doigt ; pincer et tourner avec deux doigts. Pour un réglage à la souris ou avec un doigt, les poignées Moveable entourent la sélection. Le mode sélection multiple permet d'ajouter ou retirer des éléments, puis de manipuler, dupliquer ou refléter le groupe. Les références aux images et symboles restent inchangées ; les nouvelles propriétés miroir sont facultatives dans les anciens projets. L'original et les masques sont conservés.
+
+## Explorateur CC0 sans clé
+Openverse (20 résultats maximum par page anonyme), iNaturalist (photos du vivant CC0, vérifiées individuellement) et Cleveland Museum of Art (objets et œuvres dont les images sont explicitement CC0). Le mode Auto tente les sources en cascade. Aucun compte requis, aucun proxy ni serveur DreamGloo. La recherche Web n'est pas confidentielle : utiliser uniquement des termes génériques. Certains hôtes peuvent refuser l'import direct (repli fichier local avec provenance).
