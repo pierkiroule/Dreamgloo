@@ -1,6 +1,7 @@
 import {bounds,maskPath,type Project,type Instance} from './engine.ts';
 import {animatedInstance,masterDuration} from './loops.ts';
 import {safeVectorData} from './vectorSvg.ts';
+import {DEFAULT_FRAME,validCanvasFrame} from './canvasView.ts';
 const format=(v:number)=>Number(v.toFixed(5)).toString();
 /** Standalone animated SVG with embedded local media only, and the same master clock as the editor. */
 export function renderDioramaSvg(p:Project,animated=true):string{
@@ -21,5 +22,7 @@ export function renderDioramaSvg(p:Project,animated=true):string{
   }
   return `<g opacity="${n.opacity}">${ts.map(t=>t.open+t.animation).join('')}${content}</g></g></g></g>`;
  }
- return `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520"><rect width="800" height="520" fill="#fffaf1"/>${[...p.scene].sort((a,b)=>a.depth-b.depth).map(n=>node(n,0,1)).join('')}</svg>`;
+ const frame=validCanvasFrame(p.exportFrame)?p.exportFrame:DEFAULT_FRAME;
+ const [x,y,w,h]=[frame.x,frame.y,frame.w,frame.h].map(format);
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" overflow="hidden" viewBox="${x} ${y} ${w} ${h}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fffaf1"/>${[...p.scene].sort((a,b)=>a.depth-b.depth).map(n=>node(n,0,1)).join('')}</svg>`;
 }
