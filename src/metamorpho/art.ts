@@ -1,8 +1,8 @@
 import {clamp,resample,length,bounds,pigmentOf,washOf,type Point,type Stroke,type ArtStyle,type Effect,type Pigment} from './engine.ts';
-export const INK='#302a26';
-export const PIGMENTS=['#c89b48','#527c8e','#b96555'] as const;
-export const STYLES:Record<ArtStyle,string>={dry:'Encre sèche',wet:'Encre humide',watercolor:'Aquarelle'};
-export const EFFECTS:Record<Effect,string>={liquid:'Encre liquide',diffusion:'Capillarité',washout:'Délavé',confluence:'Confluence',bloom:'Efflorescence',filament:'Filament',breath:'Respiration'};
+export const INK='#252724';
+export const PIGMENTS=['#C5C2BA','#92918C','#555653'] as const;
+export const STYLES:Record<ArtStyle,string>={dry:'Ombre',wet:'Osmose',watercolor:'Brume'};
+export const EFFECTS:Record<Effect,string>={liquid:'Morphose',diffusion:'Osmose',washout:'Émergence',confluence:'Confluence',bloom:'Éclosion',filament:'Constellation',breath:'Respiration'};
 export type Mark={clip?:string;d:string;fill:string;opacity:number;stroke?:string;width?:number;kind:'wash'|'grain'|'ink'};
 export type ArtOptions={style:ArtStyle;effect?:Effect;progress?:number;time?:number;live?:boolean;width?:number;detail?:boolean;energy?:number};
 const TAU=Math.PI*2;
@@ -12,7 +12,7 @@ const xy=(p:Point)=>f(p.x)+' '+f(p.y);
 const noise=(t:number)=>Math.sin(t*1.73)*.55+Math.sin(t*3.23+.6)*.3+Math.sin(t*.61+1.9)*.15;
 const lerp=(a:number,b:number,t:number)=>a+(b-a)*t;
 export function pigmentColor(v:Pigment):string{
- const colors=[[200,155,72],[82,124,142],[185,101,85]],sum=v.reduce((s,n)=>s+n,0)||1;
+ const colors=[[197,194,186],[146,145,140],[85,86,83]],sum=v.reduce((s,n)=>s+n,0)||1;
  return '#'+[0,1,2].map(i=>Math.round(clamp(colors.reduce((s,c,k)=>s+c[i]*v[k]/sum,0),0,255)).toString(16).padStart(2,'0')).join('');
 }
 // Cubic splines with bounded controls; preserve centre-lines as the editable source.
@@ -37,6 +37,12 @@ export function artMarks(strokes:Stroke[],o:ArtOptions):Mark[]{
  if(effect==='confluence'&&motion){const center=pts[Math.floor(pts.length/2)];pts=pts.map(p=>({x:lerp(p.x,center.x,motion*.075),y:lerp(p.y,center.y,motion*.075)}))}
  let alpha=opacity*(effect==='washout'?1-.65*motion:1),spread=1+(effect==='diffusion'?.65:effect==='bloom'?1:effect==='washout'?.4:.18)*motion;
  const pulse=effect==='breath'&&o.live?1+.24*Math.sin(tick*2.7)*mid:1, color=pigmentColor(pigmentOf(s)),inkColor=(s.wash??0)>.8?color:INK,rich=style==='watercolor'?1:.45;
+ if(closed&&len>12){
+ const shadowAlpha=clamp(opacity*(style==='dry'?1:style==='wet'?.78:.56)*(1-.28*mid),0,1);
+ if(mid>.001&&detail&&style!=='dry')wash.push({d:smoothPath(expanded(pts,1+mid*.07,.008,phase),true),fill:INK,opacity:opacity*mid*.16,kind:'wash'});
+ ink.push({d:smoothPath(pts,true),fill:INK,opacity:shadowAlpha,kind:'ink'});
+ continue;
+ }
  if(water>0){const strength=water*opacity*rich*(1+(o.energy??0)*.40),wide=Math.min(pressure*11,Math.max(pressure*3,len*.11))*spread*(.55+water);
   if(closed&&len>45){const edge=expanded(pts,1.025+(spread-1)*.045,.022,phase);wash.push({d:smoothPath(edge,true),fill:color,opacity:strength*.33,kind:'wash'});
    wash.push({d:smoothPath(expanded(pts,.955+(spread-1)*.027,.032,phase+3),true),fill:color,opacity:strength*.26,kind:'wash'});
