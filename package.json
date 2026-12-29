@@ -8,8 +8,8 @@
     "build": "tsc --noEmit && vite build && node scripts/offline.mjs",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "preview": "vite preview",
-    "prebuild": "node scripts/quickdraw.mjs",
-    "predev": "node scripts/quickdraw.mjs"
+    "prebuild": "node scripts/oreo.mjs",
+    "predev": "node scripts/oreo.mjs"
   },
   "dependencies": {
     "react": "^19.0.0",
