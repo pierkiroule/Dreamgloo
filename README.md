@@ -1,39 +1,26 @@
-# MetaShado•° — Le théâtre des ombres qui se métamorphosent
+# Metamorpho•° — L’encre vivante
+**L’art de raconter en métamorphoses.** Atelier vectoriel de création poétique, local-first, React/Vite/TypeScript. Aucun compte, IA, backend ni dépendance graphique.
 
-Atelier d'ombres métaphoriques animées, mobile-first, sans IA et sans serveur. Le dépôt GitHub conserve son nom historique Dreamgloo. MetaShado remplace StickyStache dans cette branche ; les anciennes versions restent dans l'historique Git et les anciennes bases locales restent intactes.
-
-- Shado : silhouette vectorielle pleine ou ajourée, 100 illustrations originales incluses.
-- MetaShado : groupe spatial récursif, éditable à chaque niveau.
-- ShadoStory : enchaînement temporel de composants, avec lecture linéaire ou cyclique.
-- Tampons positifs/négatifs non destructifs, pinceau/gomme libres, ajours animables.
-- Trois plans 2,5D, parallaxe SVG, toile navigable, cinq éclairages et caméra par cadrages.
-- Boucles locales synchronisées par une horloge globale, modes boucle, aller-retour, une fois, répétitions.
-- Sauvegarde IndexedDB dans `metashado-studio`, projets JSON rééditables, export image SVG.
-
-Le morphing initial interpole les contours fermés simples ; les composites/ajours complexes utilisent un fondu. Le rendu actuel est SVG, sans Three.js ni encodage vidéo/audio (prochaines phases). Le code de scène est indépendant de l'interface et déterministe.
+## Créer · Raconter · Jouer
+- Créer : 71 Morpho originaux au trait d'encre, six familles, dessin tactile, gomme géométrique, déformation locale, déplacement, taille, rotation, copie, composition récursive, bibliothèque personnelle.
+- Raconter : une suite de dessins SVG, réorganisation, duplication, durée par transition, boucle facultative. Le moteur apparie automatiquement les traits, oriente les courbes et fait apparaître/disparaître les traits sans partenaire.
+- Toucher une flèche entre deux dessins : afficher les associations calculées, sélectionner deux points, verrouiller ou tracer une impulsion sur le second dessin. Les autres traits restent automatiques.
+- Jouer : film fluide ou à 8 images/seconde, pause et lecture. Retoucher cet instant crée un vrai dessin vectoriel intermédiaire qui peut être redessiné et réutilisé. Seules les images clés sont sauvegardées.
+- Six couleurs unies et une encre organique discrète, débrayable. Export JSON, SVG et vidéo locale (MP4/WebM selon les codecs MediaRecorder du navigateur, 60 s max, temps réel, sans audio). 
 
 ## Développement
-
 ```sh
 npm ci
-npm run dev
 npm test
 npm run build
+npm run dev
 ```
+Test UI optionnel : servir Vite au port 4173, puis `node tests/ui-smoke.cjs` avec playwright-core et Chromium installés. Possibilité de fournir `PLAYWRIGHT_CORE_PATH`, `CHROMIUM_EXECUTABLE` ou `CHROMIUM_MODULE`. 
 
-Les silhouettes sont dans `src/shados.ts`, les données et le graphe dans `src/model.ts`, l'horloge dans `src/clock.ts`, le moteur dans `src/render.ts`. Aucun média tiers, aucune requête de recherche, aucun traitement IA. Les images de marque PNG dérivent de `public/icon.svg`.
+## Architecture
+`src/metamorpho/` est le produit actif. `engine.ts` : géométrie pure, interpolation, appariement global de coût minimal, déformation, chronologie et données exportables. `library.ts` : dessins centre-ligne originaux. `App.tsx` : interface tactile. Base IndexedDB `metamorpho-studio`, distincte de MetaShado et StickyStache. Aucune migration destructive. L'ancien code MetaShado est conservé dans le dépôt et l'historique Git ; il n'est pas chargé par l'application actuelle.
 
-**Usage clinique :** outil créatif expérimental ; aucune interprétation automatisée, aucun diagnostic. Valider confidentialité, ergonomie et pertinence clinique avant usage auprès de patients.
+## Limites
+Métamorphose heuristique, pas de compréhension sémantique ou de garantie de beau résultat entre topologies arbitraires. Un guide par paire de traits, plusieurs paires possibles ; les guides sont conservés pour une transformation spatiale mais réinitialisés autour d'une édition qui modifie les traits. Le moteur recalcule chaque côté d'une image clé nouvellement créée. Le rendu utilise des polylignes vectorielles échantillonnées ; pas d'animation autonome de chaque Morpho ni import SVG externe dans cette V1. La gomme découpe en segments, sans raster. Film carré, jusqu'à 100 images clés, export 60 s max.
 
-### Métamorphoses, groupes et caméra (V1.1)
-Choisir → sélectionner deux ombres (ou groupes) → Métamorphoser → choisir la transition et la lecture. Le résultat est un composant autonome. Le mode statique/animé de la bibliothèque s'applique aux 108 ressources, dont huit nuées (oiseaux, feuilles, pluie, poussière, papillons, poissons, étoiles, pétales). Entrer dans un groupe pour modifier ses membres, ou le délier. Caméra : mémoriser les cadrages, les réordonner puis jouer le voyage. Le morphing de contours est une approximation à partir de masques locaux ; les formes très fines demandent validation visuelle.
-
-### V1.2 — gestes créatifs
-- Sélectionner une ombre, bouton Animer : aperçu, mouvement naturel, articuler en deux postures, essaimer ; pour un groupe, onduler les membres. Les fonctionnalités sont contextuelles.
-- Choisir plusieurs ombres : grouper, métamorphoser, puis Plus pour multiplier ou intersecter. Dans un groupe : Local (copie à l'écriture) ou Liées (modifie la source partagée).
-- Le bouton ↻ en haut active le magnétisme 12/30/60 s : les cycles périodiques adoptent automatiquement un diviseur, les histoires finies ne sont pas forcées à boucler.
-- Algorithmes natifs inspirés des principes décrits par Paper.js, Flubber, Lottie, Anime.js, Theatre.js et Mo.js ; aucune dépendance nouvelle et aucun code tiers repris. L'articulation est une hiérarchie de composants rigides, sans IK.
-
-### V1.3 — théâtre magique
-Quatre commandes : **Poser · Enchanter · Assembler · Jouer**. Enchanter propose des mouvements cochables, superposables et un bouton Magie instantanée (mouvement naturel ou oscillation + effet secondaire, décalage entre ombres). On peut appliquer la magie à toute la scène. Les réglages de durée et de lecture sont dans Plus de possibilités.
-Créer mes poses : déplacer, pincer ou tourner l'ombre, mémoriser plusieurs poses, puis Jouer. Un fantôme indique la pose précédente. Les positions mémorisées sont relatives au composant ; elles se combinent avec ses effets, avec les animations de ses enfants et avec la caméra. Boucle, aller-retour ou une fois. Le pincement commencé sur le fond cadre la scène ; commencé sur une ombre, il transforme l'ombre. Lumière et Caméra restent accessibles dans le menu ⋯.
+**Médiation thérapeutique :** outil créatif expérimental ; aucun diagnostic ni interprétation automatisée. Valider fluidité, pertinence et confidentialité avant usage clinique. Ne pas stocker de données patients identifiantes dans des projets ou exemples partagés.

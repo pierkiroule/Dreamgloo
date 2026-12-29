@@ -64,7 +64,7 @@ test('static export uses independently stored frame and contains no external med
  assert.deepEqual(validateProject(JSON.parse(JSON.stringify(p)),SHADOS).frame,p.frame);
 });
 test('SVG logo has a white sun and an ajoured butterfly',async()=>{
- const {readFile}=await import('node:fs/promises');const logo=await readFile('public/icon.svg','utf8');assert.match(logo,/<circle[^>]*fill="#fffdf3"/);assert.match(logo,/fill-rule="evenodd"/);assert.doesNotMatch(logo,/<image|href=/);
+ const {readFile}=await import('node:fs/promises');const logo=await readFile('public/brand/metashado-legacy.svg','utf8');assert.match(logo,/<circle[^>]*fill="#fffdf3"/);assert.match(logo,/fill-rule="evenodd"/);assert.doesNotMatch(logo,/<image|href=/);
 });
 
 test('all 108 library entries have a deterministic animated mode and 8 particle sets',()=>{

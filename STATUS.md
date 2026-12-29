@@ -34,3 +34,9 @@
 - Poses relatives multiples, aperçu fantôme, pincement tactile des objets, mouvements superposables, sélection collective et synchronisation.
 - Compatibilité JSON et sauvegarde locale conservées. Pas de dépendance ajoutée.
 - Tests Node : 32/32, TypeScript et Vite OK. Test Chromium (390 × 844, interactions souris) : poses, cases cumulées, magie globale, mode Assembler et menu Lumière, sans erreur JavaScript. La fluidité et l'accessibilité sur appareil physique restent à vérifier.
+
+## 2026-12-29 — Metamorpho•° V1 (produit actif)
+- Nouveau logo et palette papier, interface Créer/Raconter/Jouer, film carré. 71 Morpho tracés originaux (6 familles).
+- Éditeur de tracés et groupes récursifs, gomme, déformation, bibliothèque personnelle, dessin libre. Récit par cartes de dessins clés et métamorphoses calculées, guide de correspondance et impulsion directionnelle, retouche d'un instant en dessin éditable, lecture fluide/stop-motion.
+- Sauvegarde IndexedDB distincte, JSON/SVG, export vidéo local conditionnel. L'ancien code reste dans l'historique et ses bases sont intactes.
+- Tests Node : 42/42 (32 anciens + 10 nouveaux), TypeScript et Vite OK. Test Chromium mobile 390×844 : exemple, guide, retouche instant, dessin, groupe imbriqué, export JSON, restauration IndexedDB réussis, aucune erreur JS. Qualité artistique et gestes physiques à évaluer ; Export WebM testé dans Chromium : 52 623 octets pour trois transitions courtes ; l’encodage MP4 annoncé par Chromium n’a pas donné de fichier, repli WebM réussi. Lecture du fichier et export sur smartphones restent à vérifier.
