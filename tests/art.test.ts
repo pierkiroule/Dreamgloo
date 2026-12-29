@@ -10,12 +10,12 @@ test('pigments, wash and nib interpolate with the geometry',()=>{
  const m=interpolate(plan([line],[b]),.5)[0];
  assert.deepEqual(m.pigment,[.5,.5,0]);assert.ok(Math.abs(m.wash!-.5)<1e-8);assert.equal(m.weight,1);
 });
-test('pure black white rendering is deterministic and preserves cutwork',()=>{
+test('pure black contour rendering is deterministic without fills',()=>{
  const opts={style:'wet' as const,live:true,time:1.23,progress:.5,effect:'liquid' as const};
  const marks=artMarks([closed,{...closed,cutout:true}],opts);
  assert.deepEqual(marks,artMarks([closed,{...closed,cutout:true}],opts));
- assert.ok(marks.some(m=>m.fill==='#000000'));
- assert.ok(marks.some(m=>m.fill==='#ffffff'));
+ assert.equal(marks.length,2);
+ assert.ok(marks.every(m=>m.fill==='none'&&m.stroke==='#000000'));
  assert.ok(marks.every(m=>m.opacity===1&&['#000000','#ffffff','none'].includes(m.fill)));
  assert.equal(paperGrain(),paperGrain());
  assert.equal(pigmentColor([1,0,0]),'#c5c2ba');
