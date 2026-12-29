@@ -1,9 +1,9 @@
-import {clamp,resample,length,pigmentOf,washOf,type Point,type Stroke,type ArtStyle,type Effect,type Pigment} from './engine.ts';
+import {clamp,resample,length,bounds,pigmentOf,washOf,type Point,type Stroke,type ArtStyle,type Effect,type Pigment} from './engine.ts';
 export const INK='#302a26';
 export const PIGMENTS=['#c89b48','#527c8e','#b96555'] as const;
 export const STYLES:Record<ArtStyle,string>={dry:'Encre sèche',wet:'Encre humide',watercolor:'Aquarelle'};
 export const EFFECTS:Record<Effect,string>={liquid:'Encre liquide',diffusion:'Capillarité',washout:'Délavé',confluence:'Confluence',bloom:'Efflorescence',filament:'Filament',breath:'Respiration'};
-export type Mark={d:string;fill:string;opacity:number;stroke?:string;width?:number;kind:'wash'|'grain'|'ink'};
+export type Mark={clip?:string;d:string;fill:string;opacity:number;stroke?:string;width?:number;kind:'wash'|'grain'|'ink'};
 export type ArtOptions={style:ArtStyle;effect?:Effect;progress?:number;time?:number;live?:boolean;width?:number;detail?:boolean;energy?:number};
 const TAU=Math.PI*2;
 const smooth=(t:number)=>t*t*(3-2*t);
@@ -45,6 +45,11 @@ export function artMarks(strokes:Stroke[],o:ArtOptions):Mark[]{
   }else if(len>18){wash.push({d:ribbon(pts,false,wide,phase,true),fill:color,opacity:strength*.26,kind:'wash'});if(detail)wash.push({d:ribbon(pts,false,wide*.61,phase+4,true),fill:color,opacity:strength*.30,kind:'wash'})}
   if(detail&&strength>.18){let d='';const count=Math.min(19,Math.ceil(len/24));for(let i=0;i<count;i++){const j=Math.min(pts.length-1,Math.floor(hash(i+phase*13)*pts.length)),p=pts[j],angle=hash(i+phase*7)*TAU,r=(.7+hash(i+17+phase)*1.5)*Math.max(1,pressure*.31),off=(hash(i+31+phase)-.5)*wide*.7,x=p.x+Math.cos(angle)*off,y=p.y+Math.sin(angle)*off;d+='M'+f(x-r)+' '+f(y)+'a'+f(r)+' '+f(r*.7)+' 0 1 0 '+f(r*2)+' 0a'+f(r)+' '+f(r*.7)+' 0 1 0 '+f(-r*2)+' 0Z'}wash.push({d,fill:color,opacity:strength*.28,kind:'grain'})}
  }
+ if(closed&&s.paint?.length){const b=bounds([s]),clip=smoothPath(pts,true),span=Math.max(b.w,b.h);
+ for(const [j,d] of s.paint.entries()){const x=b.x+d.u*b.w,y=b.y+d.v*b.h,r=d.r*span*(1+d.water*.45+(o.live?.08*Math.sin(tick*2+j):0)),color=pigmentColor(d.pigment);
+ for(let layer=0;layer<3;layer++){const rad=r*(1-layer*.23),shape=Array.from({length:16},(_,i)=>{const a=i*TAU/16,k=rad*(1+.09*noise(i*.8+j));return{x:x+Math.cos(a)*k,y:y+Math.sin(a)*k}});wash.push({d:smoothPath(shape,true),clip,fill:color,opacity:clamp(d.strength*opacity*(.12+layer*.045),0,1),kind:'wash'});}
+ if(detail&&d.grain>.05){let dots='';for(let i=0;i<9;i++){const a=hash(j*19+i)*TAU,k=Math.sqrt(hash(j*31+i+9))*r,px=x+Math.cos(a)*k,py=y+Math.sin(a)*k,rr=Math.max(.4,r*.025);dots+='M'+f(px-rr)+' '+f(py)+'a'+f(rr)+' '+f(rr)+' 0 1 0 '+f(rr*2)+' 0a'+f(rr)+' '+f(rr)+' 0 1 0 '+f(-rr*2)+' 0Z';}wash.push({d:dots,clip,fill:color,opacity:d.grain*d.strength*.22*opacity,kind:'grain'});}
+ }}
  if(style==='wet'&&detail){ink.push({d:ribbon(pts,closed,pressure*(2.5+.7*motion),phase,true),fill:INK,opacity:alpha*.10,kind:'wash'})}
  const reveal=effect==='filament'&&o.live?1-.48*mid:1,drawn=reveal<1?pts.slice(0,Math.max(3,Math.floor(pts.length*reveal))):pts,loop=closed&&reveal===1;
  if(s.wash===1)alpha*=.57;
@@ -54,5 +59,5 @@ export function artMarks(strokes:Stroke[],o:ArtOptions):Mark[]{
  return [...wash,...ink];
 }
 export function paperGrain(w=800,h=800){let d='';for(let i=0;i<480;i++){const x=hash(i+4)*w,y=hash(i+991)*h,r=.4+hash(i+81)*1.1;d+='M'+f(x)+' '+f(y)+'h'+f(r)}return d}
-export function svgMark(m:Mark){return '<path d="'+m.d+'" fill="'+m.fill+'" fill-rule="evenodd" opacity="'+m.opacity.toFixed(3)+'"'+(m.stroke?' stroke="'+m.stroke+'" stroke-width="'+(m.width??1)+'" stroke-linecap="round" stroke-linejoin="round"':'')+'/>'}
-export function paintMarks(ctx:CanvasRenderingContext2D,marks:Mark[]){ctx.lineJoin='round';ctx.lineCap='round';for(const m of marks){const path=new Path2D(m.d);ctx.globalAlpha=m.opacity;if(m.fill!=='none'){ctx.fillStyle=m.fill;ctx.fill(path,'evenodd')}if(m.stroke){ctx.strokeStyle=m.stroke;ctx.lineWidth=m.width??1;ctx.stroke(path)}}ctx.globalAlpha=1}
+export function svgMark(m:Mark,i=0){const id='washclip-'+i+'-'+Math.abs(Math.round(m.d.split('').reduce((a,c)=>((a*31+c.charCodeAt(0))|0),0)));return (m.clip?'<defs><clipPath id="'+id+'"><path d="'+m.clip+'"/></clipPath></defs><g clip-path="url(#'+id+')">':'')+'<path d="'+m.d+'" fill="'+m.fill+'" fill-rule="evenodd" opacity="'+m.opacity.toFixed(3)+'"'+(m.stroke?' stroke="'+m.stroke+'" stroke-width="'+(m.width??1)+'" stroke-linecap="round" stroke-linejoin="round"':'')+'/>'+(m.clip?'</g>':'')}
+export function paintMarks(ctx:CanvasRenderingContext2D,marks:Mark[]){ctx.lineJoin='round';ctx.lineCap='round';for(const m of marks){ctx.save();if(m.clip)ctx.clip(new Path2D(m.clip),'evenodd');const path=new Path2D(m.d);ctx.globalAlpha=m.opacity;if(m.fill!=='none'){ctx.fillStyle=m.fill;ctx.fill(path,'evenodd')}if(m.stroke){ctx.strokeStyle=m.stroke;ctx.lineWidth=m.width??1;ctx.stroke(path)}ctx.restore()}ctx.globalAlpha=1}
