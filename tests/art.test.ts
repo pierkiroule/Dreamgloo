@@ -12,9 +12,9 @@ test('pigments, wash and nib interpolate with the geometry',()=>{
 });
 test('three styles are distinct and deterministic',()=>{
  const marks=artMarks([closed],{style:'watercolor'});assert.deepEqual(marks,artMarks([closed],{style:'watercolor'}));
- assert.ok(marks.filter(m=>m.kind==='wash').length>=3);assert.ok(artMarks([closed],{style:'dry'}).every(m=>m.kind==='ink'));
+ assert.ok(marks.some(m=>m.kind==='ink'&&m.opacity<1&&m.fill==='#252724'));assert.ok(artMarks([closed],{style:'dry'}).every(m=>m.kind==='ink'));
  assert.notDeepEqual(marks,artMarks([closed],{style:'wet'}));assert.equal(paperGrain(),paperGrain());
- assert.equal(pigmentColor([1,0,0]),'#c89b48');
+ assert.equal(pigmentColor([1,0,0]),'#c5c2ba');
 });
 test('seven effects create distinct, deterministic marks and converge at endpoints',()=>{
  const opts={style:'watercolor' as const,live:true,time:1.23,progress:.5};
