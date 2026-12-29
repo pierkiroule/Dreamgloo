@@ -1,0 +1,3 @@
+Drawings: Google Quick, Draw! Dataset, https://github.com/googlecreativelab/quickdraw-dataset
+Licensed under Creative Commons Attribution 4.0 International: https://creativecommons.org/licenses/by/4.0/
+DoodleMorpho modifications: automatic selection, centering, scaling, smoothing and animation. No endorsement implied.
