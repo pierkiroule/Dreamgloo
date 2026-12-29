@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import catalog from './stickerCatalog.json';
 import {filterLibrary,libraryBase,LIBRARY_MIME,type LibraryItem} from './stickyLibrary';
-const labels:Record<string,string>={animals:'Animaux',anatomy:'Corps',instruments:'Objets',tools:'Outils',nature:'Nature',mechanisms:'Machines',architecture:'Lieux',curiosities:'Curiosités'};
+const labels:Record<string,string>={dreams:'Rêveries',animals:'Animaux',anatomy:'Corps',instruments:'Objets',tools:'Outils',nature:'Nature',mechanisms:'Machines',architecture:'Lieux',curiosities:'Curiosités'};
 const items=(catalog as LibraryItem[]).filter(i=>i.image==='fragments/'+i.id+'.svg'&&i.thumbnail==='thumbnails/'+i.id+'.svg'&&i.parts?.length);
 export function StickyLibrary({onAdd,compact=false,busy=false}:{onAdd:(i:LibraryItem)=>void;compact?:boolean;busy?:boolean}){
  const [query,setQuery]=useState(''),[category,setCategory]=useState(''),[only,setOnly]=useState(false);

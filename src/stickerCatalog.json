@@ -1,5 +1,481 @@
 [
   {
+    "id": "moonboat",
+    "name": {
+      "fr": "Barque de lune",
+      "en": "Moon vessel"
+    },
+    "category": "dreams",
+    "tags": [
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
+      "animé",
+      "moon vessel"
+    ],
+    "image": "fragments/moonboat.svg",
+    "thumbnail": "thumbnails/moonboat.svg",
+    "license": "Original",
+    "licenseUrl": "",
+    "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
+    "author": "StickyStache",
+    "institution": "Atelier StickyStache",
+    "sourceTitle": "Collection originale — Reverie 70",
+    "recordId": "moonboat",
+    "mediaUrl": "fragments/moonboat.svg",
+    "width": 256,
+    "height": 256,
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "parts": [
+      {
+        "name": "Lune",
+        "x": 65,
+        "y": 5,
+        "width": 131,
+        "height": 164,
+        "image": "fragments/moonboat-0.svg",
+        "animation": {
+          "duration": 12,
+          "x": 0,
+          "y": -5.2,
+          "angle": 1.1,
+          "zoom": 0
+        }
+      },
+      {
+        "name": "Barque",
+        "x": 12,
+        "y": 145,
+        "width": 232,
+        "height": 94,
+        "image": "fragments/moonboat-1.svg",
+        "animation": {
+          "duration": 10,
+          "x": 0,
+          "y": 1.3,
+          "angle": 2.2,
+          "zoom": 0,
+          "pivot": [
+            128,
+            155
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "skydoor",
+    "name": {
+      "fr": "Porte du ciel",
+      "en": "Sky door"
+    },
+    "category": "dreams",
+    "tags": [
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
+      "animé",
+      "sky door"
+    ],
+    "image": "fragments/skydoor.svg",
+    "thumbnail": "thumbnails/skydoor.svg",
+    "license": "Original",
+    "licenseUrl": "",
+    "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
+    "author": "StickyStache",
+    "institution": "Atelier StickyStache",
+    "sourceTitle": "Collection originale — Reverie 70",
+    "recordId": "skydoor",
+    "mediaUrl": "fragments/skydoor.svg",
+    "width": 256,
+    "height": 256,
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "parts": [
+      {
+        "name": "Nuage",
+        "x": 4,
+        "y": 100,
+        "width": 248,
+        "height": 119,
+        "image": "fragments/skydoor-0.svg",
+        "animation": {
+          "duration": 12,
+          "x": 0,
+          "y": -2.6,
+          "angle": 0,
+          "zoom": 0
+        }
+      },
+      {
+        "name": "Porte",
+        "x": 75,
+        "y": 15,
+        "width": 106,
+        "height": 177,
+        "image": "fragments/skydoor-1.svg",
+        "animation": {
+          "duration": 12,
+          "x": 0,
+          "y": -1.9500000000000002,
+          "angle": 1.1,
+          "zoom": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "handflora",
+    "name": {
+      "fr": "Main-jardin",
+      "en": "Hand garden"
+    },
+    "category": "dreams",
+    "tags": [
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
+      "animé",
+      "hand garden"
+    ],
+    "image": "fragments/handflora.svg",
+    "thumbnail": "thumbnails/handflora.svg",
+    "license": "Original",
+    "licenseUrl": "",
+    "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
+    "author": "StickyStache",
+    "institution": "Atelier StickyStache",
+    "sourceTitle": "Collection originale — Reverie 70",
+    "recordId": "handflora",
+    "mediaUrl": "fragments/handflora.svg",
+    "width": 256,
+    "height": 256,
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "parts": [
+      {
+        "name": "Main-jardin",
+        "x": 0,
+        "y": 0,
+        "width": 256,
+        "height": 256,
+        "image": "fragments/handflora-0.svg",
+        "animation": {
+          "duration": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 1.6500000000000001,
+          "zoom": 0,
+          "pivot": [
+            128,
+            233
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "eyeisland",
+    "name": {
+      "fr": "Île du regard",
+      "en": "Island of sight"
+    },
+    "category": "dreams",
+    "tags": [
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
+      "animé",
+      "island of sight"
+    ],
+    "image": "fragments/eyeisland.svg",
+    "thumbnail": "thumbnails/eyeisland.svg",
+    "license": "Original",
+    "licenseUrl": "",
+    "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
+    "author": "StickyStache",
+    "institution": "Atelier StickyStache",
+    "sourceTitle": "Collection originale — Reverie 70",
+    "recordId": "eyeisland",
+    "mediaUrl": "fragments/eyeisland.svg",
+    "width": 256,
+    "height": 256,
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "parts": [
+      {
+        "name": "Île du regard",
+        "x": 0,
+        "y": 0,
+        "width": 256,
+        "height": 256,
+        "image": "fragments/eyeisland-0.svg",
+        "animation": {
+          "duration": 12,
+          "x": 0,
+          "y": -4.55,
+          "angle": 1.1,
+          "zoom": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "clockgarden",
+    "name": {
+      "fr": "Jardin du temps",
+      "en": "Time garden"
+    },
+    "category": "dreams",
+    "tags": [
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
+      "animé",
+      "time garden"
+    ],
+    "image": "fragments/clockgarden.svg",
+    "thumbnail": "thumbnails/clockgarden.svg",
+    "license": "Original",
+    "licenseUrl": "",
+    "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
+    "author": "StickyStache",
+    "institution": "Atelier StickyStache",
+    "sourceTitle": "Collection originale — Reverie 70",
+    "recordId": "clockgarden",
+    "mediaUrl": "fragments/clockgarden.svg",
+    "width": 256,
+    "height": 256,
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "parts": [
+      {
+        "name": "Cadran",
+        "x": 44,
+        "y": 58,
+        "width": 168,
+        "height": 168,
+        "image": "fragments/clockgarden-0.svg"
+      },
+      {
+        "name": "Pousse",
+        "x": 70,
+        "y": 0,
+        "width": 118,
+        "height": 84,
+        "image": "fragments/clockgarden-1.svg",
+        "animation": {
+          "duration": 12,
+          "x": 0,
+          "y": -1.3,
+          "angle": 2.2,
+          "zoom": 0,
+          "pivot": [
+            128,
+            75
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "threadstar",
+    "name": {
+      "fr": "Étoile cousue",
+      "en": "Stitched star"
+    },
+    "category": "dreams",
+    "tags": [
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
+      "animé",
+      "stitched star"
+    ],
+    "image": "fragments/threadstar.svg",
+    "thumbnail": "thumbnails/threadstar.svg",
+    "license": "Original",
+    "licenseUrl": "",
+    "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
+    "author": "StickyStache",
+    "institution": "Atelier StickyStache",
+    "sourceTitle": "Collection originale — Reverie 70",
+    "recordId": "threadstar",
+    "mediaUrl": "fragments/threadstar.svg",
+    "width": 256,
+    "height": 256,
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "parts": [
+      {
+        "name": "Étoile cousue",
+        "x": 0,
+        "y": 0,
+        "width": 256,
+        "height": 256,
+        "image": "fragments/threadstar-0.svg",
+        "animation": {
+          "duration": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 2.2,
+          "zoom": 0.013750000000000002
+        }
+      }
+    ]
+  },
+  {
+    "id": "laddercloud",
+    "name": {
+      "fr": "Échelle des nuages",
+      "en": "Ladder to clouds"
+    },
+    "category": "dreams",
+    "tags": [
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
+      "animé",
+      "ladder to clouds"
+    ],
+    "image": "fragments/laddercloud.svg",
+    "thumbnail": "thumbnails/laddercloud.svg",
+    "license": "Original",
+    "licenseUrl": "",
+    "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
+    "author": "StickyStache",
+    "institution": "Atelier StickyStache",
+    "sourceTitle": "Collection originale — Reverie 70",
+    "recordId": "laddercloud",
+    "mediaUrl": "fragments/laddercloud.svg",
+    "width": 256,
+    "height": 256,
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "parts": [
+      {
+        "name": "Nuage",
+        "x": 5,
+        "y": 12,
+        "width": 246,
+        "height": 112,
+        "image": "fragments/laddercloud-0.svg",
+        "animation": {
+          "duration": 12,
+          "x": 1.2,
+          "y": -3.25,
+          "angle": 0,
+          "zoom": 0
+        }
+      },
+      {
+        "name": "Échelle",
+        "x": 76,
+        "y": 83,
+        "width": 116,
+        "height": 173,
+        "image": "fragments/laddercloud-1.svg",
+        "animation": {
+          "duration": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 1.1,
+          "zoom": 0,
+          "pivot": [
+            128,
+            91
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "windperson",
+    "name": {
+      "fr": "Personne-ciel",
+      "en": "Sky person"
+    },
+    "category": "dreams",
+    "tags": [
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
+      "animé",
+      "sky person"
+    ],
+    "image": "fragments/windperson.svg",
+    "thumbnail": "thumbnails/windperson.svg",
+    "license": "Original",
+    "licenseUrl": "",
+    "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
+    "author": "StickyStache",
+    "institution": "Atelier StickyStache",
+    "sourceTitle": "Collection originale — Reverie 70",
+    "recordId": "windperson",
+    "mediaUrl": "fragments/windperson.svg",
+    "width": 256,
+    "height": 256,
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "parts": [
+      {
+        "name": "Corps",
+        "x": 35,
+        "y": 59,
+        "width": 186,
+        "height": 197,
+        "image": "fragments/windperson-0.svg",
+        "animation": {
+          "duration": 12,
+          "x": 0,
+          "y": -3.25,
+          "angle": 1.1,
+          "zoom": 0
+        }
+      },
+      {
+        "name": "Visage-ciel",
+        "x": 92,
+        "y": 1,
+        "width": 72,
+        "height": 73,
+        "image": "fragments/windperson-1.svg",
+        "animation": {
+          "duration": 12,
+          "x": 0,
+          "y": -3.9000000000000004,
+          "angle": 1.1,
+          "zoom": 0
+        }
+      }
+    ]
+  },
+  {
     "id": "eye",
     "name": {
       "fr": "Œil",
@@ -7,8 +483,10 @@
     },
     "category": "anatomy",
     "tags": [
-      "retro",
-      "vector",
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
       "animé",
       "eye"
     ],
@@ -19,7 +497,7 @@
     "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
     "author": "StickyStache",
     "institution": "Atelier StickyStache",
-    "sourceTitle": "Collection originale",
+    "sourceTitle": "Collection originale — Reverie 70",
     "recordId": "eye",
     "mediaUrl": "fragments/eye.svg",
     "width": 256,
@@ -31,22 +509,22 @@
     "parts": [
       {
         "name": "Contour",
-        "x": 10,
-        "y": 55,
-        "width": 236,
-        "height": 150,
+        "x": 5,
+        "y": 36,
+        "width": 246,
+        "height": 153,
         "image": "fragments/eye-0.svg"
       },
       {
         "name": "Iris",
-        "x": 78,
-        "y": 80,
-        "width": 100,
-        "height": 100,
+        "x": 84,
+        "y": 82,
+        "width": 88,
+        "height": 88,
         "image": "fragments/eye-1.svg",
         "animation": {
-          "duration": 3,
-          "x": 14,
+          "duration": 5,
+          "x": 8.4,
           "y": 0,
           "angle": 0,
           "zoom": 0
@@ -62,8 +540,10 @@
     },
     "category": "anatomy",
     "tags": [
-      "retro",
-      "vector",
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
       "animé",
       "lips"
     ],
@@ -74,7 +554,7 @@
     "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
     "author": "StickyStache",
     "institution": "Atelier StickyStache",
-    "sourceTitle": "Collection originale",
+    "sourceTitle": "Collection originale — Reverie 70",
     "recordId": "lips",
     "mediaUrl": "fragments/lips.svg",
     "width": 256,
@@ -100,11 +580,11 @@
         "height": 80,
         "image": "fragments/lips-1.svg",
         "animation": {
-          "duration": 1.5,
+          "duration": 3,
           "x": 0,
-          "y": 9,
+          "y": 5.8500000000000005,
           "angle": 0,
-          "zoom": 0.06,
+          "zoom": 0.033,
           "pivot": [
             128,
             128
@@ -121,8 +601,10 @@
     },
     "category": "anatomy",
     "tags": [
-      "retro",
-      "vector",
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
       "animé",
       "moustache"
     ],
@@ -133,7 +615,7 @@
     "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
     "author": "StickyStache",
     "institution": "Atelier StickyStache",
-    "sourceTitle": "Collection originale",
+    "sourceTitle": "Collection originale — Reverie 70",
     "recordId": "moustache",
     "mediaUrl": "fragments/moustache.svg",
     "width": 256,
@@ -151,10 +633,10 @@
         "height": 256,
         "image": "fragments/moustache-0.svg",
         "animation": {
-          "duration": 3,
+          "duration": 5,
           "x": 0,
           "y": 0,
-          "angle": 9,
+          "angle": 4.95,
           "zoom": 0
         }
       }
@@ -168,8 +650,10 @@
     },
     "category": "anatomy",
     "tags": [
-      "retro",
-      "vector",
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
       "animé",
       "hand"
     ],
@@ -180,7 +664,7 @@
     "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
     "author": "StickyStache",
     "institution": "Atelier StickyStache",
-    "sourceTitle": "Collection originale",
+    "sourceTitle": "Collection originale — Reverie 70",
     "recordId": "hand",
     "mediaUrl": "fragments/hand.svg",
     "width": 256,
@@ -198,10 +682,10 @@
         "height": 256,
         "image": "fragments/hand-0.svg",
         "animation": {
-          "duration": 3,
+          "duration": 5,
           "x": 0,
           "y": 0,
-          "angle": 18,
+          "angle": 9.9,
           "zoom": 0,
           "pivot": [
             128,
@@ -219,8 +703,10 @@
     },
     "category": "animals",
     "tags": [
-      "retro",
-      "vector",
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
       "animé",
       "bird"
     ],
@@ -231,7 +717,7 @@
     "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
     "author": "StickyStache",
     "institution": "Atelier StickyStache",
-    "sourceTitle": "Collection originale",
+    "sourceTitle": "Collection originale — Reverie 70",
     "recordId": "bird",
     "mediaUrl": "fragments/bird.svg",
     "width": 256,
@@ -243,24 +729,24 @@
     "parts": [
       {
         "name": "Corps",
-        "x": 10,
-        "y": 49,
-        "width": 240,
-        "height": 160,
+        "x": 8,
+        "y": 45,
+        "width": 248,
+        "height": 169,
         "image": "fragments/bird-0.svg"
       },
       {
         "name": "Aile",
-        "x": 52,
-        "y": 96,
-        "width": 98,
-        "height": 61,
+        "x": 12,
+        "y": 8,
+        "width": 152,
+        "height": 152,
         "image": "fragments/bird-1.svg",
         "animation": {
-          "duration": 1.2,
+          "duration": 3,
           "x": 0,
           "y": 0,
-          "angle": 32,
+          "angle": 17.6,
           "zoom": 0,
           "pivot": [
             142,
@@ -270,16 +756,16 @@
       },
       {
         "name": "Pattes",
-        "x": 103,
-        "y": 192,
-        "width": 85,
-        "height": 52,
+        "x": 120,
+        "y": 157,
+        "width": 70,
+        "height": 64,
         "image": "fragments/bird-2.svg",
         "animation": {
-          "duration": 2,
+          "duration": 3,
           "x": 0,
           "y": 0,
-          "angle": 12,
+          "angle": 6.6000000000000005,
           "zoom": 0,
           "pivot": [
             146,
@@ -297,8 +783,10 @@
     },
     "category": "animals",
     "tags": [
-      "retro",
-      "vector",
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
       "animé",
       "fish"
     ],
@@ -309,7 +797,7 @@
     "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
     "author": "StickyStache",
     "institution": "Atelier StickyStache",
-    "sourceTitle": "Collection originale",
+    "sourceTitle": "Collection originale — Reverie 70",
     "recordId": "fish",
     "mediaUrl": "fragments/fish.svg",
     "width": 256,
@@ -321,16 +809,16 @@
     "parts": [
       {
         "name": "Queue",
-        "x": 168,
-        "y": 65,
-        "width": 78,
-        "height": 129,
+        "x": 176,
+        "y": 51,
+        "width": 80,
+        "height": 155,
         "image": "fragments/fish-0.svg",
         "animation": {
-          "duration": 1.2,
+          "duration": 3,
           "x": 0,
           "y": 0,
-          "angle": 22,
+          "angle": 12.100000000000001,
           "zoom": 0,
           "pivot": [
             180,
@@ -340,24 +828,24 @@
       },
       {
         "name": "Corps",
-        "x": 7,
-        "y": 52,
-        "width": 191,
-        "height": 153,
+        "x": 5,
+        "y": 54,
+        "width": 198,
+        "height": 150,
         "image": "fragments/fish-1.svg"
       },
       {
         "name": "Nageoire",
-        "x": 96,
-        "y": 122,
-        "width": 71,
-        "height": 52,
+        "x": 108,
+        "y": 109,
+        "width": 77,
+        "height": 73,
         "image": "fragments/fish-2.svg",
         "animation": {
-          "duration": 1.2,
+          "duration": 3,
           "x": 0,
           "y": 0,
-          "angle": -12,
+          "angle": -6.6000000000000005,
           "zoom": 0,
           "pivot": [
             120,
@@ -375,8 +863,10 @@
     },
     "category": "animals",
     "tags": [
-      "retro",
-      "vector",
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
       "animé",
       "butterfly"
     ],
@@ -387,7 +877,7 @@
     "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
     "author": "StickyStache",
     "institution": "Atelier StickyStache",
-    "sourceTitle": "Collection originale",
+    "sourceTitle": "Collection originale — Reverie 70",
     "recordId": "butterfly",
     "mediaUrl": "fragments/butterfly.svg",
     "width": 256,
@@ -405,10 +895,10 @@
         "height": 185,
         "image": "fragments/butterfly-0.svg",
         "animation": {
-          "duration": 1.2,
+          "duration": 3,
           "x": 0,
           "y": 0,
-          "angle": 18,
+          "angle": 9.9,
           "zoom": 0,
           "pivot": [
             124,
@@ -424,10 +914,10 @@
         "height": 185,
         "image": "fragments/butterfly-1.svg",
         "animation": {
-          "duration": 1.2,
+          "duration": 3,
           "x": 0,
           "y": 0,
-          "angle": -18,
+          "angle": -9.9,
           "zoom": 0,
           "pivot": [
             132,
@@ -448,15 +938,17 @@
   {
     "id": "rabbit",
     "name": {
-      "fr": "Lapin",
-      "en": "Rabbit"
+      "fr": "Lièvre",
+      "en": "Hare"
     },
     "category": "animals",
     "tags": [
-      "retro",
-      "vector",
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
       "animé",
-      "rabbit"
+      "hare"
     ],
     "image": "fragments/rabbit.svg",
     "thumbnail": "thumbnails/rabbit.svg",
@@ -465,7 +957,7 @@
     "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
     "author": "StickyStache",
     "institution": "Atelier StickyStache",
-    "sourceTitle": "Collection originale",
+    "sourceTitle": "Collection originale — Reverie 70",
     "recordId": "rabbit",
     "mediaUrl": "fragments/rabbit.svg",
     "width": 256,
@@ -477,16 +969,16 @@
     "parts": [
       {
         "name": "Oreilles",
-        "x": 67,
-        "y": 5,
-        "width": 122,
-        "height": 136,
+        "x": 123,
+        "y": 0,
+        "width": 103,
+        "height": 112,
         "image": "fragments/rabbit-0.svg",
         "animation": {
-          "duration": 3,
+          "duration": 5,
           "x": 0,
           "y": 0,
-          "angle": 12,
+          "angle": 6.6000000000000005,
           "zoom": 0,
           "pivot": [
             128,
@@ -495,11 +987,11 @@
         }
       },
       {
-        "name": "Tête",
-        "x": 41,
-        "y": 88,
-        "width": 174,
-        "height": 142,
+        "name": "Corps",
+        "x": 8,
+        "y": 81,
+        "width": 240,
+        "height": 163,
         "image": "fragments/rabbit-1.svg"
       }
     ]
@@ -512,8 +1004,10 @@
     },
     "category": "animals",
     "tags": [
-      "retro",
-      "vector",
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
       "animé",
       "cat"
     ],
@@ -524,7 +1018,7 @@
     "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
     "author": "StickyStache",
     "institution": "Atelier StickyStache",
-    "sourceTitle": "Collection originale",
+    "sourceTitle": "Collection originale — Reverie 70",
     "recordId": "cat",
     "mediaUrl": "fragments/cat.svg",
     "width": 256,
@@ -542,10 +1036,10 @@
         "height": 256,
         "image": "fragments/cat-0.svg",
         "animation": {
-          "duration": 4,
+          "duration": 6,
           "x": 0,
           "y": 0,
-          "angle": 8,
+          "angle": 4.4,
           "zoom": 0
         }
       }
@@ -559,8 +1053,10 @@
     },
     "category": "animals",
     "tags": [
-      "retro",
-      "vector",
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
       "animé",
       "snail"
     ],
@@ -571,7 +1067,7 @@
     "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
     "author": "StickyStache",
     "institution": "Atelier StickyStache",
-    "sourceTitle": "Collection originale",
+    "sourceTitle": "Collection originale — Reverie 70",
     "recordId": "snail",
     "mediaUrl": "fragments/snail.svg",
     "width": 256,
@@ -597,10 +1093,10 @@
         "height": 154,
         "image": "fragments/snail-1.svg",
         "animation": {
-          "duration": 4,
+          "duration": 6,
           "x": 0,
           "y": 0,
-          "angle": 8,
+          "angle": 4.4,
           "zoom": 0,
           "pivot": [
             108,
@@ -618,8 +1114,10 @@
     },
     "category": "nature",
     "tags": [
-      "retro",
-      "vector",
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
       "animé",
       "sun"
     ],
@@ -630,7 +1128,7 @@
     "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
     "author": "StickyStache",
     "institution": "Atelier StickyStache",
-    "sourceTitle": "Collection originale",
+    "sourceTitle": "Collection originale — Reverie 70",
     "recordId": "sun",
     "mediaUrl": "fragments/sun.svg",
     "width": 256,
@@ -648,11 +1146,11 @@
         "height": 256,
         "image": "fragments/sun-0.svg",
         "animation": {
-          "duration": 6,
+          "duration": 10,
           "x": 0,
           "y": 0,
           "angle": 0,
-          "zoom": 0.08
+          "zoom": 0.044000000000000004
         }
       }
     ]
@@ -665,8 +1163,10 @@
     },
     "category": "nature",
     "tags": [
-      "retro",
-      "vector",
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
       "animé",
       "moon"
     ],
@@ -677,7 +1177,7 @@
     "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
     "author": "StickyStache",
     "institution": "Atelier StickyStache",
-    "sourceTitle": "Collection originale",
+    "sourceTitle": "Collection originale — Reverie 70",
     "recordId": "moon",
     "mediaUrl": "fragments/moon.svg",
     "width": 256,
@@ -695,10 +1195,10 @@
         "height": 256,
         "image": "fragments/moon-0.svg",
         "animation": {
-          "duration": 6,
+          "duration": 10,
           "x": 0,
-          "y": -12,
-          "angle": 8,
+          "y": -7.800000000000001,
+          "angle": 4.4,
           "zoom": 0
         }
       }
@@ -712,8 +1212,10 @@
     },
     "category": "nature",
     "tags": [
-      "retro",
-      "vector",
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
       "animé",
       "cloud"
     ],
@@ -724,7 +1226,7 @@
     "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
     "author": "StickyStache",
     "institution": "Atelier StickyStache",
-    "sourceTitle": "Collection originale",
+    "sourceTitle": "Collection originale — Reverie 70",
     "recordId": "cloud",
     "mediaUrl": "fragments/cloud.svg",
     "width": 256,
@@ -742,8 +1244,8 @@
         "height": 256,
         "image": "fragments/cloud-0.svg",
         "animation": {
-          "duration": 4,
-          "x": 10,
+          "duration": 6,
+          "x": 6,
           "y": 0,
           "angle": 0,
           "zoom": 0
@@ -759,8 +1261,10 @@
     },
     "category": "nature",
     "tags": [
-      "retro",
-      "vector",
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
       "animé",
       "flower"
     ],
@@ -771,7 +1275,7 @@
     "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
     "author": "StickyStache",
     "institution": "Atelier StickyStache",
-    "sourceTitle": "Collection originale",
+    "sourceTitle": "Collection originale — Reverie 70",
     "recordId": "flower",
     "mediaUrl": "fragments/flower.svg",
     "width": 256,
@@ -783,25 +1287,25 @@
     "parts": [
       {
         "name": "Tige",
-        "x": 49,
-        "y": 134,
-        "width": 165,
-        "height": 116,
+        "x": 40,
+        "y": 107,
+        "width": 183,
+        "height": 148,
         "image": "fragments/flower-0.svg"
       },
       {
         "name": "Corolle",
-        "x": 45,
-        "y": 13,
-        "width": 166,
-        "height": 166,
+        "x": 35,
+        "y": 4,
+        "width": 186,
+        "height": 159,
         "image": "fragments/flower-1.svg",
         "animation": {
-          "duration": 6,
+          "duration": 10,
           "x": 0,
           "y": 0,
           "angle": 0,
-          "zoom": 0.12,
+          "zoom": 0.066,
           "pivot": [
             128,
             96
@@ -818,8 +1322,10 @@
     },
     "category": "nature",
     "tags": [
-      "retro",
-      "vector",
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
       "animé",
       "star"
     ],
@@ -830,7 +1336,7 @@
     "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
     "author": "StickyStache",
     "institution": "Atelier StickyStache",
-    "sourceTitle": "Collection originale",
+    "sourceTitle": "Collection originale — Reverie 70",
     "recordId": "star",
     "mediaUrl": "fragments/star.svg",
     "width": 256,
@@ -848,11 +1354,11 @@
         "height": 256,
         "image": "fragments/star-0.svg",
         "animation": {
-          "duration": 3,
+          "duration": 5,
           "x": 0,
-          "y": -8,
-          "angle": 12,
-          "zoom": 0.06
+          "y": -5.2,
+          "angle": 6.6000000000000005,
+          "zoom": 0.033
         }
       }
     ]
@@ -865,8 +1371,10 @@
     },
     "category": "nature",
     "tags": [
-      "retro",
-      "vector",
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
       "animé",
       "tree"
     ],
@@ -877,7 +1385,7 @@
     "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
     "author": "StickyStache",
     "institution": "Atelier StickyStache",
-    "sourceTitle": "Collection originale",
+    "sourceTitle": "Collection originale — Reverie 70",
     "recordId": "tree",
     "mediaUrl": "fragments/tree.svg",
     "width": 256,
@@ -895,10 +1403,10 @@
         "height": 256,
         "image": "fragments/tree-0.svg",
         "animation": {
-          "duration": 6,
+          "duration": 10,
           "x": 0,
           "y": 0,
-          "angle": 5,
+          "angle": 2.75,
           "zoom": 0,
           "pivot": [
             128,
@@ -916,8 +1424,10 @@
     },
     "category": "tools",
     "tags": [
-      "retro",
-      "vector",
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
       "animé",
       "key"
     ],
@@ -928,7 +1438,7 @@
     "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
     "author": "StickyStache",
     "institution": "Atelier StickyStache",
-    "sourceTitle": "Collection originale",
+    "sourceTitle": "Collection originale — Reverie 70",
     "recordId": "key",
     "mediaUrl": "fragments/key.svg",
     "width": 256,
@@ -946,10 +1456,10 @@
         "height": 256,
         "image": "fragments/key-0.svg",
         "animation": {
-          "duration": 4,
+          "duration": 6,
           "x": 0,
           "y": 0,
-          "angle": 25,
+          "angle": 13.750000000000002,
           "zoom": 0,
           "pivot": [
             79,
@@ -967,8 +1477,10 @@
     },
     "category": "tools",
     "tags": [
-      "retro",
-      "vector",
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
       "animé",
       "scissors"
     ],
@@ -979,7 +1491,7 @@
     "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
     "author": "StickyStache",
     "institution": "Atelier StickyStache",
-    "sourceTitle": "Collection originale",
+    "sourceTitle": "Collection originale — Reverie 70",
     "recordId": "scissors",
     "mediaUrl": "fragments/scissors.svg",
     "width": 256,
@@ -997,10 +1509,10 @@
         "height": 222,
         "image": "fragments/scissors-0.svg",
         "animation": {
-          "duration": 2,
+          "duration": 3,
           "x": 0,
           "y": 0,
-          "angle": 12,
+          "angle": 6.6000000000000005,
           "zoom": 0,
           "pivot": [
             128,
@@ -1016,10 +1528,10 @@
         "height": 222,
         "image": "fragments/scissors-1.svg",
         "animation": {
-          "duration": 2,
+          "duration": 3,
           "x": 0,
           "y": 0,
-          "angle": -12,
+          "angle": -6.6000000000000005,
           "zoom": 0,
           "pivot": [
             128,
@@ -1045,8 +1557,10 @@
     },
     "category": "architecture",
     "tags": [
-      "retro",
-      "vector",
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
       "animé",
       "door"
     ],
@@ -1057,7 +1571,7 @@
     "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
     "author": "StickyStache",
     "institution": "Atelier StickyStache",
-    "sourceTitle": "Collection originale",
+    "sourceTitle": "Collection originale — Reverie 70",
     "recordId": "door",
     "mediaUrl": "fragments/door.svg",
     "width": 256,
@@ -1083,10 +1597,10 @@
         "height": 215,
         "image": "fragments/door-1.svg",
         "animation": {
-          "duration": 4,
-          "x": 4,
+          "duration": 6,
+          "x": 2.4,
           "y": 0,
-          "angle": 6,
+          "angle": 3.3000000000000003,
           "zoom": 0,
           "pivot": [
             66,
@@ -1104,8 +1618,10 @@
     },
     "category": "architecture",
     "tags": [
-      "retro",
-      "vector",
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
       "animé",
       "window"
     ],
@@ -1116,7 +1632,7 @@
     "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
     "author": "StickyStache",
     "institution": "Atelier StickyStache",
-    "sourceTitle": "Collection originale",
+    "sourceTitle": "Collection originale — Reverie 70",
     "recordId": "window",
     "mediaUrl": "fragments/window.svg",
     "width": 256,
@@ -1134,10 +1650,10 @@
         "height": 256,
         "image": "fragments/window-0.svg",
         "animation": {
-          "duration": 6,
+          "duration": 10,
           "x": 0,
           "y": 0,
-          "angle": 3,
+          "angle": 1.6500000000000001,
           "zoom": 0
         }
       }
@@ -1151,8 +1667,10 @@
     },
     "category": "instruments",
     "tags": [
-      "retro",
-      "vector",
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
       "animé",
       "clock"
     ],
@@ -1163,7 +1681,7 @@
     "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
     "author": "StickyStache",
     "institution": "Atelier StickyStache",
-    "sourceTitle": "Collection originale",
+    "sourceTitle": "Collection originale — Reverie 70",
     "recordId": "clock",
     "mediaUrl": "fragments/clock.svg",
     "width": 256,
@@ -1211,8 +1729,10 @@
     },
     "category": "instruments",
     "tags": [
-      "retro",
-      "vector",
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
       "animé",
       "camera"
     ],
@@ -1223,7 +1743,7 @@
     "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
     "author": "StickyStache",
     "institution": "Atelier StickyStache",
-    "sourceTitle": "Collection originale",
+    "sourceTitle": "Collection originale — Reverie 70",
     "recordId": "camera",
     "mediaUrl": "fragments/camera.svg",
     "width": 256,
@@ -1241,11 +1761,11 @@
         "height": 256,
         "image": "fragments/camera-0.svg",
         "animation": {
-          "duration": 4,
+          "duration": 6,
           "x": 0,
           "y": 0,
           "angle": 0,
-          "zoom": 0.07
+          "zoom": 0.038500000000000006
         }
       }
     ]
@@ -1258,8 +1778,10 @@
     },
     "category": "curiosities",
     "tags": [
-      "retro",
-      "vector",
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
       "animé",
       "umbrella"
     ],
@@ -1270,7 +1792,7 @@
     "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
     "author": "StickyStache",
     "institution": "Atelier StickyStache",
-    "sourceTitle": "Collection originale",
+    "sourceTitle": "Collection originale — Reverie 70",
     "recordId": "umbrella",
     "mediaUrl": "fragments/umbrella.svg",
     "width": 256,
@@ -1288,10 +1810,10 @@
         "height": 117,
         "image": "fragments/umbrella-0.svg",
         "animation": {
-          "duration": 4,
+          "duration": 6,
           "x": 0,
           "y": 0,
-          "angle": 10,
+          "angle": 5.5,
           "zoom": 0,
           "pivot": [
             128,
@@ -1315,10 +1837,12 @@
       "fr": "Cœur",
       "en": "Heart"
     },
-    "category": "curiosities",
+    "category": "anatomy",
     "tags": [
-      "retro",
-      "vector",
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
       "animé",
       "heart"
     ],
@@ -1329,7 +1853,7 @@
     "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
     "author": "StickyStache",
     "institution": "Atelier StickyStache",
-    "sourceTitle": "Collection originale",
+    "sourceTitle": "Collection originale — Reverie 70",
     "recordId": "heart",
     "mediaUrl": "fragments/heart.svg",
     "width": 256,
@@ -1347,11 +1871,11 @@
         "height": 256,
         "image": "fragments/heart-0.svg",
         "animation": {
-          "duration": 1.2,
+          "duration": 3,
           "x": 0,
           "y": 0,
           "angle": 0,
-          "zoom": 0.13
+          "zoom": 0.07150000000000001
         }
       }
     ]
@@ -1359,15 +1883,17 @@
   {
     "id": "balloon",
     "name": {
-      "fr": "Ballon",
-      "en": "Balloon"
+      "fr": "Montgolfière",
+      "en": "Hot air balloon"
     },
     "category": "curiosities",
     "tags": [
-      "retro",
-      "vector",
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
       "animé",
-      "balloon"
+      "hot air balloon"
     ],
     "image": "fragments/balloon.svg",
     "thumbnail": "thumbnails/balloon.svg",
@@ -1376,7 +1902,7 @@
     "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
     "author": "StickyStache",
     "institution": "Atelier StickyStache",
-    "sourceTitle": "Collection originale",
+    "sourceTitle": "Collection originale — Reverie 70",
     "recordId": "balloon",
     "mediaUrl": "fragments/balloon.svg",
     "width": 256,
@@ -1387,25 +1913,25 @@
     },
     "parts": [
       {
-        "name": "Ficelle",
-        "x": 105,
-        "y": 165,
-        "width": 50,
-        "height": 89,
+        "name": "Nacelle",
+        "x": 78,
+        "y": 135,
+        "width": 100,
+        "height": 103,
         "image": "fragments/balloon-0.svg"
       },
       {
         "name": "Ballon",
-        "x": 54,
-        "y": 3,
-        "width": 148,
-        "height": 188,
+        "x": 40,
+        "y": 4,
+        "width": 176,
+        "height": 174,
         "image": "fragments/balloon-1.svg",
         "animation": {
-          "duration": 4,
+          "duration": 6,
           "x": 0,
-          "y": -10,
-          "angle": 5,
+          "y": -6.5,
+          "angle": 2.75,
           "zoom": 0,
           "pivot": [
             128,
@@ -1423,8 +1949,10 @@
     },
     "category": "curiosities",
     "tags": [
-      "retro",
-      "vector",
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
       "animé",
       "hat"
     ],
@@ -1435,7 +1963,7 @@
     "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
     "author": "StickyStache",
     "institution": "Atelier StickyStache",
-    "sourceTitle": "Collection originale",
+    "sourceTitle": "Collection originale — Reverie 70",
     "recordId": "hat",
     "mediaUrl": "fragments/hat.svg",
     "width": 256,
@@ -1453,10 +1981,10 @@
         "height": 256,
         "image": "fragments/hat-0.svg",
         "animation": {
-          "duration": 3,
+          "duration": 5,
           "x": 0,
-          "y": -12,
-          "angle": 8,
+          "y": -7.800000000000001,
+          "angle": 4.4,
           "zoom": 0
         }
       }
@@ -1465,15 +1993,17 @@
   {
     "id": "rocket",
     "name": {
-      "fr": "Fusée",
-      "en": "Rocket"
+      "fr": "Comète mécanique",
+      "en": "Mechanical comet"
     },
     "category": "curiosities",
     "tags": [
-      "retro",
-      "vector",
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
       "animé",
-      "rocket"
+      "mechanical comet"
     ],
     "image": "fragments/rocket.svg",
     "thumbnail": "thumbnails/rocket.svg",
@@ -1482,7 +2012,7 @@
     "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
     "author": "StickyStache",
     "institution": "Atelier StickyStache",
-    "sourceTitle": "Collection originale",
+    "sourceTitle": "Collection originale — Reverie 70",
     "recordId": "rocket",
     "mediaUrl": "fragments/rocket.svg",
     "width": 256,
@@ -1494,17 +2024,17 @@
     "parts": [
       {
         "name": "Flamme",
-        "x": 83,
-        "y": 175,
-        "width": 90,
-        "height": 81,
+        "x": 90,
+        "y": 167,
+        "width": 76,
+        "height": 89,
         "image": "fragments/rocket-0.svg",
         "animation": {
-          "duration": 0.8,
+          "duration": 3,
           "x": 0,
           "y": 0,
           "angle": 0,
-          "zoom": 0.18,
+          "zoom": 0.099,
           "pivot": [
             128,
             183
@@ -1513,15 +2043,15 @@
       },
       {
         "name": "Fusée",
-        "x": 39,
+        "x": 57,
         "y": 3,
-        "width": 178,
-        "height": 209,
+        "width": 142,
+        "height": 201,
         "image": "fragments/rocket-1.svg",
         "animation": {
-          "duration": 4,
+          "duration": 6,
           "x": 0,
-          "y": -8,
+          "y": -5.2,
           "angle": 0,
           "zoom": 0
         }
@@ -1536,8 +2066,10 @@
     },
     "category": "curiosities",
     "tags": [
-      "retro",
-      "vector",
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
       "animé",
       "cup"
     ],
@@ -1548,7 +2080,7 @@
     "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
     "author": "StickyStache",
     "institution": "Atelier StickyStache",
-    "sourceTitle": "Collection originale",
+    "sourceTitle": "Collection originale — Reverie 70",
     "recordId": "cup",
     "mediaUrl": "fragments/cup.svg",
     "width": 256,
@@ -1582,11 +2114,11 @@
         "height": 65,
         "image": "fragments/cup-2.svg",
         "animation": {
-          "duration": 2,
-          "x": 4,
-          "y": -6,
+          "duration": 3,
+          "x": 2.4,
+          "y": -3.9000000000000004,
           "angle": 0,
-          "zoom": 0.1,
+          "zoom": 0.05500000000000001,
           "pivot": [
             128,
             58
@@ -1603,8 +2135,10 @@
     },
     "category": "mechanisms",
     "tags": [
-      "retro",
-      "vector",
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
       "animé",
       "gear"
     ],
@@ -1615,7 +2149,7 @@
     "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
     "author": "StickyStache",
     "institution": "Atelier StickyStache",
-    "sourceTitle": "Collection originale",
+    "sourceTitle": "Collection originale — Reverie 70",
     "recordId": "gear",
     "mediaUrl": "fragments/gear.svg",
     "width": 256,
@@ -1655,8 +2189,10 @@
     },
     "category": "nature",
     "tags": [
-      "retro",
-      "vector",
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
       "animé",
       "flame"
     ],
@@ -1667,7 +2203,7 @@
     "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
     "author": "StickyStache",
     "institution": "Atelier StickyStache",
-    "sourceTitle": "Collection originale",
+    "sourceTitle": "Collection originale — Reverie 70",
     "recordId": "flame",
     "mediaUrl": "fragments/flame.svg",
     "width": 256,
@@ -1685,15 +2221,762 @@
         "height": 256,
         "image": "fragments/flame-0.svg",
         "animation": {
-          "duration": 1.2,
+          "duration": 3,
           "x": 0,
           "y": 0,
-          "angle": 5,
-          "zoom": 0.1,
+          "angle": 2.75,
+          "zoom": 0.05500000000000001,
           "pivot": [
             128,
             230
           ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "feather",
+    "name": {
+      "fr": "Plume",
+      "en": "Feather"
+    },
+    "category": "nature",
+    "tags": [
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
+      "animé",
+      "feather"
+    ],
+    "image": "fragments/feather.svg",
+    "thumbnail": "thumbnails/feather.svg",
+    "license": "Original",
+    "licenseUrl": "",
+    "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
+    "author": "StickyStache",
+    "institution": "Atelier StickyStache",
+    "sourceTitle": "Collection originale — Reverie 70",
+    "recordId": "feather",
+    "mediaUrl": "fragments/feather.svg",
+    "width": 256,
+    "height": 256,
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "parts": [
+      {
+        "name": "Plume",
+        "x": 0,
+        "y": 0,
+        "width": 256,
+        "height": 256,
+        "image": "fragments/feather-0.svg",
+        "animation": {
+          "duration": 10,
+          "x": 2.4,
+          "y": -5.2,
+          "angle": 3.3000000000000003,
+          "zoom": 0,
+          "pivot": [
+            128,
+            128
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "seed",
+    "name": {
+      "fr": "Graine",
+      "en": "Seed"
+    },
+    "category": "nature",
+    "tags": [
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
+      "animé",
+      "seed"
+    ],
+    "image": "fragments/seed.svg",
+    "thumbnail": "thumbnails/seed.svg",
+    "license": "Original",
+    "licenseUrl": "",
+    "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
+    "author": "StickyStache",
+    "institution": "Atelier StickyStache",
+    "sourceTitle": "Collection originale — Reverie 70",
+    "recordId": "seed",
+    "mediaUrl": "fragments/seed.svg",
+    "width": 256,
+    "height": 256,
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "parts": [
+      {
+        "name": "Graine",
+        "x": 0,
+        "y": 0,
+        "width": 256,
+        "height": 256,
+        "image": "fragments/seed-0.svg",
+        "animation": {
+          "duration": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "zoom": 0.019250000000000003
+        }
+      }
+    ]
+  },
+  {
+    "id": "ladder",
+    "name": {
+      "fr": "Échelle",
+      "en": "Ladder"
+    },
+    "category": "architecture",
+    "tags": [
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
+      "animé",
+      "ladder"
+    ],
+    "image": "fragments/ladder.svg",
+    "thumbnail": "thumbnails/ladder.svg",
+    "license": "Original",
+    "licenseUrl": "",
+    "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
+    "author": "StickyStache",
+    "institution": "Atelier StickyStache",
+    "sourceTitle": "Collection originale — Reverie 70",
+    "recordId": "ladder",
+    "mediaUrl": "fragments/ladder.svg",
+    "width": 256,
+    "height": 256,
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "parts": [
+      {
+        "name": "Échelle",
+        "x": 0,
+        "y": 0,
+        "width": 256,
+        "height": 256,
+        "image": "fragments/ladder-0.svg",
+        "animation": {
+          "duration": 12,
+          "x": 0,
+          "y": -3.9000000000000004,
+          "angle": 1.1,
+          "zoom": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "bridge",
+    "name": {
+      "fr": "Pont",
+      "en": "Bridge"
+    },
+    "category": "architecture",
+    "tags": [
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
+      "animé",
+      "bridge"
+    ],
+    "image": "fragments/bridge.svg",
+    "thumbnail": "thumbnails/bridge.svg",
+    "license": "Original",
+    "licenseUrl": "",
+    "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
+    "author": "StickyStache",
+    "institution": "Atelier StickyStache",
+    "sourceTitle": "Collection originale — Reverie 70",
+    "recordId": "bridge",
+    "mediaUrl": "fragments/bridge.svg",
+    "width": 256,
+    "height": 256,
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "parts": [
+      {
+        "name": "Pont",
+        "x": 0,
+        "y": 0,
+        "width": 256,
+        "height": 256,
+        "image": "fragments/bridge-0.svg",
+        "animation": {
+          "duration": 12,
+          "x": 0,
+          "y": -1.9500000000000002,
+          "angle": 0,
+          "zoom": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "boat",
+    "name": {
+      "fr": "Barque",
+      "en": "Boat"
+    },
+    "category": "curiosities",
+    "tags": [
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
+      "animé",
+      "boat"
+    ],
+    "image": "fragments/boat.svg",
+    "thumbnail": "thumbnails/boat.svg",
+    "license": "Original",
+    "licenseUrl": "",
+    "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
+    "author": "StickyStache",
+    "institution": "Atelier StickyStache",
+    "sourceTitle": "Collection originale — Reverie 70",
+    "recordId": "boat",
+    "mediaUrl": "fragments/boat.svg",
+    "width": 256,
+    "height": 256,
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "parts": [
+      {
+        "name": "Barque",
+        "x": 0,
+        "y": 0,
+        "width": 256,
+        "height": 256,
+        "image": "fragments/boat-0.svg",
+        "animation": {
+          "duration": 10,
+          "x": 0,
+          "y": 2.6,
+          "angle": 2.75,
+          "zoom": 0,
+          "pivot": [
+            128,
+            177
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "thread",
+    "name": {
+      "fr": "Fil noué",
+      "en": "Knotted thread"
+    },
+    "category": "curiosities",
+    "tags": [
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
+      "animé",
+      "knotted thread"
+    ],
+    "image": "fragments/thread.svg",
+    "thumbnail": "thumbnails/thread.svg",
+    "license": "Original",
+    "licenseUrl": "",
+    "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
+    "author": "StickyStache",
+    "institution": "Atelier StickyStache",
+    "sourceTitle": "Collection originale — Reverie 70",
+    "recordId": "thread",
+    "mediaUrl": "fragments/thread.svg",
+    "width": 256,
+    "height": 256,
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "parts": [
+      {
+        "name": "Fil noué",
+        "x": 0,
+        "y": 0,
+        "width": 256,
+        "height": 256,
+        "image": "fragments/thread-0.svg",
+        "animation": {
+          "duration": 12,
+          "x": 1.7999999999999998,
+          "y": -2.6,
+          "angle": 1.6500000000000001,
+          "zoom": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "roots",
+    "name": {
+      "fr": "Racines",
+      "en": "Roots"
+    },
+    "category": "nature",
+    "tags": [
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
+      "animé",
+      "roots"
+    ],
+    "image": "fragments/roots.svg",
+    "thumbnail": "thumbnails/roots.svg",
+    "license": "Original",
+    "licenseUrl": "",
+    "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
+    "author": "StickyStache",
+    "institution": "Atelier StickyStache",
+    "sourceTitle": "Collection originale — Reverie 70",
+    "recordId": "roots",
+    "mediaUrl": "fragments/roots.svg",
+    "width": 256,
+    "height": 256,
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "parts": [
+      {
+        "name": "Racines",
+        "x": 0,
+        "y": 0,
+        "width": 256,
+        "height": 256,
+        "image": "fragments/roots-0.svg",
+        "animation": {
+          "duration": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 1.1,
+          "zoom": 0,
+          "pivot": [
+            128,
+            15
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "stone",
+    "name": {
+      "fr": "Pierre fissurée",
+      "en": "Cracked stone"
+    },
+    "category": "nature",
+    "tags": [
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
+      "animé",
+      "cracked stone"
+    ],
+    "image": "fragments/stone.svg",
+    "thumbnail": "thumbnails/stone.svg",
+    "license": "Original",
+    "licenseUrl": "",
+    "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
+    "author": "StickyStache",
+    "institution": "Atelier StickyStache",
+    "sourceTitle": "Collection originale — Reverie 70",
+    "recordId": "stone",
+    "mediaUrl": "fragments/stone.svg",
+    "width": 256,
+    "height": 256,
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "parts": [
+      {
+        "name": "Pierre fissurée",
+        "x": 0,
+        "y": 0,
+        "width": 256,
+        "height": 256,
+        "image": "fragments/stone-0.svg",
+        "animation": {
+          "duration": 12,
+          "x": 0,
+          "y": -2.6,
+          "angle": 1.1,
+          "zoom": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "ear",
+    "name": {
+      "fr": "Oreille",
+      "en": "Ear"
+    },
+    "category": "anatomy",
+    "tags": [
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
+      "animé",
+      "ear"
+    ],
+    "image": "fragments/ear.svg",
+    "thumbnail": "thumbnails/ear.svg",
+    "license": "Original",
+    "licenseUrl": "",
+    "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
+    "author": "StickyStache",
+    "institution": "Atelier StickyStache",
+    "sourceTitle": "Collection originale — Reverie 70",
+    "recordId": "ear",
+    "mediaUrl": "fragments/ear.svg",
+    "width": 256,
+    "height": 256,
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "parts": [
+      {
+        "name": "Oreille",
+        "x": 0,
+        "y": 0,
+        "width": 256,
+        "height": 256,
+        "image": "fragments/ear-0.svg",
+        "animation": {
+          "duration": 10,
+          "x": 0,
+          "y": 0,
+          "angle": 1.1,
+          "zoom": 0.011000000000000001
+        }
+      }
+    ]
+  },
+  {
+    "id": "mountain",
+    "name": {
+      "fr": "Montagne",
+      "en": "Mountain"
+    },
+    "category": "nature",
+    "tags": [
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
+      "animé",
+      "mountain"
+    ],
+    "image": "fragments/mountain.svg",
+    "thumbnail": "thumbnails/mountain.svg",
+    "license": "Original",
+    "licenseUrl": "",
+    "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
+    "author": "StickyStache",
+    "institution": "Atelier StickyStache",
+    "sourceTitle": "Collection originale — Reverie 70",
+    "recordId": "mountain",
+    "mediaUrl": "fragments/mountain.svg",
+    "width": 256,
+    "height": 256,
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "parts": [
+      {
+        "name": "Montagne",
+        "x": 0,
+        "y": 0,
+        "width": 256,
+        "height": 256,
+        "image": "fragments/mountain-0.svg",
+        "animation": {
+          "duration": 12,
+          "x": 0,
+          "y": -1.9500000000000002,
+          "angle": 0,
+          "zoom": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "island",
+    "name": {
+      "fr": "Île flottante",
+      "en": "Floating island"
+    },
+    "category": "architecture",
+    "tags": [
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
+      "animé",
+      "floating island"
+    ],
+    "image": "fragments/island.svg",
+    "thumbnail": "thumbnails/island.svg",
+    "license": "Original",
+    "licenseUrl": "",
+    "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
+    "author": "StickyStache",
+    "institution": "Atelier StickyStache",
+    "sourceTitle": "Collection originale — Reverie 70",
+    "recordId": "island",
+    "mediaUrl": "fragments/island.svg",
+    "width": 256,
+    "height": 256,
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "parts": [
+      {
+        "name": "Île flottante",
+        "x": 0,
+        "y": 0,
+        "width": 256,
+        "height": 256,
+        "image": "fragments/island-0.svg",
+        "animation": {
+          "duration": 12,
+          "x": 0,
+          "y": -5.8500000000000005,
+          "angle": 1.6500000000000001,
+          "zoom": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "hourglass",
+    "name": {
+      "fr": "Sablier",
+      "en": "Hourglass"
+    },
+    "category": "instruments",
+    "tags": [
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
+      "animé",
+      "hourglass"
+    ],
+    "image": "fragments/hourglass.svg",
+    "thumbnail": "thumbnails/hourglass.svg",
+    "license": "Original",
+    "licenseUrl": "",
+    "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
+    "author": "StickyStache",
+    "institution": "Atelier StickyStache",
+    "sourceTitle": "Collection originale — Reverie 70",
+    "recordId": "hourglass",
+    "mediaUrl": "fragments/hourglass.svg",
+    "width": 256,
+    "height": 256,
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "parts": [
+      {
+        "name": "Sablier",
+        "x": 0,
+        "y": 0,
+        "width": 256,
+        "height": 256,
+        "image": "fragments/hourglass-0.svg",
+        "animation": {
+          "duration": 12,
+          "x": 0,
+          "y": 0,
+          "angle": 4.4,
+          "zoom": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "silhouette",
+    "name": {
+      "fr": "Silhouette",
+      "en": "Silhouette"
+    },
+    "category": "anatomy",
+    "tags": [
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
+      "animé",
+      "silhouette"
+    ],
+    "image": "fragments/silhouette.svg",
+    "thumbnail": "thumbnails/silhouette.svg",
+    "license": "Original",
+    "licenseUrl": "",
+    "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
+    "author": "StickyStache",
+    "institution": "Atelier StickyStache",
+    "sourceTitle": "Collection originale — Reverie 70",
+    "recordId": "silhouette",
+    "mediaUrl": "fragments/silhouette.svg",
+    "width": 256,
+    "height": 256,
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "parts": [
+      {
+        "name": "Silhouette",
+        "x": 0,
+        "y": 0,
+        "width": 256,
+        "height": 256,
+        "image": "fragments/silhouette-0.svg",
+        "animation": {
+          "duration": 12,
+          "x": 0,
+          "y": -6.5,
+          "angle": 1.1,
+          "zoom": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "kite",
+    "name": {
+      "fr": "Cerf-volant",
+      "en": "Kite"
+    },
+    "category": "curiosities",
+    "tags": [
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
+      "animé",
+      "kite"
+    ],
+    "image": "fragments/kite.svg",
+    "thumbnail": "thumbnails/kite.svg",
+    "license": "Original",
+    "licenseUrl": "",
+    "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
+    "author": "StickyStache",
+    "institution": "Atelier StickyStache",
+    "sourceTitle": "Collection originale — Reverie 70",
+    "recordId": "kite",
+    "mediaUrl": "fragments/kite.svg",
+    "width": 256,
+    "height": 256,
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "parts": [
+      {
+        "name": "Cerf-volant",
+        "x": 0,
+        "y": 0,
+        "width": 256,
+        "height": 256,
+        "image": "fragments/kite-0.svg",
+        "animation": {
+          "duration": 10,
+          "x": 3,
+          "y": -5.2,
+          "angle": 3.3000000000000003,
+          "zoom": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "rain",
+    "name": {
+      "fr": "Pluie",
+      "en": "Rain"
+    },
+    "category": "nature",
+    "tags": [
+      "rétro 70",
+      "poétique",
+      "surréaliste",
+      "sérigraphie",
+      "animé",
+      "rain"
+    ],
+    "image": "fragments/rain.svg",
+    "thumbnail": "thumbnails/rain.svg",
+    "license": "Original",
+    "licenseUrl": "",
+    "sourceUrl": "https://github.com/pierkiroule/Dreamgloo/blob/feature/manual-studio-v01/scripts/build-stickers.mjs",
+    "author": "StickyStache",
+    "institution": "Atelier StickyStache",
+    "sourceTitle": "Collection originale — Reverie 70",
+    "recordId": "rain",
+    "mediaUrl": "fragments/rain.svg",
+    "width": 256,
+    "height": 256,
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "parts": [
+      {
+        "name": "Pluie",
+        "x": 0,
+        "y": 0,
+        "width": 256,
+        "height": 256,
+        "image": "fragments/rain-0.svg",
+        "animation": {
+          "duration": 10,
+          "x": 0,
+          "y": 5.8500000000000005,
+          "angle": 0,
+          "zoom": 0
         }
       }
     ]

@@ -60,7 +60,7 @@ function App(){
  const active=nodes.find(n=>n.id===selected.at(-1)),isGroup=canEnter(p,active);
  return <div className="studio-app">
  <header className="studio-header">
-  <button className="studio-brand" onClick={()=>navigateScope([])} aria-label="StickyStache, revenir à la scène"><img src={import.meta.env.BASE_URL+'brand/icon-192.png'} alt=""/><span>Sticky<span>Stache</span></span></button>
+  <button className="studio-brand" onClick={()=>navigateScope([])} aria-label="StickyStache, revenir à la scène"><picture><source media="(prefers-reduced-motion: reduce)" srcSet={import.meta.env.BASE_URL+'brand/icon-192.png'}/><img src={import.meta.env.BASE_URL+'brand/mark.svg'} alt=""/></picture><span>Sticky<span>Stache</span></span></button>
   <div className="studio-header-tools"><button className="export-button" disabled={!p.scene.length} onClick={()=>download(renderDioramaSvg(p),'image/svg+xml','stickystache-diorama.svg')}><span aria-hidden="true">↗</span> Exporter</button><button aria-label="Options du projet" onClick={openProject}>⋯</button></div>
  </header>
  {!ready?<main className="studio-loading" role="status">{status}</main>:<main className="studio-main">

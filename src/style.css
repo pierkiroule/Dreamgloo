@@ -56,3 +56,5 @@ html,body,#root{min-height:100%;margin:0}body{background:var(--studio-paper)}
 .studio-main>.studio-context,.studio-main>.context-options,.studio-main>.group-confirm{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);width:min(calc(100% - 16px),640px);z-index:3;background:var(--studio-cream);border:1px solid #d9cdb9;border-radius:16px;box-shadow:0 6px 24px #30271824}
 .studio-main>.group-confirm,.studio-main>.context-options{padding:7px}
 .studio-notice{bottom:auto;top:9px;z-index:4}
+
+.studio-brand picture{display:flex;flex:none}.picker-preview picture{background:#f3e8d5}
