@@ -22,3 +22,5 @@
 
 /* Compact narrative workspace */
 .mo-main{min-height:0}.mo-stage{flex:1;min-height:140px}.mo-story{flex-shrink:0;padding:4px 8px;gap:4px}.mo-filmstrip{gap:6px;max-height:88px}.mo-frame{width:62px;min-width:62px}.mo-frame svg{max-height:48px}.mo-frame span{font-size:10px}.mo-story-settings{display:flex;align-items:center;gap:8px}.mo-story-settings label{flex:1;font-size:11px}.mo-context{gap:4px;flex-wrap:wrap}.mo-opacity{display:flex;align-items:center;gap:6px;font-size:11px;flex:1;min-width:130px}.mo-opacity input{min-width:60px;width:100%;accent-color:#252724}.mo-editor{flex-shrink:0}.mo-dock button{min-height:42px}.mo-scene{touch-action:none}.mo-empty button{border-radius:20px}.mo-stage-tools button{color:#252724}
+
+.mo-timebar{display:flex;align-items:center;gap:8px;padding:2px 6px}.mo-timebar input{flex:1;min-width:0;accent-color:#252724}.mo-timebar small{font-size:10px;white-space:nowrap;font-variant-numeric:tabular-nums}.mo-story-settings{flex-wrap:wrap}.mo-story-settings select{max-width:110px;font-size:11px}.mo-dock{display:flex}.mo-dock button{flex:1;min-width:0;font-size:11px}
