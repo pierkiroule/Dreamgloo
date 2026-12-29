@@ -5,7 +5,7 @@ import {empty,frame,centered,groupNodes,flatten,flattenFrame,cloneNode,plan,inte
 const line=(x=0,y=0):Stroke=>({points:[{x,y},{x:x+100,y}]});
 const flower=LIBRARY.find(e=>e.name==='Fleur')!.node;
 const bird=LIBRARY.find(e=>e.name==='Oiseau')!.node;
-const pair=():Project=>({...empty(),frames:[frame('A',[{...cloneNode(flower),x:400,y:250}]),frame('B',[{...cloneNode(bird),x:400,y:250}])]});
+const pair=():Project=>({...empty(),loop:false,frames:[frame('A',[{...cloneNode(flower),x:400,y:250}]),frame('B',[{...cloneNode(bird),x:400,y:250}])]});
 test('all original library entries have finite center-lines and unique IDs',()=>{
  assert.equal(LIBRARY.length,93);assert.equal(new Set(LIBRARY.map(e=>e.id)).size,LIBRARY.length);
  for(const e of LIBRARY){const s=flatten(e.node);assert.ok(s.length);assert.ok(s.every(a=>a.points.length>=2&&a.points.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y))));assert.doesNotThrow(()=>validate({...empty(),library:[e.node]}));}
