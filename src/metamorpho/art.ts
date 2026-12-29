@@ -59,14 +59,14 @@ export function artMarks(strokes:Stroke[],o:ArtOptions):Mark[]{
  const wash:Mark[]=[],ink:Mark[]=[];const u=clamp(o.progress??0,0,1),mid=Math.sin(Math.PI*u),effect=o.effect??'liquid',tick=o.live?o.time??0:0,style=o.style??'watercolor',base=(o.width??4.8)*(1+(o.energy??0)*.20),detail=o.detail!==false;
  for(let k=0;k<strokes.length;k++){const s=strokes[k];if(s.points.length<2)continue;const opacity=s.opacity??1,closed=!!s.closed,len=length(s);if(opacity<.003||len<.2)continue;
  const n=clamp(Math.ceil(len/(detail?8:15)),8,100),src=resample(s,n),phase=s.points[0].x*.007+s.points[0].y*.011;
- const pressure=(s.weight??1)*base,water=style==='dry'?0:washOf(s),isWet=style!=='dry',motion=o.live?mid:0,flow=(effect==='liquid'?4:effect==='confluence'?7:effect==='filament'?2:1.6)*motion*(isWet?1:.3)+(o.energy??0)*3.1;
+ const pressure=(s.weight??1)*base,water=style==='dry'?0:washOf(s),isWet=style!=='dry',motion=o.live?mid:0,flow=(effect==='liquid'?7:effect==='confluence'?7:effect==='filament'?2:1.6)*motion*(isWet?1:.3)+(o.energy??0)*3.1;
  let pts=src.map((p,i)=>{const t=i/(closed?n:n-1),envelope=closed?1:Math.sin(Math.PI*t),ex=flow*envelope*noise(t*11+phase+tick*1.8),ey=flow*envelope*noise(t*10+phase+tick*1.8+3);return {x:p.x+ex,y:p.y+ey}});
  if(effect==='confluence'&&motion){const center=pts[Math.floor(pts.length/2)];pts=pts.map(p=>({x:lerp(p.x,center.x,motion*.075),y:lerp(p.y,center.y,motion*.075)}))}
  let alpha=opacity*(effect==='washout'?1-.65*motion:1),spread=1+(effect==='diffusion'?.65:effect==='bloom'?1:effect==='washout'?.4:.18)*motion;
  const pulse=effect==='breath'&&o.live?1+.24*Math.sin(tick*2.7)*mid:1, color=pigmentColor(pigmentOf(s)),inkColor=(s.wash??0)>.8?color:INK,rich=style==='watercolor'?1:.45;
  if(closed&&len>12){
- const shadowAlpha=clamp(opacity*(style==='dry'?1:style==='wet'?.78:.56)*(1-.28*mid),0,1);
- if(mid>.001&&detail&&style!=='dry')wash.push({d:smoothPath(expanded(pts,1+mid*.07,.008,phase),true),fill:INK,opacity:opacity*mid*.16,kind:'wash'});
+ const shadowAlpha=clamp(opacity*(style==='dry'?1:style==='wet'?.94:.66)*(1-.12*mid),0,1);
+ if(mid>.001&&detail&&style!=='dry'){wash.push({d:smoothPath(expanded(pts,1+mid*.045,.008,phase),true),fill:INK,opacity:opacity*mid*.19,kind:'wash'});wash.push({d:smoothPath(expanded(pts,1+mid*.12,.015,phase+2),true),fill:INK,opacity:opacity*mid*.065,kind:'wash'});}
  const emergence=effect==='washout'?1-.8*mid:1;
  if(effect==='filament'&&mid>.001){const count=Math.min(48,pts.length);for(let j=0;j<count;j++){const q=pts[Math.floor(j*pts.length/count)],a=hash(j+k*53)*TAU,r=1.2+hash(j+71)*2.5,dist=mid*(12+hash(j+19)*50),x=q.x+Math.cos(a)*dist,y=q.y+Math.sin(a)*dist;ink.push({d:'M'+f(x-r)+' '+f(y)+'a'+f(r)+' '+f(r)+' 0 1 0 '+f(r*2)+' 0a'+f(r)+' '+f(r)+' 0 1 0 '+f(-r*2)+' 0Z',fill:INK,opacity:mid*opacity*.75,kind:'grain'});}}
  ink.push({d:smoothPath(pts,true),fill:INK,opacity:shadowAlpha*emergence*(effect==='filament'?1-.75*mid:1),kind:'ink'});
