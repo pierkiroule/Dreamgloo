@@ -1,3 +1,4 @@
+import {naturalMotion} from './cinema.ts';
 import {centered,type Node,type Point,type Stroke,type Pigment} from './engine.ts';
 // Original centre-line sketches, written for Metamorpho. M/L/Q/C/Z only; no external assets.
 export function sketch(data:string):Stroke[]{
@@ -207,5 +208,7 @@ const ATELIER:[string,ArtPart[]][]=[
 const COLORS:Pigment[]=[[1,0,0],[0,1,0],[0,0,1]];
 const ART_LIBRARY=ATELIER.map(([name,parts],i)=>{const strokes=parts.flatMap(([c,w,weight,data])=>sketch(data).map(s=>({...s,pigment:COLORS[c],wash:w,weight})));const n=centered(name,strokes);return{id:'atelier-'+i,name,category:'Cabinet poétique',data:'',node:{...n,id:'atelier-'+i,x:0,y:0,scale:3.5} as Node}});
 const BASIC=entries.map((e,i)=>{const n=centered(e.name,sketch(e.data).map((s,j)=>({...s,pigment:COLORS[(i+j)%3],wash:s.closed?.66:.10,weight:s.closed?1:.7})));return{...e,id:'morpho-'+i,node:{...n,id:'morpho-'+i,x:0,y:0,scale:3.35} as Node}});
-export const CATEGORIES=['Tout','Cabinet poétique',...new Set(entries.map(e=>e.category))];
-export const LIBRARY=[...ART_LIBRARY,...BASIC];
+const swarmNames=['Poussières de lune','Graines au vent','Pluie de pétales','Constellation intime','Nuée de bulles','Vagues de lumière'];
+const SWARMS=swarmNames.map((name,i)=>{const strokes:Stroke[]=[];for(let j=0;j<15;j++){const a=j*2.399963,rad=12+Math.sqrt(j)*19,x=80+Math.cos(a)*rad,y=80+Math.sin(a)*rad,r=2+(j%4)*1.5;const d=i===3?`M ${x} ${y-r*2} L ${x+r} ${y} L ${x} ${y+r*2} L ${x-r} ${y} Z`:i===2?`M ${x-r} ${y} Q ${x} ${y-r*2} ${x+r} ${y} Q ${x} ${y+r} ${x-r} ${y} Z`:i===5?`M ${x-r*2} ${y} Q ${x} ${y-r*2} ${x+r*2} ${y}`:`M ${x-r} ${y} Q ${x} ${y-r*2} ${x+r} ${y} Q ${x} ${y+r*2} ${x-r} ${y} Z`;strokes.push(...sketch(d).map(s=>({...s,pigment:COLORS[(i+j)%3],wash:.6,weight:.65,opacity:.35+(j%4)*.17,life:[{kind:'float' as const,x,y,phase:a,amount:1}]})))}const n=centered(name,strokes);return{id:'nuée-'+i,name,category:'Nuées & particules',data:'',node:{...n,id:'nuée-'+i,x:0,y:0,scale:3.3}}});
+export const CATEGORIES=['Tout','Cabinet poétique','Nuées & particules',...new Set(entries.map(e=>e.category))];
+export const LIBRARY=[...ART_LIBRARY,...SWARMS,...BASIC].map(e=>({...e,node:{...e.node,motion:naturalMotion(e.name,e.category)}}));

@@ -1,0 +1,16 @@
+import {useEffect,useMemo,useState} from 'react';
+import {plan,interpolate} from './engine';
+import {sketch} from './library';
+import {artMarks} from './art';
+const sketches=[
+ 'M 117 228 C 91 206 115 174 144 191 C 141 155 183 150 197 180 C 208 145 252 156 255 191 C 277 166 315 184 301 214 C 334 207 350 241 319 259 C 279 284 180 272 117 228 Z M 119 207 Q 93 183 72 191 M 125 205 Q 111 171 96 165 M 157 263 Q 146 283 137 278 M 213 270 Q 210 291 198 288 M 269 267 Q 273 284 259 286',
+ 'M 204 215 C 92 196 58 79 135 88 C 200 95 219 166 222 208 C 226 153 261 69 326 89 C 404 117 345 208 236 218 C 339 232 349 315 291 305 Q 246 300 225 233 C 198 314 140 332 123 287 Q 104 239 204 215 Z M 222 181 Q 221 221 225 261 M 221 185 Q 207 150 192 147 M 225 185 Q 242 149 258 145 M 132 122 Q 185 135 210 201 M 311 124 Q 267 139 237 202 M 147 272 Q 183 244 211 229 M 292 272 Q 264 244 238 228',
+ 'M 224 81 C 120 79 67 141 71 221 C 73 306 140 349 224 343 C 320 346 385 285 379 209 C 377 129 315 80 224 81 Z M 99 180 Q 105 122 173 109 M 329 282 Q 347 264 351 235 M 112 273 Q 131 304 165 313'
+].map((s,i)=>sketch(s).map((v,j)=>({...v,wash:j===0?.68:.05,pigment:(i===0?[1,.2,0]:i===1?[.1,.85,.25]:[.25,.25,1]) as [number,number,number],weight:j===0?1.15:.72})));
+export function Welcome({onStart,onDemo,existing,ready}:{onStart:()=>void;onDemo:()=>void;existing:boolean;ready:boolean}){
+ const [t,setT]=useState(0),reduced=typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const pairs=useMemo(()=>[plan(sketches[0],sketches[1]),plan(sketches[1],sketches[2])],[]);
+ useEffect(()=>{if(reduced){setT(7);return}const start=performance.now();let id=0;const tick=(now:number)=>{const t=(now-start)/1000;setT(Math.min(7,t));if(t<7)id=requestAnimationFrame(tick)};id=requestAnimationFrame(tick);return()=>cancelAnimationFrame(id)},[reduced]);
+ const phase=t<.8?0:t<3.2?(t-.8)/2.4:t<4?1:t<6? (t-4)/2:1,strokes=t<.8?sketches[0]:t<3.2?interpolate(pairs[0],phase):t<4?sketches[1]:t<6?interpolate(pairs[1],phase):sketches[2],marks=artMarks(strokes,{style:'watercolor',effect:'liquid',progress:phase,time:t,live:true,width:3.3});
+ return <main className="mp-welcome"><div className="mp-welcome-mark"><span>Un atelier pour l’imaginaire</span><svg viewBox="0 0 450 420" aria-label="Une chenille devient papillon puis bulle">{marks.map((m,i)=><path key={i} d={m.d} fill={m.fill} fillRule="evenodd" opacity={m.opacity} stroke={m.stroke} strokeWidth={m.width}/>)}<defs><clipPath id="mp-ink-reveal"><rect x="95" y="175" width={Math.min(260,Math.max(0,(t-5.8)*240))} height="90"/></clipPath></defs><g clipPath="url(#mp-ink-reveal)" opacity={Math.max(0,Math.min(1,(t-5.8)/.3))}><text x="225" y="214" textAnchor="middle" className="mp-logo-name">Morpho<tspan fill="#ac6953">•°</tspan></text><text x="225" y="247" textAnchor="middle" className="mp-logo-paint">P A I N T</text></g></svg></div><div className="mp-welcome-copy"><h1>Une ligne.<br/>Mille histoires.</h1><p>Dessine, métamorphose et donne vie à ton imaginaire.</p></div><div className="mp-welcome-actions"><button className="mp-enter" disabled={!ready} onClick={onStart}>{existing?'Reprendre mon atelier':'Entrer dans l’atelier'} <span aria-hidden="true">→</span></button><button disabled={!ready} onClick={onDemo}>Découvrir un film exemple</button><small>Local · Sans compte · Sans IA</small></div></main>
+}

@@ -1,6 +1,6 @@
 {
-  "name": "metamorpho",
-  "version": "1.0.0",
+  "name": "morphopaint",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "scripts": {

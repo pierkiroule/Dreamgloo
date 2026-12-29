@@ -1,8 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
- <rect x="3" y="3" width="122" height="122" rx="27" fill="#e3cfaf"/>
- <g fill="none" stroke="#302d24" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round">
- <path d="M37 106 Q58 86 63 64 C16 77 17 26 52 38 Q66 44 63 64 C65 20 106 18 105 48 Q104 74 63 64 Q76 94 93 98 Q109 100 109 88"/>
- <path d="M63 64 Q70 45 77 34 M61 83 Q49 66 36 83 Q46 99 61 83"/>
- <path d="M63 64 Q57 49 47 47"/>
- </g><circle cx="106" cy="21" r="3.5" fill="#a86148"/><circle cx="115" cy="13" r="1.8" fill="#a86148"/>
+<rect x="2" y="2" width="124" height="124" rx="30" fill="#eee8da"/>
+<circle cx="64" cy="64" r="48" stroke="#b96555" stroke-width="1.6" fill="#b96555" fill-opacity=".08"/>
+<g stroke="#302a26" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path fill="#527c8e" fill-opacity=".43" d="M63 63C14 52 21 18 42 27Q61 34 64 59C69 22 107 17 106 40Q105 57 70 65C105 70 103 96 84 93Q70 89 65 71C53 101 29 99 29 77Q32 61 63 63Z"/><path fill="#c89b48" fill-opacity=".65" d="M64 60Q50 39 40 37Q37 52 64 60M67 60Q82 33 97 36Q96 51 67 60"/><path fill="none" d="M64 51Q64 68 65 79M64 52Q56 42 51 42M65 52Q73 42 78 43"/></g>
+<circle cx="107" cy="21" r="4.3" fill="#b96555"/><circle cx="116" cy="12" r="2.2" fill="#c89b48"/>
 </svg>

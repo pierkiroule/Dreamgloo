@@ -4,7 +4,7 @@ export const PIGMENTS=['#c89b48','#527c8e','#b96555'] as const;
 export const STYLES:Record<ArtStyle,string>={dry:'Encre sèche',wet:'Encre humide',watercolor:'Aquarelle'};
 export const EFFECTS:Record<Effect,string>={liquid:'Encre liquide',diffusion:'Capillarité',washout:'Délavé',confluence:'Confluence',bloom:'Efflorescence',filament:'Filament',breath:'Respiration'};
 export type Mark={d:string;fill:string;opacity:number;stroke?:string;width?:number;kind:'wash'|'grain'|'ink'};
-export type ArtOptions={style:ArtStyle;effect?:Effect;progress?:number;time?:number;live?:boolean;width?:number;detail?:boolean};
+export type ArtOptions={style:ArtStyle;effect?:Effect;progress?:number;time?:number;live?:boolean;width?:number;detail?:boolean;energy?:number};
 const TAU=Math.PI*2;
 const smooth=(t:number)=>t*t*(3-2*t);
 const f=(n:number)=>n.toFixed(2);
@@ -29,15 +29,15 @@ function ribbon(pts:Point[],closed:boolean,width:number,phase:number,soft=false)
 function expanded(pts:Point[],scale:number,rough:number,phase:number){let cx=0,cy=0;for(const p of pts){cx+=p.x;cy+=p.y}cx/=pts.length;cy/=pts.length;return pts.map((p,i)=>{const n=noise(i*.31+phase)*rough;return{x:cx+(p.x-cx)*(scale+n),y:cy+(p.y-cy)*(scale+noise(i*.31+phase+2)*rough)}})}
 const hash=(n:number)=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 export function artMarks(strokes:Stroke[],o:ArtOptions):Mark[]{
- const wash:Mark[]=[],ink:Mark[]=[];const u=clamp(o.progress??0,0,1),mid=Math.sin(Math.PI*u),effect=o.effect??'liquid',tick=o.live?o.time??0:0,style=o.style??'watercolor',base=o.width??4.8,detail=o.detail!==false;
+ const wash:Mark[]=[],ink:Mark[]=[];const u=clamp(o.progress??0,0,1),mid=Math.sin(Math.PI*u),effect=o.effect??'liquid',tick=o.live?o.time??0:0,style=o.style??'watercolor',base=(o.width??4.8)*(1+(o.energy??0)*.20),detail=o.detail!==false;
  for(let k=0;k<strokes.length;k++){const s=strokes[k];if(s.points.length<2)continue;const opacity=s.opacity??1,closed=!!s.closed,len=length(s);if(opacity<.003||len<.2)continue;
  const n=clamp(Math.ceil(len/(detail?8:15)),8,100),src=resample(s,n),phase=s.points[0].x*.007+s.points[0].y*.011;
- const pressure=(s.weight??1)*base,water=style==='dry'?0:washOf(s),isWet=style!=='dry',motion=o.live?mid:0,flow=(effect==='liquid'?4:effect==='confluence'?7:effect==='filament'?2:1.6)*motion*(isWet?1:.3);
+ const pressure=(s.weight??1)*base,water=style==='dry'?0:washOf(s),isWet=style!=='dry',motion=o.live?mid:0,flow=(effect==='liquid'?4:effect==='confluence'?7:effect==='filament'?2:1.6)*motion*(isWet?1:.3)+(o.energy??0)*3.1;
  let pts=src.map((p,i)=>{const t=i/(closed?n:n-1),envelope=closed?1:Math.sin(Math.PI*t),ex=flow*envelope*noise(t*11+phase+tick*1.8),ey=flow*envelope*noise(t*10+phase+tick*1.8+3);return {x:p.x+ex,y:p.y+ey}});
  if(effect==='confluence'&&motion){const center=pts[Math.floor(pts.length/2)];pts=pts.map(p=>({x:lerp(p.x,center.x,motion*.075),y:lerp(p.y,center.y,motion*.075)}))}
  let alpha=opacity*(effect==='washout'?1-.65*motion:1),spread=1+(effect==='diffusion'?.65:effect==='bloom'?1:effect==='washout'?.4:.18)*motion;
  const pulse=effect==='breath'&&o.live?1+.24*Math.sin(tick*2.7)*mid:1, color=pigmentColor(pigmentOf(s)),inkColor=(s.wash??0)>.8?color:INK,rich=style==='watercolor'?1:.45;
- if(water>0){const strength=water*opacity*rich,wide=Math.min(pressure*11,Math.max(pressure*3,len*.11))*spread*(.55+water);
+ if(water>0){const strength=water*opacity*rich*(1+(o.energy??0)*.40),wide=Math.min(pressure*11,Math.max(pressure*3,len*.11))*spread*(.55+water);
   if(closed&&len>45){const edge=expanded(pts,1.025+(spread-1)*.045,.022,phase);wash.push({d:smoothPath(edge,true),fill:color,opacity:strength*.33,kind:'wash'});
    wash.push({d:smoothPath(expanded(pts,.955+(spread-1)*.027,.032,phase+3),true),fill:color,opacity:strength*.26,kind:'wash'});
    if(detail){const pool=expanded(pts,.66,.085,phase+8),c=pts[Math.floor(pts.length*.27)],mean=pts.reduce((a,p)=>({x:a.x+p.x/pts.length,y:a.y+p.y/pts.length}),{x:0,y:0});wash.push({d:smoothPath(pool.map(p=>({x:p.x+(c.x-mean.x)*.18,y:p.y+(c.y-mean.y)*.18})),true),fill:color,opacity:strength*.17,kind:'wash'});}
