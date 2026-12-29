@@ -213,3 +213,17 @@ const swarmNames=['Poussières de lune','Graines au vent','Pluie de pétales','C
 const SWARMS=swarmNames.map((name,i)=>{const strokes:Stroke[]=[];for(let j=0;j<15;j++){const a=j*2.399963,rad=12+Math.sqrt(j)*19,x=80+Math.cos(a)*rad,y=80+Math.sin(a)*rad,r=2+(j%4)*1.5;const d=i===3?`M ${x} ${y-r*2} L ${x+r} ${y} L ${x} ${y+r*2} L ${x-r} ${y} Z`:i===2?`M ${x-r} ${y} Q ${x} ${y-r*2} ${x+r} ${y} Q ${x} ${y+r} ${x-r} ${y} Z`:i===5?`M ${x-r*2} ${y} Q ${x} ${y-r*2} ${x+r*2} ${y}`:`M ${x-r} ${y} Q ${x} ${y-r*2} ${x+r} ${y} Q ${x} ${y+r*2} ${x-r} ${y} Z`;strokes.push(...sketch(d).map(s=>({...s,pigment:COLORS[(i+j)%3],wash:.6,weight:.65,opacity:.35+(j%4)*.17,life:[{kind:'float' as const,x,y,phase:a,amount:1}]})))}const n=centered(name,strokes);return{id:'nuée-'+i,name,category:'Nuées & particules',data:'',node:{...n,id:'nuée-'+i,x:0,y:0,scale:3.3}}});
 export const CATEGORIES=['Tout','Cabinet poétique','Nuées & particules',...new Set(entries.map(e=>e.category))];
 export const LIBRARY=[...ART_LIBRARY,...SWARMS,...BASIC].map(e=>({...e,node:{...e.node,motion:naturalMotion(e.name,e.category)}}));
+
+export const FRAGMENT_FAMILIES=['Masses organiques','Membranes','Rubans','Cavités','Ramifications','Éclats minéraux','Filaments','Trames','Calligraphies','Particules'];
+export const FRAGMENTS=FRAGMENT_FAMILIES.flatMap((category,f)=>Array.from({length:12},(_,v)=>{
+ const strokes:Stroke[]=[];const a=v*.53+f*.7;
+ const add=(points:Point[],closed=false)=>strokes.push({points,closed,pigment:COLORS[(v+f)%3],wash:closed?.65:.08,weight:closed?.85:.65});
+ const curve=(fn:(t:number)=>Point,n=48,closed=false)=>add(Array.from({length:n},(_,i)=>fn(i/(closed?n:n-1))),closed);
+ if(f===0||f===1||f===3||f===5){const ring=(r:number,inner=false)=>curve(t=>{const q=t*Math.PI*2,k=r*(1+.18*Math.sin(q*(2+v%4)+a)+.1*Math.cos(q*3-a));return{x:Math.cos(q)*k*(.8+v%4*.17),y:Math.sin(q)*k*(inner?.7:1)}},f===5?5+v%5:64,true);ring(65);if(f===3)ring(27,true);if(f===1)curve(t=>({x:(t-.5)*95,y:Math.sin(t*6+a)*18}));}
+ else if(f===2){curve(t=>{const q=t*Math.PI*2;return{x:Math.cos(q)*65,y:Math.sin(q)*15+Math.sin(Math.cos(q)*3+a)*30}},64,true);}
+ else if(f===4){curve(t=>({x:Math.sin(t*3+a)*20,y:65-t*130}));for(let j=1;j<=3+v%4;j++){const t=j/8;curve(u=>({x:Math.sin(t*3+a)*20+u*55*(j%2?1:-1),y:65-t*130-u*(20+v%4*6)}),16);}}
+ else if(f===9){for(let j=0;j<12+v;j++){const q=j*2.39996,r=8*Math.sqrt(j),x=Math.cos(q)*r*2,y=Math.sin(q)*r*2;curve(t=>({x:x+Math.cos(t*6.283)* (2+j%4),y:y+Math.sin(t*6.283)*(2+j%4)}),12,true);}}
+ else {for(let j=0;j<(f===8?1:3+v%5);j++)curve(t=>({x:(t-.5)*130,y:Math.sin(t*(f===8?8:4)+a+j*.4)*(15+v%5*5)+(j-2)*9}),48);if(f===7)for(let j=0;j<4;j++)curve(t=>({x:(j-1.5)*25+Math.sin(t*4+a)*9,y:(t-.5)*100}),24);}
+ const name=category+' '+(v+1),id='fragment-'+f+'-'+v,n=centered(name,strokes);
+ return {id,name,category,data:'',node:{...n,id,x:0,y:0,scale:2.1,motion:'still' as const}};
+}));
