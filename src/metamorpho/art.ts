@@ -40,7 +40,9 @@ export function artMarks(strokes:Stroke[],o:ArtOptions):Mark[]{
  if(closed&&len>12){
  const shadowAlpha=clamp(opacity*(style==='dry'?1:style==='wet'?.78:.56)*(1-.28*mid),0,1);
  if(mid>.001&&detail&&style!=='dry')wash.push({d:smoothPath(expanded(pts,1+mid*.07,.008,phase),true),fill:INK,opacity:opacity*mid*.16,kind:'wash'});
- ink.push({d:smoothPath(pts,true),fill:INK,opacity:shadowAlpha,kind:'ink'});
+ const emergence=effect==='washout'?1-.8*mid:1;
+ if(effect==='filament'&&mid>.001){const count=Math.min(48,pts.length);for(let j=0;j<count;j++){const q=pts[Math.floor(j*pts.length/count)],a=hash(j+k*53)*TAU,r=1.2+hash(j+71)*2.5,dist=mid*(12+hash(j+19)*50),x=q.x+Math.cos(a)*dist,y=q.y+Math.sin(a)*dist;ink.push({d:'M'+f(x-r)+' '+f(y)+'a'+f(r)+' '+f(r)+' 0 1 0 '+f(r*2)+' 0a'+f(r)+' '+f(r)+' 0 1 0 '+f(-r*2)+' 0Z',fill:INK,opacity:mid*opacity*.75,kind:'grain'});}}
+ ink.push({d:smoothPath(pts,true),fill:INK,opacity:shadowAlpha*emergence*(effect==='filament'?1-.75*mid:1),kind:'ink'});
  continue;
  }
  if(water>0){const strength=water*opacity*rich*(1+(o.energy??0)*.40),wide=Math.min(pressure*11,Math.max(pressure*3,len*.11))*spread*(.55+water);
