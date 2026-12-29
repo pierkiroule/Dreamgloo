@@ -104,5 +104,21 @@ add('lips2','Silence','Corps','M8 128Q128 66 248 128Q128 190 8 128ZM20 128Q128 1
 add('head','Tête','Corps','M128 10C50 10 25 60 39 136Q44 174 88 203V246H169V202Q215 167 218 99Q221 10 128 10Z');
 add('egg','Œuf','Vivant','M128 6C68 6 25 112 31 177Q41 250 128 250Q215 250 225 177C231 112 188 6 128 6ZM35 155L89 139L117 156L147 130L221 156L147 143L117 169L89 151Z');
 add('cocoon','Chrysalide','Vivant','M128 12C40 58 49 220 128 246C207 220 216 58 128 12ZM91 79Q128 116 165 79L162 89Q128 127 94 89ZM84 139Q128 177 172 139L170 149Q128 186 86 149Z');
+// Particle sets are native vector silhouettes. Static mode uses the same deterministic layout.
+const particleSets=[
+ ['birds','Vol d’oiseaux','M-12 0Q-5 -12 0 -3Q5 -12 12 0Q5 -6 0 4Q-5 -6 -12 0Z'],
+ ['leaves','Feuilles au vent','M-8 9Q-11 -7 10 -11Q15 7 -8 9ZM-5 5L8 -8L-2 5Z'],
+ ['rain','Pluie','M0 -13Q-10 4 0 9Q10 4 0 -13Z'],
+ ['dust','Poussière','M-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z'],
+ ['butterflies','Nuée de papillons','M0 0C-17 -19 -20 1 -6 3C-18 17 -2 17 0 4C2 17 18 17 6 3C20 1 17 -19 0 0Z'],
+ ['fish','Banc de poissons','M-13 0Q-2 -10 8 -2L15 -7V7L8 2Q-2 10 -13 0ZM-8 -1a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z'],
+ ['stars','Étoiles filantes','M0 -9L2 -2L9 0L2 2L0 9L-2 2L-9 0L-2 -2Z'],
+ ['petals','Pétales','M0 -10Q12 -3 7 6Q0 15 -7 6Q-12 -3 0 -10Z']
+] as const;
+for(const [kind,name,d] of particleSets)items.push({id:'s-particles-'+kind,name,kind:'shado',category:'Particules',particles:kind,paths:[{d}]});
+for(const c of items){
+ const kind=c.particles?'float':/wheel|clock|compass|spiral|orbit/.test(c.id)?'turn':/butterfly|bird|fish|whale|balloon|cloud|feather|moth|dragonfly/.test(c.id)?'float':/tree|branch|grass|flower|leaf|swing|bell/.test(c.id)?'sway':/heart|flame|sun|star|drop/.test(c.id)?'pulse':c.category==='Passages'||c.category==='Paysages'?'pulse':'sway';
+ c.natural={kind,duration:kind==='turn'?7:4,mode:'loop',repeats:1};
+}
 export const SHADOS=items;
-export const CATEGORIES=['Tout','Vivant','Corps','Ciel','Paysages','Passages','Objets','Abstractions'];
+export const CATEGORIES=['Tout','Vivant','Corps','Ciel','Paysages','Passages','Objets','Abstractions','Particules'];

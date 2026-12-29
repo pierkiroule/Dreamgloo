@@ -10,3 +10,11 @@
 - Les interactions tactiles physiques, la performance sur smartphone et la pertinence clinique restent à valider.
 
 - Validation locale : 14/14 tests, compilation TypeScript et build Vite réussis ; 100 silhouettes et scène de démonstration vérifiées par rendu SVG en image.
+
+## MetaShado V1.1 — Métamorphoses et scénario caméra
+- Sélection de deux composants, transition de contours, fondu, révélation ou apparition ; durée et lecture autonome ; le résultat est réutilisable dans les groupes. Les contours sont échantillonnés à partir du masque SVG local (192 × 192), puis appariés par anneaux, y compris les ajours et fragments disjoints. Les contours complexes restent approximatifs ; un fondu est explicite si une silhouette ne peut être échantillonnée.
+- Groupes récursifs sélectionnables, navigation par niveau, déliaison statique avec transformation conservée ; les histoires peuvent être séparées puis recomposées. Les groupes partagent le plan de leur conteneur.
+- Caméra : cartes de cadrage, remplacement, réorganisation, durée des trajets, lecture finie, boucle ou aller-retour.
+- 108 ressources : 100 ombres et 8 ensembles de particules. Chaque entrée prédéfinie est disponible statique ou animée avec une animation déterministe locale.
+- Les animations internes sont figées pendant le morphing de contours (géométrie instantanée) ; le fondu conserve les mouvements. Pas de garantie de trajectoire parfaite pour des topologies complexes.
+- Tests Node : 19/19 ; TypeScript et Vite OK. Le test navigateur dédié est fourni mais Chromium local n'a pas son binaire installé ; à vérifier dans le navigateur publié et sur téléphone.

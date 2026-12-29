@@ -1,14 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {SHADOS} from '../src/shados.ts';
-import {empty,createItem,makeGroup,replaceScope,itemsAt,validateProject,mapPoint,inversePoint,type Project,type Story,type Motion,type Shado} from '../src/model.ts';
+import {empty,createItem,makeGroup,ungroup,replaceScope,itemsAt,validateProject,mapPoint,inversePoint,type Project,type Story,type Motion,type Shado} from '../src/model.ts';
 import {pose,phase,storyAt,cameraAt,projectPoint,unprojectPoint} from '../src/clock.ts';
 import {renderScene,exportSvg,sceneBounds,thumbnail} from '../src/render.ts';
 import {cameraGesture,DEFAULT_FRAME,fitCanvas,containsBox} from '../src/canvasView.ts';
-import {alignContours} from '../src/morph.ts';
+import {alignContours,maskContours,pairRings} from '../src/morph.ts';
 const two=():Project=>({...empty(),items:[createItem('s-butterfly',270,260),createItem('s-moon',530,260)]});
-test('100 unique native silhouettes, with valid paths and no remote resources',()=>{
- assert.equal(SHADOS.length,100);assert.equal(new Set(SHADOS.map(c=>c.id)).size,100);assert.doesNotThrow(()=>validateProject(empty(),SHADOS));
+test('108 unique native silhouettes, with valid paths and no remote resources',()=>{
+ assert.equal(SHADOS.length,108);assert.equal(new Set(SHADOS.map(c=>c.id)).size,108);assert.doesNotThrow(()=>validateProject(empty(),SHADOS));
  for(const c of SHADOS){const svg=thumbnail(c,empty());assert.match(svg,/<path/);assert.doesNotMatch(svg,/<script|href=|https?:[^"]*(?:png|jpeg)/)}
 });
 test('recursive grouping and copy-on-write preserve reusable original group',()=>{
@@ -65,4 +65,33 @@ test('static export uses independently stored frame and contains no external med
 });
 test('SVG logo has a white sun and an ajoured butterfly',async()=>{
  const {readFile}=await import('node:fs/promises');const logo=await readFile('public/icon.svg','utf8');assert.match(logo,/<circle[^>]*fill="#fffdf3"/);assert.match(logo,/fill-rule="evenodd"/);assert.doesNotMatch(logo,/<image|href=/);
+});
+
+test('all 108 library entries have a deterministic animated mode and 8 particle sets',()=>{
+ assert.equal(SHADOS.filter(c=>c.particles).length,8);
+ for(const c of SHADOS){assert.ok(c.natural);const n=createItem(c.id),p={...empty(),items:[n]};const still=renderScene(p,{view:p.frame,time:0});assert.equal(still,renderScene(p,{view:p.frame,time:1}));n.animated=true;assert.notEqual(renderScene(p,{view:p.frame,time:0}),renderScene(p,{view:p.frame,time:1}),c.name);assert.doesNotThrow(()=>validateProject(p,SHADOS))}
+});
+test('multi-contour extraction preserves holes and disconnected shapes, pairs unequal topology',()=>{
+ const w=30,h=30,a=new Uint8Array(w*h),b=new Uint8Array(w*h);
+ for(let y=2;y<20;y++)for(let x=2;x<20;x++)if(!(x>=7&&x<15&&y>=7&&y<15))a[y*w+x]=1;
+ for(let y=22;y<27;y++)for(let x=22;x<27;x++)a[y*w+x]=1;
+ for(let y=4;y<25;y++)for(let x=4;x<25;x++)b[y*w+x]=1;
+ const x=maskContours(a,w,h),y=maskContours(b,w,h);assert.equal(x.length,3);assert.equal(y.length,1);const m=pairRings(x,y)!;assert.equal(m.rings!.length,3);assert.ok(m.rings!.every(r=>r.from.length===80&&r.to.length===80));
+});
+test('direct metamorphosis is reversible, finite or repeated; stored rings are rendered',()=>{
+ const p=two(),r=makeGroup(p,[],p.items.map(n=>n.id),'story')!,c=r.project.components.at(-1) as Story;
+ c.metamorph=true;c.mode='pingpong';c.steps[0].transition='morph';const ring=[{x:0,y:0},{x:30,y:0},{x:15,y:30}];c.steps[0].morph=pairRings([ring],[ring.map(a=>({x:a.x*2,y:a.y*2}))])!;
+ assert.equal(storyAt(c,0).mix,0);assert.equal(storyAt(c,4).mix,1);assert.equal(storyAt(c,8).mix,0);assert.equal(storyAt(c,2).mix,.5);
+ assert.equal(storyAt({...c,mode:'once'},48).mix,1);assert.equal(storyAt({...c,mode:'repeat',repeats:2},36).mix,1);
+ assert.match(renderScene(r.project,{view:p.frame,time:2}),/d="M0 0 L/);assert.doesNotThrow(()=>validateProject(r.project,SHADOS));
+});
+test('ungroup preserves child coordinates under a rotated scaled mirrored parent and allows nested copies',()=>{
+ const p=two(),r=makeGroup(p,[],p.items.map(n=>n.id),'group')!;const n=r.project.items[0];n.rotation=45;n.scale=1.5;n.flip=true;
+ const children=itemsAt(r.project,[n.id]);const q=ungroup(r.project,[],n.id)!;
+ for(let i=0;i<children.length;i++){const a={x:23,y:12},expected=mapPoint(n,mapPoint(children[i],a)),actual=mapPoint(q.project.items[i],a);assert.ok(Math.hypot(expected.x-actual.x,expected.y-actual.y)<1e-8)}
+ assert.equal(q.project.items.length,2);
+});
+test('camera reverse retraces identical zoom positions',()=>{
+ const a=DEFAULT_FRAME,b={x:1000,y:-250,w:400,h:260},keys=[{view:a,duration:4},{view:b,duration:4}];
+ assert.deepEqual(cameraAt(keys,a,2,false,true),cameraAt(keys,a,6,false,true));assert.deepEqual(cameraAt(keys,a,8,false,true),a);
 });

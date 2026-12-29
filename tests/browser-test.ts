@@ -1,0 +1,20 @@
+import {empty,createItem,makeGroup,validateProject,type Story} from '../src/model.ts';
+import {SHADOS} from '../src/shados.ts';
+import {prepareFullMorph} from '../src/morph.ts';
+import {renderScene} from '../src/render.ts';
+const check=(condition:unknown,message:string)=>{if(!condition)throw Error(message)};
+(async()=>{
+ const p=empty(),a=createItem('s-butterfly',0,0),b=createItem('s-fish',0,0);
+ const m=await prepareFullMorph(p,a,b);
+ check(m?.rings&&m.rings.length>=3,'Butterfly and fish multi-contour morph');
+ const cut=createItem('s-star',0,0);cut.scale=.3;a.holes=[cut];const q={...p,items:[a,createItem('s-moon',100,0)]};
+ const group=makeGroup(q,[],q.items.map(n=>n.id),'group')!;
+ const g=group.project.items[0];g.x=0;g.y=0;
+ const second=await prepareFullMorph(group.project,g,b);
+ check(second?.rings&&second.rings.length>=2,'Nested group with mask');
+ const r=makeGroup({...group.project,items:[g,b]},[],[g.id,b.id],'story')!;
+ const story=r.project.components.at(-1) as Story;story.metamorph=true;story.steps[0].transition='morph';story.steps[0].morph=second!;
+ validateProject(JSON.parse(JSON.stringify(r.project)),SHADOS);
+ const middle=renderScene(r.project,{view:p.frame,time:2});check(middle.includes('fill-rule="evenodd"'),'Render interpolated contour');
+ document.body.textContent='PASS: butterfly → fish; nested group with negative mask → fish; JSON roundtrip; intermediate SVG.';
+})().catch(e=>{document.body.textContent='FAIL: '+String(e)});

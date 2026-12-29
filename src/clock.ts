@@ -21,6 +21,12 @@ export function pose(n:Item,t:number):Item{
 }
 export const storyDuration=(s:Story)=>s.steps.reduce((a,b)=>a+b.duration,0);
 export function storyAt(s:Story,t:number){
+ if(s.metamorph&&s.steps.length===2){
+  const [a,b]=s.steps,d=a.duration,q=Math.max(0,t)/d,mode=s.mode??'pingpong';
+  let u=mode==='once'?Math.min(1,q):mode==='repeat'&&q>=2*(s.repeats??3)-1?1:q%2;
+  if(mode==='loop')u=q%1;else if(u>1)u=2-u;
+  return {step:a,next:b,local:t,mix:a.transition==='cut'?(u>=.5?1:0):smooth(u),transition:a.transition};
+ }
  const total=storyDuration(s),clock=s.loop?t%total:Math.max(0,t),steps=s.steps;
  let elapsed=0;
  for(let i=0;i<steps.length;i++){const step=steps[i],end=elapsed+step.duration;
@@ -31,10 +37,11 @@ export function storyAt(s:Story,t:number){
  }
  return {step:steps[0],local:0,mix:0,transition:'cut' as const};
 }
-export function cameraAt(keys:CameraKey[],base:Box,time:number,loop:boolean):Box{
+export function cameraAt(keys:CameraKey[],base:Box,time:number,loop:boolean,reverse=false):Box{
  if(!keys.length)return base;if(keys.length===1)return keys[0].view;
  const total=keys.slice(0,loop?keys.length:keys.length-1).reduce((s,k)=>s+k.duration,0);
  let t=loop?time%total:Math.min(time,total);
+ if(reverse){const duration=keys.slice(0,-1).reduce((s,k)=>s+k.duration,0),q=time%(duration*2);return cameraAt(keys,base,q>duration?duration*2-q:q,false)}
  for(let i=0;i<keys.length-1+(loop?1:0);i++){const a=keys[i],b=keys[(i+1)%keys.length];if(t<=a.duration){if(t<=0)return {...a.view};if(t>=a.duration)return {...b.view};const u=smooth(t/a.duration),lerp=(x:number,y:number)=>x+(y-x)*u;
   const w=Math.exp(lerp(Math.log(a.view.w),Math.log(b.view.w))),h=w*520/800,cx=lerp(a.view.x+a.view.w/2,b.view.x+b.view.w/2),cy=lerp(a.view.y+a.view.h/2,b.view.y+b.view.h/2);return {x:cx-w/2,y:cy-h/2,w,h};}t-=a.duration}
  return keys.at(-1)!.view;

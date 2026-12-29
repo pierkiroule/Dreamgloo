@@ -24,3 +24,6 @@ npm run build
 Les silhouettes sont dans `src/shados.ts`, les données et le graphe dans `src/model.ts`, l'horloge dans `src/clock.ts`, le moteur dans `src/render.ts`. Aucun média tiers, aucune requête de recherche, aucun traitement IA. Les images de marque PNG dérivent de `public/icon.svg`.
 
 **Usage clinique :** outil créatif expérimental ; aucune interprétation automatisée, aucun diagnostic. Valider confidentialité, ergonomie et pertinence clinique avant usage auprès de patients.
+
+### Métamorphoses, groupes et caméra (V1.1)
+Choisir → sélectionner deux ombres (ou groupes) → Métamorphoser → choisir la transition et la lecture. Le résultat est un composant autonome. Le mode statique/animé de la bibliothèque s'applique aux 108 ressources, dont huit nuées (oiseaux, feuilles, pluie, poussière, papillons, poissons, étoiles, pétales). Entrer dans un groupe pour modifier ses membres, ou le délier. Caméra : mémoriser les cadrages, les réordonner puis jouer le voyage. Le morphing de contours est une approximation à partir de masques locaux ; les formes très fines demandent validation visuelle.

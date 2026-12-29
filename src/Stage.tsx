@@ -17,7 +17,7 @@ export function Stage({p,items,view,root,playing,selected,multi,tool,size,holeId
  const [preview,setPreview]=useState<Item[]|null>(null),[draft,setDraft]=useState<InkMark|null>(null),[time,setTime]=useState(0);
  viewLive.current=view;viewChange.current=onView;
  useEffect(()=>{setTime(0);if(!playing)return;let raf=0;const start=performance.now();const tick=(now:number)=>{setTime((now-start)/1000);raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);return()=>cancelAnimationFrame(raf)},[playing]);
- const displayed=root&&playing?cameraAt(p.camera,view,time,p.cameraLoop):view;
+ const displayed=root&&playing?cameraAt(p.camera,view,time,p.cameraLoop,p.cameraReverse):view;
  const cameraPoint=(n:Item,pt:Point)=>root?unprojectPoint(pt,viewLive.current,n.plane):pt;
  const setView=(b:Box)=>{viewLive.current=b;viewChange.current(b)};
  useEffect(()=>{const el=svg.current;if(!el)return;const wheel=(ev:WheelEvent)=>{ev.preventDefault();if(drag.current||draw.current||camera.current)return;const v=viewLive.current,b=cameraBase(v,el,new Map());const point={x:v.x+v.w/2+(ev.clientX-b.center.x)*b.units,y:v.y+v.h/2+(ev.clientY-b.center.y)*b.units};setView(zoomAt(v,point,Math.exp(Math.max(-600,Math.min(600,ev.deltaY))*.002)))};el.addEventListener('wheel',wheel,{passive:false});return()=>el.removeEventListener('wheel',wheel)},[]);

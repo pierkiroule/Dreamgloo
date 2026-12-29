@@ -16,3 +16,48 @@ export function prepareMorph(p:Project,a:Item,b:Item):Morph|null{
  };
  const x=sample(a),y=sample(b);return x&&y?alignContours(x,y):null;
 }
+
+// Extract directed pixel-boundary rings, including holes and detached fragments.
+export function maskContours(mask:Uint8Array,w:number,h:number):Point[][]{
+ const edges=new Map<number,number[]>(),stride=w+1,at=(x:number,y:number)=>x>=0&&y>=0&&x<w&&y<h&&!!mask[y*w+x];
+ const add=(a:number,b:number)=>{const list=edges.get(a)??[];list.push(b);edges.set(a,list)};
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(at(x,y)){
+  const a=y*stride+x,b=a+1,c=b+stride,d=a+stride;
+  if(!at(x,y-1))add(a,b);if(!at(x+1,y))add(b,c);if(!at(x,y+1))add(c,d);if(!at(x-1,y))add(d,a);
+ }
+ const rings:Point[][]=[];while(edges.size){const start=edges.keys().next().value!,ring:Point[]=[];let current=start;
+  for(let guard=0;guard<w*h*4;guard++){let list=edges.get(current);if(!list?.length)break;ring.push({x:current%stride,y:Math.floor(current/stride)});const next=list.pop()!;if(!list.length)edges.delete(current);current=next;if(current===start)break}
+  if(current===start&&ring.length>=4&&Math.abs(area(ring))>=4)rings.push(ring);
+ }return rings.sort((a,b)=>Math.abs(area(b))-Math.abs(area(a))).slice(0,40);
+}
+function center(a:Point[]):Point{return {x:a.reduce((s,p)=>s+p.x,0)/a.length,y:a.reduce((s,p)=>s+p.y,0)/a.length}}
+export function sampleRing(r:Point[],count=80):Point[]{
+ const lens=[0];for(let i=0;i<r.length;i++){const a=r[i],b=r[(i+1)%r.length];lens.push(lens[i]+Math.hypot(a.x-b.x,a.y-b.y))}
+ const len=lens.at(-1)!;let j=0;return Array.from({length:count},(_,i)=>{const d=i*len/count;while(j<r.length-1&&lens[j+1]<d)j++;const a=r[j],b=r[(j+1)%r.length],u=(d-lens[j])/(lens[j+1]-lens[j]||1);return {x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u}});
+}
+export function pairRings(from:Point[][],to:Point[][]):Morph|null{
+ if(!from.length||!to.length)return null;
+ const pairs:Morph[]=[];const remaining=[...to];
+ for(const a of from){const ac=center(a);let best=-1,cost=Infinity;for(let i=0;i<remaining.length;i++){const b=remaining[i];if(Math.sign(area(a))!==Math.sign(area(b)))continue;const bc=center(b),dist=Math.hypot(ac.x-bc.x,ac.y-bc.y),s=Math.abs(Math.log(Math.abs(area(a)/area(b))));const score=dist+35*s;if(score<cost){best=i;cost=score}}
+  const x=sampleRing(a),y=best<0?x.map(()=>({...ac})):sampleRing(remaining.splice(best,1)[0]);pairs.push(alignContours(x,y));
+ }
+ for(const b of remaining){const bc=center(b),y=sampleRing(b);pairs.push({from:y.map(()=>({...bc})),to:y})}
+ return {...pairs[0],rings:pairs.map(({from,to})=>({from,to}))};
+}
+import {itemBounds,renderScene} from './render.ts';
+import {unionBoxes} from './canvasView.ts';
+export async function prepareFullMorph(p:Project,a:Item,b:Item):Promise<Morph|null>{
+ const box=unionBoxes(itemBounds(p,a),itemBounds(p,b)),side=Math.max(box.w,box.h)*1.08+4;
+ const view={x:box.x+box.w/2-side/2,y:box.y+box.h/2-side/2,w:side,h:side},res=192;
+ async function extract(n:Item){
+  const inner=renderScene(p,{view,items:[n],time:0,parallax:false,transparent:true,prefix:'morph'});
+  const data='<svg xmlns="http://www.w3.org/2000/svg" width="'+res+'" height="'+res+'" viewBox="'+view.x+' '+view.y+' '+side+' '+side+'">'+inner+'</svg>';
+  const url=URL.createObjectURL(new Blob([data],{type:'image/svg+xml'}));try{
+   const img=new Image();await new Promise<void>((ok,fail)=>{img.onload=()=>ok();img.onerror=()=>fail(Error('Silhouette illisible'));img.src=url});
+   const canvas=document.createElement('canvas');canvas.width=canvas.height=res;const ctx=canvas.getContext('2d',{willReadFrequently:true});if(!ctx)throw Error('Canvas indisponible');ctx.drawImage(img,0,0);const rgba=ctx.getImageData(0,0,res,res).data;
+   const mask=new Uint8Array(res*res);for(let i=0;i<mask.length;i++)mask[i]=rgba[4*i+3]>100?1:0;
+   return maskContours(mask,res,res).map(r=>r.map(v=>({x:view.x+v.x*side/res,y:view.y+v.y*side/res})));
+  }finally{URL.revokeObjectURL(url)}
+ }
+ const [x,y]=await Promise.all([extract(a),extract(b)]);return pairRings(x,y);
+}
