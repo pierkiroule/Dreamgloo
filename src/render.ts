@@ -2,6 +2,7 @@ import {SHADOS} from './shados.ts';
 import {lookup,mapPoint,type Box,type Point,type Project,type Item,type Component,type Shado,type InkMark,type Light} from './model.ts';
 import {pose,storyAt,planeFactor} from './clock.ts';
 import {unionBoxes} from './canvasView.ts';
+import {syncedMotion,storyClock,swarmPose,cyclicClock} from './smart.ts';
 const num=(v:number)=>Number.isFinite(v)?Number(v.toFixed(5)):0;
 const esc=(x:string)=>x.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]!));
 const corners=(b:Box):Point[]=>[{x:b.x,y:b.y},{x:b.x+b.w,y:b.y},{x:b.x,y:b.y+b.h},{x:b.x+b.w,y:b.y+b.h}];
@@ -18,7 +19,7 @@ export function boundsOf(p:Project,c:Component,depth=0):Box{
 }
 export function itemBounds(p:Project,n:Item,depth=0):Box{
  if(depth>32)return {x:n.x-128,y:n.y-128,w:256,h:256};
- const c=lookup(p,SHADOS,n.ref);const b=(n.inlays??[]).reduce((a,h)=>unionBoxes(a,itemBounds(p,h,depth+1)),c?boundsOf(p,c,depth+1):{x:-128,y:-128,w:256,h:256});return boxOf(corners(b).map(v=>mapPoint(n,v)));
+ const c=lookup(p,SHADOS,n.ref);let b=(n.inlays??[]).reduce((a,h)=>unionBoxes(a,itemBounds(p,h,depth+1)),c?boundsOf(p,c,depth+1):{x:-128,y:-128,w:256,h:256});if(n.swarm){const z=n.swarm;const radius=Math.max(Math.abs(b.x),Math.abs(b.y),Math.abs(b.x+b.w),Math.abs(b.y+b.h))*z.size*1.35+z.spread*.8;b={x:-radius,y:-radius,w:radius*2,h:radius*2}}return boxOf(corners(b).map(v=>mapPoint(n,v)));
 }
 export function sceneBounds(p:Project,items:Item[]):Box|null{return items.reduce<Box|null>((b,n)=>add(b,itemBounds(p,n)),null)}
 const themes:Record<Light,[string,string,string,string]>={ambre:['#71462b','#eec88c','#fff4d1','#211d1a'],aube:['#754c59','#efbba1','#fff0d6','#2a2630'],lune:['#182b46','#8f9dad','#e7eff0','#141f2b'],brume:['#647b7f','#dce1cc','#f6f5e1','#23343a'],nuit:['#111c31','#334a65','#c9d7e5','#0b111c']};
@@ -30,17 +31,17 @@ const tr=(n:Item)=>`translate(${num(n.x)} ${num(n.y)}) rotate(${num(n.rotation)}
 const rect=(b:Box,attr:string)=>`<rect x="${num(b.x)}" y="${num(b.y)}" width="${num(b.w)}" height="${num(b.h)}" ${attr}/>`;
 export type RenderOptions={view:Box;time:number;items?:Item[];parallax?:boolean;selected?:string[];editing?:boolean;prefix?:string;frame?:Box;transparent?:boolean};
 export function renderScene(p:Project,{view,time,items=p.items,parallax=true,selected=[],editing=false,prefix='stage',frame,transparent=false}:RenderOptions):string{
- let serial=0;const id=()=>prefix+'-'+(++serial);
+ let serial=0,budget=1800;const master=p.loopSeconds;const id=()=>prefix+'-'+(++serial);
  const [top,bottom,sun,ink]=themes[p.light]??themes.ambre;
  function component(c:Component,clock:number,color:string,depth:number,animated=false):string{
   if(depth>32)return '';
   if(c.kind==='shado'){
-   const shape=(ink:string)=>c.particles?particleMarkup(c,animated?clock:0,ink):shapePaths(c,ink);
+   const shape=(ink:string)=>c.particles?particleMarkup(c,animated?cyclicClock(clock,6,master):0,ink):shapePaths(c,ink);
    if(!c.marks?.length)return shape(color);
    const b=boundsOf(p,c),m=id();return `<defs><mask id="${m}" maskUnits="userSpaceOnUse" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}">${shape('white')}${marks(c.marks,'white')}</mask></defs>${rect(b,`fill="${color}" mask="url(#${m})"`)}`;
   }
-  if(c.kind==='group')return [...c.items].sort((a,b)=>a.plane-b.plane).map(n=>item(n,clock,color,depth+1)).join('');
-  const state=storyAt(c,clock),frozen=state.transition==='morph'&&!!state.step.morph?.rings?.length,first=item(state.step.item,frozen?0:state.local,color,depth+1);
+  if(c.kind==='group')return [...c.items].sort((a,b)=>a.plane-b.plane).map((n,i)=>item(n,editing?0:clock+i*(c.stagger??0),color,depth+1)).join('');
+  const state=storyAt(c,storyClock(c,clock,master)),frozen=state.transition==='morph'&&!!state.step.morph?.rings?.length,first=item(state.step.item,frozen?0:state.local,color,depth+1);
   if(!state.next||state.mix<=0)return first;
   const second=item(state.next.item,frozen?0:c.metamorph?clock:0,color,depth+1);
   if(state.mix>=1)return second;
@@ -51,9 +52,14 @@ export function renderScene(p:Project,{view,time,items=p.items,parallax=true,sel
   return `<g opacity="${num(1-state.mix)}">${first}</g><g opacity="${num(state.mix)}">${second}</g>`;
  }
  function item(n:Item,clock:number,color:string,depth:number):string{
-  if(depth>32)return '';const c=lookup(p,SHADOS,n.ref);if(!c)return '';
-  const a=pose(n.motion||!n.animated||c.kind!=='shado'||c.particles?n:{...n,motion:c.natural},clock);let content=component(c,clock,color,depth+1,!!n.animated)+(n.inlays??[]).map(h=>item(h,clock,color,depth+1)).join('');
+  if(depth>32||--budget<0)return '';const c=lookup(p,SHADOS,n.ref);if(!c)return '';
+  clock=editing?0:Math.max(0,clock+(n.offset??0));
+  if(n.swarm){const swarm=n.swarm,source={...n,swarm:undefined,offset:undefined,x:0,y:0,rotation:0,scale:1,flip:false};
+   return '<g transform="'+tr(n)+'">'+Array.from({length:swarm.count},(_,i)=>{if(budget<=0)return '';const v=swarmPose(swarm,i,clock,master,editing);return '<g transform="translate('+num(v.x)+' '+num(v.y)+') rotate('+num(v.rotation)+') scale('+num(v.scale)+')">'+item(source,v.time,color,depth+1)+'</g>'}).join('')+'</g>'}
+  const motion=n.motion??(n.animated&&c.kind==='shado'&&!c.particles?c.natural:undefined);
+  const a=pose(motion?{...n,motion:syncedMotion(motion,master)}:n,clock);let content=component(c,clock,color,depth+1,!!n.animated)+(n.inlays??[]).map(h=>item(h,clock,color,depth+1)).join('');
   if(n.holes.length){const b=(n.inlays??[]).reduce((a,h)=>unionBoxes(a,itemBounds(p,h)),boundsOf(p,c)),m=id();content=`<defs><mask id="${m}" maskUnits="userSpaceOnUse" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}">${rect(b,'fill="white"')}${n.holes.map(h=>item(h,clock,'black',depth+1)).join('')}</mask></defs><g mask="url(#${m})">${content}</g>`}
+  for(const clip of n.clips??[]){const b=(n.inlays??[]).reduce((a,h)=>unionBoxes(a,itemBounds(p,h)),boundsOf(p,c)),m=id();content=`<defs><mask id="${m}" maskUnits="userSpaceOnUse" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}">${item(clip,clock,'white',depth+1)}</mask></defs><g mask="url(#${m})">${content}</g>`}
   return `<g transform="${tr(a)}">${content}</g>`;
  }
  // Painting remains in SVG coordinates; Three.js can consume the same scene graph later.

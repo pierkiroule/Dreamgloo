@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {SHADOS} from '../src/shados.ts';
-import {empty,createItem,makeGroup,ungroup,replaceScope,itemsAt,validateProject,mapPoint,inversePoint,type Project,type Story,type Motion,type Shado} from '../src/model.ts';
+import {empty,createItem,makeGroup,ungroup,intersectItems,duplicateItems,simplifyTrace,defaultSwarm,replaceScope,itemsAt,validateProject,mapPoint,inversePoint,type Project,type Story,type Motion,type Shado,type Item} from '../src/model.ts';
 import {pose,phase,storyAt,cameraAt,projectPoint,unprojectPoint} from '../src/clock.ts';
 import {renderScene,exportSvg,sceneBounds,thumbnail} from '../src/render.ts';
 import {cameraGesture,DEFAULT_FRAME,fitCanvas,containsBox} from '../src/canvasView.ts';
@@ -95,3 +95,45 @@ test('camera reverse retraces identical zoom positions',()=>{
  const a=DEFAULT_FRAME,b={x:1000,y:-250,w:400,h:260},keys=[{view:a,duration:4},{view:b,duration:4}];
  assert.deepEqual(cameraAt(keys,a,2,false,true),cameraAt(keys,a,6,false,true));assert.deepEqual(cameraAt(keys,a,8,false,true),a);
 });
+
+test('finger stroke simplification retains endpoints, corners and plain data',()=>{
+ const points=Array.from({length:101},(_,i)=>({x:i,y:i<=50?0:i-50}));const a=simplifyTrace(points,1);
+ assert.deepEqual(a,[points[0],points[50],points[100]]);assert.equal(points.length,101);
+});
+test('intersection stencil preserves local transformation including rotation and mirroring',()=>{
+ const p=two();p.items[0].rotation=23;p.items[0].flip=true;p.items[0].scale=1.5;p.items[1].rotation=91;p.items[1].scale=.8;
+ const r=intersectItems(p,[],p.items.map(n=>n.id))!,n=r.project.items[0],b=n.clips![0],v={x:22,y:13};
+ const a=mapPoint(n,mapPoint(b,v)),expected=mapPoint(p.items[1],v);assert.ok(Math.hypot(a.x-expected.x,a.y-expected.y)<1e-8);
+ assert.equal(r.project.items.length,1);assert.match(renderScene(r.project,{view:p.frame,time:0}),/<mask/);assert.doesNotThrow(()=>validateProject(r.project,SHADOS));
+});
+test('two postures preserve a pivot, reach a target and return exactly on the cyclic clock',()=>{
+ const n:Item={...createItem('s-butterfly',75,95),pivot:{x:-20,y:12}};n.motion={kind:'pose',mode:'pingpong',duration:3,repeats:1,target:{x:12,y:-7,scale:1.4,rotation:90}};
+ const b=pose(n,3);assert.ok(Math.abs(b.x-87)<1e-8&&Math.abs(b.y-88)<1e-8);assert.equal(b.rotation,90);assert.equal(b.scale,1.4);assert.deepEqual(pose(n,6),pose(n,0));
+});
+test('linked group updates all instances, copy-on-write still isolates',()=>{
+ const p=two(),r=makeGroup(p,[],p.items.map(n=>n.id),'group')!,n=r.project.items[0],copy={...n,id:'linked-copy',x:700};const shared={...r.project,items:[n,copy]};
+ const newItems=itemsAt(shared,[n.id]).map(n=>({...n,x:n.x+45}));const linked=replaceScope(shared,[n.id],newItems,true);
+ assert.equal(linked.items[0].ref,linked.items[1].ref);assert.equal(itemsAt(linked,[copy.id])[0].x,newItems[0].x);
+ const isolated=replaceScope(shared,[n.id],newItems);assert.notEqual(isolated.items[0].ref,isolated.items[1].ref);assert.doesNotThrow(()=>validateProject(linked,SHADOS));
+});
+test('multiplication makes linked instances with deterministic progressive phase offsets',()=>{
+ const p=two(),r=duplicateItems(p,[],[p.items[0].id],4,90,.18);assert.equal(r.ids.length,4);const clones=r.project.items.slice(2);
+ assert.ok(clones.every(n=>n.ref===p.items[0].ref&&n.motion?.kind==='sway'));assert.equal(clones[3].offset,.72);assert.equal(clones[3].x,p.items[0].x+360);
+});
+test('master clock snaps every cyclic period (including pingpong) while leaving linear stories untouched',()=>{
+ assert.deepEqual(divisors(12),[12,6,4,3,2,1]);assert.equal(snapCycle(7,12),6);
+ const m={kind:'pose' as const,duration:4,mode:'pingpong' as const,repeats:1,target:{x:20,y:0,rotation:0,scale:1}};
+ assert.equal(syncedMotion(m,12).duration,3);assert.equal(syncedMotion({...m,mode:'once'},12).duration,4);
+ const p=two();const story=makeGroup(p,[],p.items.map(n=>n.id),'story')!.project.components.at(-1) as Story;assert.equal(storyClock(story,5,12),5);assert.equal(storyClock({...story,loop:true},12,12)%8,0);
+});
+test('all cyclic root motions, swarms, library particles and staggered groups return at the master cycle',()=>{
+ const p=two();p.loopSeconds=12;p.items[0].swarm={...defaultSwarm(),duration:7,path:'orbit'};p.items[0].animated=true;p.items[1].motion={kind:'pulse',duration:5,mode:'loop',repeats:1};
+ p.items.push({...createItem('s-particles-rain'),animated:true});
+ const group=makeGroup(p,[],[p.items[0].id,p.items[1].id],'group')!;const g=group.project.components.at(-1)!;if(g.kind==='group')g.stagger=.18;
+ const a=renderScene(group.project,{view:p.frame,time:0}),b=renderScene(group.project,{view:p.frame,time:12});
+ assert.equal(a,b);assert.equal(linearReason(group.project,SHADOS),null);assert.doesNotThrow(()=>validateProject(group.project,SHADOS));
+});
+test('non-cyclic camera and narrative are flagged instead of forced into a looping ending',()=>{
+ const p=two();p.camera=[{view:p.frame,duration:4},{view:{...p.frame,x:100},duration:3}];p.loopSeconds=12;assert.match(linearReason(p,SHADOS)!,/caméra/);p.cameraReverse=true;assert.equal(linearReason(p,SHADOS),null);
+});
+import {divisors,snapCycle,syncedMotion,storyClock,linearReason} from '../src/smart.ts';

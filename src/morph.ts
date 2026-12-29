@@ -1,4 +1,4 @@
-import {lookup,type Item,type Morph,type Point,type Project} from './model.ts';
+import {lookup,mapPoint,type Item,type Morph,type Point,type Project} from './model.ts';
 import {SHADOS} from './shados.ts';
 function area(p:Point[]){return p.reduce((a,v,i)=>a+v.x*p[(i+1)%p.length].y-v.y*p[(i+1)%p.length].x,0)}
 export function alignContours(a:Point[],b:Point[]):Morph{
@@ -9,7 +9,7 @@ export function alignContours(a:Point[],b:Point[]):Morph{
 }
 export function prepareMorph(p:Project,a:Item,b:Item):Morph|null{
  const sample=(n:Item):Point[]|null=>{
-  const c=lookup(p,SHADOS,n.ref);if(c?.kind!=='shado'||c.paths.length!==1||c.paths[0].stroke||c.marks?.length||n.holes.length||n.inlays?.length)return null;
+  const c=lookup(p,SHADOS,n.ref);if(c?.kind!=='shado'||c.paths.length!==1||c.paths[0].stroke||c.marks?.length||n.holes.length||n.inlays?.length||n.clips?.length||n.swarm||n.animated||n.motion)return null;
   const d=c.paths[0].d;if((d.match(/[Mm]/g)||[]).length!==1||!/[zZ]\s*$/.test(d))return null;
   const el=document.createElementNS('http://www.w3.org/2000/svg','path');el.setAttribute('d',d);
   try{const length=el.getTotalLength();if(!Number.isFinite(length)||length<=0)return null;return Array.from({length:128},(_,i)=>{const pt=el.getPointAtLength(length*i/128);return {x:pt.x-128,y:pt.y-128}})}catch{return null}
@@ -47,6 +47,8 @@ export function pairRings(from:Point[][],to:Point[][]):Morph|null{
 import {itemBounds,renderScene} from './render.ts';
 import {unionBoxes} from './canvasView.ts';
 export async function prepareFullMorph(p:Project,a:Item,b:Item):Promise<Morph|null>{
+ const exact=prepareMorph(p,a,b);
+ if(exact){const ring=alignContours(exact.from.map(v=>mapPoint(a,v)),exact.to.map(v=>mapPoint(b,v)));return {...ring,rings:[ring]}}
  const box=unionBoxes(itemBounds(p,a),itemBounds(p,b)),side=Math.max(box.w,box.h)*1.08+4;
  const view={x:box.x+box.w/2-side/2,y:box.y+box.h/2-side/2,w:side,h:side},res=192;
  async function extract(n:Item){
@@ -56,7 +58,7 @@ export async function prepareFullMorph(p:Project,a:Item,b:Item):Promise<Morph|nu
    const img=new Image();await new Promise<void>((ok,fail)=>{img.onload=()=>ok();img.onerror=()=>fail(Error('Silhouette illisible'));img.src=url});
    const canvas=document.createElement('canvas');canvas.width=canvas.height=res;const ctx=canvas.getContext('2d',{willReadFrequently:true});if(!ctx)throw Error('Canvas indisponible');ctx.drawImage(img,0,0);const rgba=ctx.getImageData(0,0,res,res).data;
    const mask=new Uint8Array(res*res);for(let i=0;i<mask.length;i++)mask[i]=rgba[4*i+3]>100?1:0;
-   return maskContours(mask,res,res).map(r=>r.map(v=>({x:view.x+v.x*side/res,y:view.y+v.y*side/res})));
+   return maskContours(mask,res,res).map(r=>r.map((v,i)=>{const a=r[(i+r.length-1)%r.length],b=r[(i+1)%r.length];return {x:view.x+(a.x+2*v.x+b.x)*.25*side/res,y:view.y+(a.y+2*v.y+b.y)*.25*side/res}}));
   }finally{URL.revokeObjectURL(url)}
  }
  const [x,y]=await Promise.all([extract(a),extract(b)]);return pairRings(x,y);

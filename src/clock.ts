@@ -15,6 +15,7 @@ export function pose(n:Item,t:number):Item{
  if(m.kind==='pulse')scale=1+.09*w;
  if(m.kind==='turn')rotation=360*pos;
  if(m.kind==='drift')dx=55*(m.mode==='once'||m.mode==='repeat'?a:Math.sin(pos*2*Math.PI));
+ if(m.kind==='pose'&&m.target){const next={...n,rotation:n.rotation+m.target.rotation*a,scale:n.scale*(1+(m.target.scale-1)*a)};const start=mapPoint(n,n.pivot),end=mapPoint({...n,x:n.x+m.target.x,y:n.y+m.target.y,rotation:n.rotation+m.target.rotation,scale:n.scale*m.target.scale},n.pivot),at=mapPoint(next,n.pivot);return {...next,x:next.x+start.x+(end.x-start.x)*a-at.x,y:next.y+start.y+(end.y-start.y)*a-at.y}}
  if(m.kind==='gesture'&&m.trace?.length){const f=pos*(m.trace.length-1),i=Math.floor(f),p=m.trace[i],q=m.trace[Math.min(i+1,m.trace.length-1)];dx=p.x+(q.x-p.x)*(f-i);dy=p.y+(q.y-p.y)*(f-i)}
  const origin=mapPoint(n,n.pivot),next={...n,rotation:n.rotation+rotation,scale:n.scale*scale};
  const moved=mapPoint(next,n.pivot);return {...next,x:n.x+dx+origin.x-moved.x,y:n.y+dy+origin.y-moved.y};
@@ -25,7 +26,8 @@ export function storyAt(s:Story,t:number){
   const [a,b]=s.steps,d=a.duration,q=Math.max(0,t)/d,mode=s.mode??'pingpong';
   let u=mode==='once'?Math.min(1,q):mode==='repeat'&&q>=2*(s.repeats??3)-1?1:q%2;
   if(mode==='loop')u=q%1;else if(u>1)u=2-u;
-  return {step:a,next:b,local:t,mix:a.transition==='cut'?(u>=.5?1:0):smooth(u),transition:a.transition};
+  const e=s.easing==='elastic'?Math.max(0,Math.min(1,smooth(u)+Math.sin(u*Math.PI*4)*Math.sin(u*Math.PI)*.17)):s.easing==='pulse'?Math.max(0,Math.min(1,smooth(u)+Math.sin(u*Math.PI*6)*Math.sin(u*Math.PI)*.15)):smooth(u);
+  return {step:a,next:b,local:t,mix:a.transition==='cut'?(u>=.5?1:0):e,transition:a.transition};
  }
  const total=storyDuration(s),clock=s.loop?t%total:Math.max(0,t),steps=s.steps;
  let elapsed=0;

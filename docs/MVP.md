@@ -10,3 +10,10 @@ L'export statique SVG utilise le cadre mémorisé, le JSON restaure un projet co
 - Scénario caméra à cartes, cadrage/zoom, ordre, durée et lecture.
 - 108 silhouettes (dont 8 particules), statiques ou animées.
 - Test browser de contours : lancer Vite et ouvrir `/tests/browser-test.html` ; le résultat attendu est PASS.
+
+### V1.2 — simplification
+- Les masques SVG font office d'opérations visuelles non destructives : ajouter, soustraire, intersecter. Le trait est simplifié à sa validation.
+- Métamorphoses : contour natif pour les paths simples ; masque alpha et anneaux pour les autres ; douceur, pulsation ou élasticité. Plusieurs composants peuvent être des sources.
+- Poses A/B avec pivot tactile, transformations relatives, interpolation douce. Le groupe joue ses mouvements indépendamment des membres.
+- Copies liées opt-in lors de l'édition d'un groupe, instances à phases décalées, ondulation et émetteurs d'instances. La modification liée préserve l'identifiant source et invalide les morphings mis en cache s'ils en dépendent.
+- Magnétisme temporel (12/30/60 secondes), opt-in, sans modifier les réglages nominaux ; les périodes cycliques sont ajustées lors du rendu.

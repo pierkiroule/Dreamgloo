@@ -27,3 +27,9 @@ Les silhouettes sont dans `src/shados.ts`, les données et le graphe dans `src/m
 
 ### Métamorphoses, groupes et caméra (V1.1)
 Choisir → sélectionner deux ombres (ou groupes) → Métamorphoser → choisir la transition et la lecture. Le résultat est un composant autonome. Le mode statique/animé de la bibliothèque s'applique aux 108 ressources, dont huit nuées (oiseaux, feuilles, pluie, poussière, papillons, poissons, étoiles, pétales). Entrer dans un groupe pour modifier ses membres, ou le délier. Caméra : mémoriser les cadrages, les réordonner puis jouer le voyage. Le morphing de contours est une approximation à partir de masques locaux ; les formes très fines demandent validation visuelle.
+
+### V1.2 — gestes créatifs
+- Sélectionner une ombre, bouton Animer : aperçu, mouvement naturel, articuler en deux postures, essaimer ; pour un groupe, onduler les membres. Les fonctionnalités sont contextuelles.
+- Choisir plusieurs ombres : grouper, métamorphoser, puis Plus pour multiplier ou intersecter. Dans un groupe : Local (copie à l'écriture) ou Liées (modifie la source partagée).
+- Le bouton ↻ en haut active le magnétisme 12/30/60 s : les cycles périodiques adoptent automatiquement un diviseur, les histoires finies ne sont pas forcées à boucler.
+- Algorithmes natifs inspirés des principes décrits par Paper.js, Flubber, Lottie, Anime.js, Theatre.js et Mo.js ; aucune dépendance nouvelle et aucun code tiers repris. L'articulation est une hiérarchie de composants rigides, sans IK.

@@ -18,3 +18,13 @@
 - 108 ressources : 100 ombres et 8 ensembles de particules. Chaque entrée prédéfinie est disponible statique ou animée avec une animation déterministe locale.
 - Les animations internes sont figées pendant le morphing de contours (géométrie instantanée) ; le fondu conserve les mouvements. Pas de garantie de trajectoire parfaite pour des topologies complexes.
 - Tests Node : 19/19 ; TypeScript et Vite OK. Le test navigateur dédié est fourni mais Chromium local n'a pas son binaire installé ; à vérifier dans le navigateur publié et sur téléphone.
+
+## MetaShado V1.2 — automatismes créatifs
+- Ajourer/assembler avec les masques natifs ; intersection reversible de deux objets, tracés simplifiés à la validation au doigt.
+- Morphing : contour vectoriel échantillonné directement si compatible ; traitement multi-anneaux sinon. Courbes douce, pulsée et élastique. Aucun code externe copié.
+- Articuler : placer une attache, tourner au doigt/déplacer, valider la posture B ; animation interpolée avec pivot cohérent. Les groupes imbriqués constituent la hiérarchie. Pas de découpe automatique en membres ni d'IK.
+- Multiplier : même référence de composant, espacement et décalage temporel. Dans un groupe, mode Local/Liées pour éditer l'instance ou le groupe source ; invalide les contours pré-calculés des métamorphoses dépendantes, à recalculer. Ondulation collective par cascade.
+- Essaimer : un élément, groupe ou histoire devient un émetteur déterministe (2 à 32 instances, quatre trajectoires, quantité, dispersion, taille, durée, décalage). Rendu limité pour contenir les graphes fortement imbriqués.
+- Magnétisme optionnel : horizons 12, 30, 60 s ; périodes cycliques ramenées aux diviseurs. Inclut mouvements, particules, groupes, histoires cycliques et voyages caméra cycliques ; garde les histoires/gestes finis. Pas de promesse universelle de raccord invisible.
+- Aperçus animés dans les panneaux, aucun nouvel onglet permanent ni dépendance.
+- 27 tests Node dont cycle visuellement identique (chaîne SVG) sur scène cyclique, deux postures, intersection, instances liées, multiplication et magnétisme ; build Vite et TypeScript réussis. L'ergonomie tactile et le morphing multi-anneaux réel restent à essayer sur smartphone.
