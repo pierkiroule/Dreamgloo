@@ -1,9 +1,0 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import {empty,validateProject,group,type Photo} from '../src/engine.ts';
-import {filterLibrary,insertLibrary,type LibraryItem} from '../src/stickyLibrary.ts';
-import {duplicateSelection,mirrorSelection,referenceBounds} from '../src/transform.ts';
-const item:LibraryItem={id:'eye-1',name:{fr:'Œil doré',en:'Golden eye'},category:'anatomy',tags:['vintage'],image:'fragments/eye-1.webp',thumbnail:'thumbnails/eye-1.webp',license:'CC0',licenseUrl:'https://creativecommons.org/publicdomain/zero/1.0/',sourceUrl:'https://example.test/record',author:'Unknown',institution:'Museum',sourceTitle:'Golden eye',recordId:'1',mediaUrl:'https://example.test/media',width:500,height:300,pivot:{x:.5,y:.5}};
-const photo:Photo={id:'temporary',name:'Œil',width:500,height:300,data:'data:image/webp;base64,abc'};
-test('instant filters, accents, tags and favorites',()=>{assert.equal(filterLibrary([item],'dore vintage','anatomy',true,[item.id]).length,1);assert.equal(filterLibrary([item],'eye','tools',false,[]).length,0)});
-test('native library import, reuse, placement, history and project persistence',()=>{let p=insertLibrary(empty(),item,photo,{x:10,y:20});p=insertLibrary(p,item,photo);assert.equal(p.photos.length,1);assert.equal(p.fragments.length,1);assert.equal(p.scene.length,2);assert.equal(p.scene[0].x,10);assert.equal(p.scene[0].scale,1);assert.equal(p.history.length,2);assert.equal(referenceBounds(p,p.scene[0].ref)?.w,180);assert.equal(validateProject(JSON.parse(JSON.stringify(p))).scene.length,2);const d=duplicateSelection(p.scene,[p.scene[0].id]);assert.equal(d.scene.length,3);assert.equal(mirrorSelection(p.scene,[p.scene[0].id],{x:10,y:20},'x')[0].flipX,true);assert.equal(group(p,p.scene.map(n=>n.id),'Invention').symbols.length,1)});

@@ -1,2 +1,0 @@
-# Vision
-DreamGloo est un atelier de photomontage vivant. L'utilisateur découpe le réel, assemble des chimères, les range comme symboles et invente des paysages imbriqués. L'animation se fera par démonstration, le voyage par caméra et les comportements pourront réagir au son. L'application vise une simplicité accessible à 7 ans, à valider. Pro et Play partagent le même moteur. Médiation créative sans interprétation ni diagnostic automatique.

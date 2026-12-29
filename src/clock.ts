@@ -1,0 +1,44 @@
+import {mapPoint,type Item,type Motion,type Story,type CameraKey,type Box,type Point} from './model.ts';
+export function phase(m:Motion,t:number):number{
+ const q=Math.max(0,t)/m.duration;
+ if(m.mode==='once')return Math.min(1,q);
+ if(m.mode==='repeat'&&q>=m.repeats)return 1;
+ if(m.mode==='pingpong'){const u=q%2;return u<=1?u:2-u}
+ return q%1;
+}
+const smooth=(t:number)=>t*t*(3-2*t);
+export function pose(n:Item,t:number):Item{
+ const m=n.motion;if(!m)return n;const pos=phase(m,t),w=Math.sin(pos*2*Math.PI),a=smooth(pos);
+ let dx=0,dy=0,rotation=0,scale=1;
+ if(m.kind==='float')dy=-20*w;
+ if(m.kind==='sway')rotation=15*w;
+ if(m.kind==='pulse')scale=1+.09*w;
+ if(m.kind==='turn')rotation=360*pos;
+ if(m.kind==='drift')dx=55*(m.mode==='once'||m.mode==='repeat'?a:Math.sin(pos*2*Math.PI));
+ if(m.kind==='gesture'&&m.trace?.length){const f=pos*(m.trace.length-1),i=Math.floor(f),p=m.trace[i],q=m.trace[Math.min(i+1,m.trace.length-1)];dx=p.x+(q.x-p.x)*(f-i);dy=p.y+(q.y-p.y)*(f-i)}
+ const origin=mapPoint(n,n.pivot),next={...n,rotation:n.rotation+rotation,scale:n.scale*scale};
+ const moved=mapPoint(next,n.pivot);return {...next,x:n.x+dx+origin.x-moved.x,y:n.y+dy+origin.y-moved.y};
+}
+export const storyDuration=(s:Story)=>s.steps.reduce((a,b)=>a+b.duration,0);
+export function storyAt(s:Story,t:number){
+ const total=storyDuration(s),clock=s.loop?t%total:Math.max(0,t),steps=s.steps;
+ let elapsed=0;
+ for(let i=0;i<steps.length;i++){const step=steps[i],end=elapsed+step.duration;
+  if(clock<end||i===steps.length-1){const next=steps[i+1]??(s.loop?steps[0]:undefined),local=next?Math.min(step.duration,Math.max(0,clock-elapsed)):Math.max(0,clock-elapsed);
+   const span=Math.min(.85,step.duration*.3),mix=next&&step.transition!=='cut'?smooth(Math.max(0,(local-step.duration+span)/span)):0;
+   return {step,next,local,mix,transition:step.transition};}
+  elapsed=end;
+ }
+ return {step:steps[0],local:0,mix:0,transition:'cut' as const};
+}
+export function cameraAt(keys:CameraKey[],base:Box,time:number,loop:boolean):Box{
+ if(!keys.length)return base;if(keys.length===1)return keys[0].view;
+ const total=keys.slice(0,loop?keys.length:keys.length-1).reduce((s,k)=>s+k.duration,0);
+ let t=loop?time%total:Math.min(time,total);
+ for(let i=0;i<keys.length-1+(loop?1:0);i++){const a=keys[i],b=keys[(i+1)%keys.length];if(t<=a.duration){if(t<=0)return {...a.view};if(t>=a.duration)return {...b.view};const u=smooth(t/a.duration),lerp=(x:number,y:number)=>x+(y-x)*u;
+  const w=Math.exp(lerp(Math.log(a.view.w),Math.log(b.view.w))),h=w*520/800,cx=lerp(a.view.x+a.view.w/2,b.view.x+b.view.w/2),cy=lerp(a.view.y+a.view.h/2,b.view.y+b.view.h/2);return {x:cx-w/2,y:cy-h/2,w,h};}t-=a.duration}
+ return keys.at(-1)!.view;
+}
+export const planeFactor=(plane:number)=>[.82,1,1.22][plane]??1;
+export function projectPoint(p:Point,view:Box,plane:number):Point{const f=planeFactor(plane),x=view.x+view.w/2,y=view.y+view.h/2;return {x:x+(p.x-x)*f,y:y+(p.y-y)*f}}
+export function unprojectPoint(p:Point,view:Box,plane:number):Point{const f=planeFactor(plane),x=view.x+view.w/2,y=view.y+view.h/2;return {x:x+(p.x-x)/f,y:y+(p.y-y)/f}}

@@ -1,5 +1,4 @@
-import type {Point} from './engine.ts';
-import type {Box} from './transform.ts';
+import type {Point,Box} from './model.ts';
 
 export const DEFAULT_FRAME:Box={x:0,y:0,w:800,h:520};
 const ASPECT=800/520;
