@@ -10,18 +10,19 @@ test('pigments, wash and nib interpolate with the geometry',()=>{
  const m=interpolate(plan([line],[b]),.5)[0];
  assert.deepEqual(m.pigment,[.5,.5,0]);assert.ok(Math.abs(m.wash!-.5)<1e-8);assert.equal(m.weight,1);
 });
-test('three styles are distinct and deterministic',()=>{
- const marks=artMarks([closed],{style:'watercolor'});assert.deepEqual(marks,artMarks([closed],{style:'watercolor'}));
- assert.ok(marks.some(m=>m.kind==='ink'&&m.opacity<1&&m.fill==='#252724'));assert.ok(artMarks([closed],{style:'dry'}).every(m=>m.kind==='ink'));
- assert.notDeepEqual(marks,artMarks([closed],{style:'wet'}));assert.equal(paperGrain(),paperGrain());
+test('pure black white rendering is deterministic and preserves cutwork',()=>{
+ const opts={style:'wet' as const,live:true,time:1.23,progress:.5,effect:'liquid' as const};
+ const marks=artMarks([closed,{...closed,cutout:true}],opts);
+ assert.deepEqual(marks,artMarks([closed,{...closed,cutout:true}],opts));
+ assert.ok(marks.some(m=>m.fill==='#000000'));
+ assert.ok(marks.some(m=>m.fill==='#ffffff'));
+ assert.ok(marks.every(m=>m.opacity===1&&['#000000','#ffffff','none'].includes(m.fill)));
+ assert.equal(paperGrain(),paperGrain());
  assert.equal(pigmentColor([1,0,0]),'#c5c2ba');
 });
-test('seven effects create distinct, deterministic marks and converge at endpoints',()=>{
- const opts={style:'watercolor' as const,live:true,time:1.23,progress:.5};
- const all=Object.keys(EFFECTS) as Effect[];
- assert.equal(new Set(all.map(effect=>JSON.stringify(artMarks([line,closed],{...opts,effect})))).size,all.length);
- const start=artMarks([line,closed],{...opts,progress:0});
- for(const effect of all){const m=artMarks([line,closed],{...opts,effect});assert.ok(m.every(v=>Number.isFinite(v.opacity)&&!/(NaN|Infinity)/.test(svgMark(v))));assert.deepEqual(artMarks([line,closed],{...opts,effect,progress:0}),start);}
+test('legacy effects remain finite and deterministic',()=>{
+ const opts={style:'wet' as const,live:true,time:1.23,progress:.5};
+ for(const effect of Object.keys(EFFECTS) as Effect[]){const m=artMarks([line,closed],{...opts,effect});assert.ok(m.length);assert.ok(m.every(v=>Number.isFinite(v.opacity)&&!/(NaN|Infinity)/.test(svgMark(v))));assert.deepEqual(m,artMarks([line,closed],{...opts,effect}));}
 });
 test('catalogue and legacy documents keep valid painting metadata',()=>{
  const p={...empty(),frames:[frame('test',[centered('encre',[line])])],library:LIBRARY.map(e=>e.node)};
