@@ -1,4 +1,4 @@
-import {mapPoint,type Item,type Motion,type Story,type CameraKey,type Box,type Point} from './model.ts';
+import {mapPoint,applyPose,motionLayers,type KeyTrack,type Item,type Motion,type Story,type CameraKey,type Box,type Point} from './model.ts';
 export function phase(m:Motion,t:number):number{
  const q=Math.max(0,t)/m.duration;
  if(m.mode==='once')return Math.min(1,q);
@@ -7,7 +7,7 @@ export function phase(m:Motion,t:number):number{
  return q%1;
 }
 const smooth=(t:number)=>t*t*(3-2*t);
-export function pose(n:Item,t:number):Item{
+function singlePose(n:Item,t:number):Item{
  const m=n.motion;if(!m)return n;const pos=phase(m,t),w=Math.sin(pos*2*Math.PI),a=smooth(pos);
  let dx=0,dy=0,rotation=0,scale=1;
  if(m.kind==='float')dy=-20*w;
@@ -19,6 +19,28 @@ export function pose(n:Item,t:number):Item{
  if(m.kind==='gesture'&&m.trace?.length){const f=pos*(m.trace.length-1),i=Math.floor(f),p=m.trace[i],q=m.trace[Math.min(i+1,m.trace.length-1)];dx=p.x+(q.x-p.x)*(f-i);dy=p.y+(q.y-p.y)*(f-i)}
  const origin=mapPoint(n,n.pivot),next={...n,rotation:n.rotation+rotation,scale:n.scale*scale};
  const moved=mapPoint(next,n.pivot);return {...next,x:n.x+dx+origin.x-moved.x,y:n.y+dy+origin.y-moved.y};
+}
+// Keyframes describe relative transforms; all selected effects compose afterwards.
+import {snapCycle,syncedMotion} from './smart.ts';
+export function keyPose(n:Item,k:KeyTrack,t:number,master?:number):Item{
+ if(!k.enabled||k.frames.length<2)return n;
+ const duration=k.mode==='once'?k.duration:snapCycle(k.duration,master);
+ let u=Math.max(0,t)/duration;
+ if(k.mode==='once')u=Math.min(1,u);
+ else if(k.mode==='pingpong'){u=(u%1)*2;if(u>1)u=2-u}
+ else u=u%1;
+ const frames=k.mode==='loop'?[...k.frames,k.frames[0]]:k.frames, f=u*(frames.length-1),i=Math.min(frames.length-2,Math.floor(f)),a=applyPose(n,frames[i]),b=applyPose(n,frames[i+1]),v=smooth(f-i),lerp=(x:number,y:number)=>x+(y-x)*v;
+ if(v===0)return a;if(v===1)return b;
+ const start=mapPoint(a,n.pivot),end=mapPoint(b,n.pivot),next={...n,rotation:lerp(a.rotation,b.rotation),scale:Math.exp(lerp(Math.log(a.scale),Math.log(b.scale)))},at=mapPoint(next,n.pivot);
+ return {...next,x:next.x+lerp(start.x,end.x)-at.x,y:next.y+lerp(start.y,end.y)-at.y};
+}
+export function pose(n:Item,t:number,master?:number,natural?:Motion):Item{
+ let result=n.keyframes?keyPose(n,n.keyframes,t,master):n;
+ for(const layer of motionLayers(n,natural))if(layer.enabled){
+ const changed=singlePose({...result,motion:syncedMotion(layer.motion,master)},t);
+ result={...changed,motion:n.motion};
+ }
+ return result;
 }
 export const storyDuration=(s:Story)=>s.steps.reduce((a,b)=>a+b.duration,0);
 export function storyAt(s:Story,t:number){

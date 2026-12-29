@@ -9,7 +9,7 @@ export function alignContours(a:Point[],b:Point[]):Morph{
 }
 export function prepareMorph(p:Project,a:Item,b:Item):Morph|null{
  const sample=(n:Item):Point[]|null=>{
-  const c=lookup(p,SHADOS,n.ref);if(c?.kind!=='shado'||c.paths.length!==1||c.paths[0].stroke||c.marks?.length||n.holes.length||n.inlays?.length||n.clips?.length||n.swarm||n.animated||n.motion)return null;
+  const c=lookup(p,SHADOS,n.ref);if(c?.kind!=='shado'||c.paths.length!==1||c.paths[0].stroke||c.marks?.length||n.holes.length||n.inlays?.length||n.clips?.length||n.swarm||n.animated||n.motion||n.keyframes?.enabled||n.motions?.some(l=>l.enabled))return null;
   const d=c.paths[0].d;if((d.match(/[Mm]/g)||[]).length!==1||!/[zZ]\s*$/.test(d))return null;
   const el=document.createElementNS('http://www.w3.org/2000/svg','path');el.setAttribute('d',d);
   try{const length=el.getTotalLength();if(!Number.isFinite(length)||length<=0)return null;return Array.from({length:128},(_,i)=>{const pt=el.getPointAtLength(length*i/128);return {x:pt.x-128,y:pt.y-128}})}catch{return null}

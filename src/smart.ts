@@ -1,4 +1,4 @@
-import {lookup,type Project,type Item,type Motion,type Story,type Swarm,type Shado,type Point} from './model.ts';
+import {lookup,motionLayers,type Project,type Item,type Motion,type Story,type Swarm,type Shado,type Point} from './model.ts';
 export function divisors(master:number){return Array.from({length:master},(_,i)=>i+1).filter(n=>master%n===0).map(n=>master/n)}
 export function snapCycle(requested:number,master?:number,min=.5):number{
  if(!master)return requested;
@@ -33,8 +33,8 @@ export function linearReason(p:Project,builtins:readonly Shado[]):string|null{
  if(p.camera.length>1&&!p.cameraLoop&&!p.cameraReverse)return 'La caméra a une fin.';
  const seen=new Set<string>();
  const walk=(n:Item):string|null=>{
-  if(n.motion&&(n.motion.mode==='once'||n.motion.mode==='repeat'))return 'Un mouvement a une fin.';
-  if(n.motion?.kind==='gesture'||n.motion?.kind==='pose'&&n.motion.mode==='loop')return 'Un geste libre ou un changement de posture doit être vérifié.';
+  if(n.keyframes?.enabled&&n.keyframes.mode==='once')return 'Une suite de poses a une fin.';
+  for(const l of motionLayers(n))if(l.enabled){if(l.motion.mode==='once'||l.motion.mode==='repeat')return 'Un mouvement a une fin.';if(l.motion.kind==='gesture'||l.motion.kind==='pose'&&l.motion.mode==='loop')return 'Un geste libre ou un changement de posture doit être vérifié.';}
   for(const h of [...n.holes,...(n.inlays??[]),...(n.clips??[])]){const r=walk(h);if(r)return r}
   const c=lookup(p,builtins,n.ref);if(!c||seen.has(c.id))return null;seen.add(c.id);
   if(c.kind==='story'){if(c.metamorph?(c.mode??'pingpong')!=='pingpong':!c.loop)return 'Une histoire a une fin ou un raccord à vérifier.';for(const s of c.steps){const r=walk(s.item);if(r)return r}}

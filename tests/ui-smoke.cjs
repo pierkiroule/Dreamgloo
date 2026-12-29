@@ -1,0 +1,38 @@
+const {chromium:p}=require(process.env.PLAYWRIGHT_CORE_PATH||'playwright-core');
+const bundled=process.env.CHROMIUM_MODULE?require(process.env.CHROMIUM_MODULE).default:null;
+(async()=>{
+const browser=await p.launch({executablePath:bundled?await bundled.executablePath():process.env.CHROMIUM_EXECUTABLE,args:bundled?bundled.args:['--no-sandbox'],headless:true});
+const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+await page.goto('http://127.0.0.1:4173/');
+await page.getByRole('button',{name:'Poser',exact:false}).click();
+await page.locator('.library button').first().click();
+await page.getByRole('button',{name:'Poser',exact:false}).click();
+await page.locator('.library button').nth(1).click();
+await page.getByRole('button',{name:'Enchanter',exact:false}).click();
+await page.getByLabel('Flotter',{exact:true}).check();
+await page.getByLabel('Respirer',{exact:true}).check();
+await page.locator('dialog').getByRole('button',{name:'Créer mes poses'}).click();
+const shape=page.locator('.scene-svg [data-item]').last();
+const b=await shape.boundingBox();
+await page.mouse.move(b.x+b.width/2,b.y+b.height/2);
+await page.mouse.down();await page.mouse.move(b.x+b.width/2-35,b.y+b.height/2-55,{steps:10});await page.mouse.up();
+await page.getByRole('button',{name:'+ Pose',exact:true}).click();
+if(await page.locator('.pose-strip button').count()<3)throw Error('Pose was not committed');
+await page.locator('.pose-context').getByRole('button',{name:'Jouer'}).click();
+await page.waitForTimeout(250);
+await page.getByRole('button',{name:'Stop',exact:false}).click();
+await page.getByRole('button',{name:'Enchanter',exact:false}).click();
+if(!await page.getByLabel('Flotter',{exact:true}).isChecked()||!await page.getByLabel('Respirer',{exact:true}).isChecked())throw Error('Stack lost');
+await page.getByRole('button',{name:'Enchanter tout le théâtre'}).click();
+await page.waitForTimeout(250);
+await page.getByRole('button',{name:'Stop',exact:false}).click();
+await page.getByRole('button',{name:'Assembler',exact:false}).click();
+await page.getByRole('button',{name:'Annuler la sélection'}).click();
+await page.getByRole('button',{name:'Options du projet'}).click();
+await page.getByRole('button',{name:'Lumière'}).click();
+await page.getByRole('heading',{name:/lumière/i}).waitFor();
+if(errors.length)throw Error(errors.join('\n'));
+console.log('PASS mobile viewport: pose, stack checks, scene magic, assemble mode, light menu; no runtime errors');
+await browser.close();
+})().catch(e=>{console.error(e);process.exit(1)})

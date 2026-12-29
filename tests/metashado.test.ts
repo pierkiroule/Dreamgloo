@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {SHADOS} from '../src/shados.ts';
-import {empty,createItem,makeGroup,ungroup,intersectItems,duplicateItems,simplifyTrace,defaultSwarm,replaceScope,itemsAt,validateProject,mapPoint,inversePoint,type Project,type Story,type Motion,type Shado,type Item} from '../src/model.ts';
-import {pose,phase,storyAt,cameraAt,projectPoint,unprojectPoint} from '../src/clock.ts';
+import {empty,createItem,makeGroup,ungroup,intersectItems,duplicateItems,simplifyTrace,defaultSwarm,replaceScope,itemsAt,validateProject,mapPoint,inversePoint,type Project,type Story,type Motion,type Shado,type Item,type KeyTrack,initialPose,readPose,applyPose,motionLayers,transformGesture} from '../src/model.ts';
+import {pose,keyPose,phase,storyAt,cameraAt,projectPoint,unprojectPoint} from '../src/clock.ts';
 import {renderScene,exportSvg,sceneBounds,thumbnail} from '../src/render.ts';
 import {cameraGesture,DEFAULT_FRAME,fitCanvas,containsBox} from '../src/canvasView.ts';
 import {alignContours,maskContours,pairRings} from '../src/morph.ts';
@@ -137,3 +137,47 @@ test('non-cyclic camera and narrative are flagged instead of forced into a loopi
  const p=two();p.camera=[{view:p.frame,duration:4},{view:{...p.frame,x:100},duration:3}];p.loopSeconds=12;assert.match(linearReason(p,SHADOS)!,/caméra/);p.cameraReverse=true;assert.equal(linearReason(p,SHADOS),null);
 });
 import {divisors,snapCycle,syncedMotion,storyClock,linearReason} from '../src/smart.ts';
+
+test('multi-pose editing is exact at saved frames and returns continuously',()=>{
+ const n=createItem('s-butterfly',100,200);n.pivot={x:22,y:-12};
+ const k:KeyTrack={frames:[initialPose(),{x:80,y:50,rotation:90,scale:2},{x:120,y:-35,rotation:180,scale:.5}],duration:8,mode:'pingpong',enabled:true};
+ n.keyframes=k;
+ assert.deepEqual(keyPose(n,k,2),applyPose(n,k.frames[1]));
+ assert.deepEqual(keyPose(n,k,4),applyPose(n,k.frames[2]));
+ assert.deepEqual(keyPose(n,k,6),applyPose(n,k.frames[1]));
+ assert.deepEqual(keyPose(n,k,8),n);
+ assert.deepEqual(readPose(n,applyPose(n,k.frames[1])),k.frames[1]);
+ assert.deepEqual(keyPose(n,{...k,mode:'once'},100),applyPose(n,k.frames[2]));
+ assert.deepEqual(keyPose(n,{...k,mode:'loop'},8),n);
+ assert.ok(Math.abs(keyPose(n,k,8-.001).x-n.x)<.001);
+});
+test('stacked effects can be switched independently with no loss of keyframes',()=>{
+ const n=createItem('s-moon');n.keyframes={frames:[initialPose(),{x:100,y:50,rotation:0,scale:1}],duration:4,mode:'pingpong',enabled:true};
+ n.motions=[{enabled:true,motion:{kind:'float',duration:4,mode:'loop',repeats:1}},{enabled:true,motion:{kind:'turn',duration:4,mode:'loop',repeats:1}}];
+ const both=pose(n,1);assert.equal(both.rotation,90);assert.equal(both.y,n.y+25-20);
+ const one=pose({...n,motions:n.motions.map(l=>({...l,enabled:l.motion.kind!=='turn'}))},1);assert.equal(one.rotation,0);assert.equal(one.y,both.y);
+ assert.deepEqual(pose(n,0,12),pose(n,12,12));
+ const p={...empty(),items:[n]};assert.deepEqual(validateProject(JSON.parse(JSON.stringify(p)),SHADOS).items[0],n);
+ assert.throws(()=>validateProject({...p,items:[{...n,keyframes:{...n.keyframes,frames:[{x:7,y:0,rotation:0,scale:1}]}}]},SHADOS));
+});
+test('two-touch object gesture anchors the midpoint, scales and rotates',()=>{
+ const n=createItem('s-moon',100,100);n.rotation=15;n.flip=true;
+ const start=[{x:90,y:100},{x:110,y:100}],end=[{x:150,y:80},{x:150,y:120}];
+ const local=inversePoint(n,{x:100,y:100}),next=transformGesture(n,start,end);
+ assert.equal(next.scale,2);assert.equal(next.rotation,105);
+ const q=mapPoint(next,local);assert.ok(Math.hypot(q.x-150,q.y-100)<1e-8);
+});
+test('explicit empty layers disable legacy natural motion and multiplication restores a visible cascade',()=>{
+ const n=createItem('s-butterfly');n.animated=true;n.motions=[];
+ assert.deepEqual(pose(n,1,undefined,{kind:'float',duration:4,mode:'loop',repeats:1}),n);
+ const p={...empty(),items:[{...n,animated:false}]},r=duplicateItems(p,[],[n.id],2,50,.18);
+ assert.ok(r.project.items.every(a=>motionLayers(a).some(l=>l.enabled)));
+});
+test('animation stack and poses affect SVG output, including an emitter container',()=>{
+ const n=createItem('s-butterfly');n.swarm=defaultSwarm();n.keyframes={frames:[initialPose(),{x:100,y:0,rotation:0,scale:1}],duration:4,mode:'pingpong',enabled:true};
+ n.motions=[{enabled:true,motion:{kind:'turn',duration:4,mode:'loop',repeats:1}}];
+ const p={...empty(),items:[n],loopSeconds:12 as const};
+ const out=(time:number)=>renderScene(p,{view:p.frame,time});
+ assert.notEqual(out(0),out(1));assert.equal(out(0),out(12));
+ assert.match(out(1),/translate\(450 260\) rotate\(90\)/);
+});

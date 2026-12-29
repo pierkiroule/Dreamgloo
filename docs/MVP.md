@@ -17,3 +17,12 @@ L'export statique SVG utilise le cadre mémorisé, le JSON restaure un projet co
 - Poses A/B avec pivot tactile, transformations relatives, interpolation douce. Le groupe joue ses mouvements indépendamment des membres.
 - Copies liées opt-in lors de l'édition d'un groupe, instances à phases décalées, ondulation et émetteurs d'instances. La modification liée préserve l'identifiant source et invalide les morphings mis en cache s'ils en dépendent.
 - Magnétisme temporel (12/30/60 secondes), opt-in, sans modifier les réglages nominaux ; les périodes cycliques sont ajustées lors du rendu.
+
+### V1.3 — quatre gestes
+- Poser via bibliothèque, Enchanter via cases à cocher avec aperçu, Assembler via sélection multiple, Jouer depuis le bandeau. Lumière et Caméra dans ⋯.
+- Magie instantanée sur la sélection ou sur la scène entière, sans IA ; empilement d'effets indépendants et décalage déterministe. Une sélection multiple reçoit les effets cochés sans supprimer ses poses existantes.
+- Poses relatives (2 à 24), départ identitaire, interpolation douce du pivot et échelle logarithmique, lecture cyclique ou finie ; fantôme de la pose précédente. Durée totale du cycle aller-retour, contrairement à l'ancien mouvement A/B dont la durée indiquait l'aller.
+- Données optionnelles `motions` et `keyframes`, ancien champ `motion` toujours lu ; aucune migration destructive.
+- Le pincement sur l'ombre transforme sa position, échelle et rotation ; sur le fond il déplace/zoome le cadre.
+
+- Test UI optionnel : servir Vite sur le port 4173, puis lancer `node tests/ui-smoke.cjs` avec `playwright-core` et un Chromium installé (`CHROMIUM_EXECUTABLE` ou module Sparticuz via `CHROMIUM_MODULE`). Ce test utilise la souris dans un viewport mobile ; il ne valide pas les gestes physiques multipoints.

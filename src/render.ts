@@ -54,10 +54,9 @@ export function renderScene(p:Project,{view,time,items=p.items,parallax=true,sel
  function item(n:Item,clock:number,color:string,depth:number):string{
   if(depth>32||--budget<0)return '';const c=lookup(p,SHADOS,n.ref);if(!c)return '';
   clock=editing?0:Math.max(0,clock+(n.offset??0));
-  if(n.swarm){const swarm=n.swarm,source={...n,swarm:undefined,offset:undefined,x:0,y:0,rotation:0,scale:1,flip:false};
-   return '<g transform="'+tr(n)+'">'+Array.from({length:swarm.count},(_,i)=>{if(budget<=0)return '';const v=swarmPose(swarm,i,clock,master,editing);return '<g transform="translate('+num(v.x)+' '+num(v.y)+') rotate('+num(v.rotation)+') scale('+num(v.scale)+')">'+item(source,v.time,color,depth+1)+'</g>'}).join('')+'</g>'}
-  const motion=n.motion??(n.animated&&c.kind==='shado'&&!c.particles?c.natural:undefined);
-  const a=pose(motion?{...n,motion:syncedMotion(motion,master)}:n,clock);let content=component(c,clock,color,depth+1,!!n.animated)+(n.inlays??[]).map(h=>item(h,clock,color,depth+1)).join('');
+  if(n.swarm){const swarm=n.swarm,source={...n,swarm:undefined,offset:undefined,x:0,y:0,rotation:0,scale:1,flip:false,motion:undefined,motions:[],keyframes:undefined};const posed=pose(n,clock,master,c.kind==='shado'&&!c.particles?c.natural:undefined);
+   return '<g transform="'+tr(posed)+'">'+Array.from({length:swarm.count},(_,i)=>{if(budget<=0)return '';const v=swarmPose(swarm,i,clock,master,editing);return '<g transform="translate('+num(v.x)+' '+num(v.y)+') rotate('+num(v.rotation)+') scale('+num(v.scale)+')">'+item(source,v.time,color,depth+1)+'</g>'}).join('')+'</g>'}
+  const a=pose(n,clock,master,c.kind==='shado'&&!c.particles?c.natural:undefined);let content=component(c,clock,color,depth+1,!!n.animated)+(n.inlays??[]).map(h=>item(h,clock,color,depth+1)).join('');
   if(n.holes.length){const b=(n.inlays??[]).reduce((a,h)=>unionBoxes(a,itemBounds(p,h)),boundsOf(p,c)),m=id();content=`<defs><mask id="${m}" maskUnits="userSpaceOnUse" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}">${rect(b,'fill="white"')}${n.holes.map(h=>item(h,clock,'black',depth+1)).join('')}</mask></defs><g mask="url(#${m})">${content}</g>`}
   for(const clip of n.clips??[]){const b=(n.inlays??[]).reduce((a,h)=>unionBoxes(a,itemBounds(p,h)),boundsOf(p,c)),m=id();content=`<defs><mask id="${m}" maskUnits="userSpaceOnUse" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}">${item(clip,clock,'white',depth+1)}</mask></defs><g mask="url(#${m})">${content}</g>`}
   return `<g transform="${tr(a)}">${content}</g>`;

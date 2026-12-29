@@ -28,3 +28,9 @@
 - Magnétisme optionnel : horizons 12, 30, 60 s ; périodes cycliques ramenées aux diviseurs. Inclut mouvements, particules, groupes, histoires cycliques et voyages caméra cycliques ; garde les histoires/gestes finis. Pas de promesse universelle de raccord invisible.
 - Aperçus animés dans les panneaux, aucun nouvel onglet permanent ni dépendance.
 - 27 tests Node dont cycle visuellement identique (chaîne SVG) sur scène cyclique, deux postures, intersection, instances liées, multiplication et magnétisme ; build Vite et TypeScript réussis. L'ergonomie tactile et le morphing multi-anneaux réel restent à essayer sur smartphone.
+
+## MetaShado V1.3 — théâtre magique
+- Bandeau Poser, Enchanter, Assembler, Jouer. Magie instantanée, choix cumulables, aperçu, édition des poses, réglages avancés repliés.
+- Poses relatives multiples, aperçu fantôme, pincement tactile des objets, mouvements superposables, sélection collective et synchronisation.
+- Compatibilité JSON et sauvegarde locale conservées. Pas de dépendance ajoutée.
+- Tests Node : 32/32, TypeScript et Vite OK. Test Chromium (390 × 844, interactions souris) : poses, cases cumulées, magie globale, mode Assembler et menu Lumière, sans erreur JavaScript. La fluidité et l'accessibilité sur appareil physique restent à vérifier.

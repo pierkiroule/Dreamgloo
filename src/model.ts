@@ -4,9 +4,16 @@ export type Plane=0|1|2;
 export type MotionKind='float'|'sway'|'pulse'|'turn'|'drift'|'gesture'|'pose';
 export type PlayMode='loop'|'pingpong'|'once'|'repeat';
 export type Motion={kind:MotionKind;duration:number;mode:PlayMode;repeats:number;trace?:Point[];target?:{x:number;y:number;rotation:number;scale:number}};
+export type KeyPose={x:number;y:number;rotation:number;scale:number};
+export type KeyTrack={frames:KeyPose[];duration:number;mode:'loop'|'pingpong'|'once';enabled:boolean};
+export type MotionLayer={motion:Motion;enabled:boolean};
+export const initialPose=():KeyPose=>({x:0,y:0,rotation:0,scale:1});
+export function motionLayers(n:Item,natural?:Motion):MotionLayer[]{return n.motions??(n.motion?[{motion:n.motion,enabled:true}]:n.animated&&natural?[{motion:natural,enabled:true}]:[])}
+export const readPose=(base:Item,n:Item):KeyPose=>({x:n.x-base.x,y:n.y-base.y,rotation:n.rotation-base.rotation,scale:n.scale/base.scale});
+export const applyPose=(base:Item,k:KeyPose):Item=>({...base,x:base.x+k.x,y:base.y+k.y,rotation:base.rotation+k.rotation,scale:base.scale*k.scale});
 export type ShapePath={d:string;stroke?:number};
 export type Swarm={count:number;spread:number;size:number;duration:number;path:'float'|'orbit'|'fall'|'wave';stagger:number};
-export type Item={id:string;ref:string;x:number;y:number;scale:number;rotation:number;plane:Plane;pivot:Point;flip?:boolean;motion?:Motion;animated?:boolean;swarm?:Swarm;offset?:number;holes:Item[];inlays?:Item[];clips?:Item[]};
+export type Item={id:string;ref:string;x:number;y:number;scale:number;rotation:number;plane:Plane;pivot:Point;flip?:boolean;motion?:Motion;motions?:MotionLayer[];keyframes?:KeyTrack;animated?:boolean;swarm?:Swarm;offset?:number;holes:Item[];inlays?:Item[];clips?:Item[]};
 export type InkMark={op:'add'|'erase';points:Point[];size:number};
 export type ParticleKind='birds'|'leaves'|'rain'|'dust'|'butterflies'|'fish'|'stars'|'petals';
 export type Shado={id:string;name:string;kind:'shado';category:string;paths:ShapePath[];marks?:InkMark[];particles?:ParticleKind;natural?:Motion};
@@ -28,6 +35,8 @@ export const validBox=(v:unknown):v is Box=>!!v&&typeof v==='object'&&[...(Objec
 const validPoint=(v:Point)=>!!v&&finite(v.x)&&finite(v.y);
 const validPath=(v:ShapePath)=>!!v&&typeof v.d==='string'&&v.d.length<100000&&/^[MmLlHhVvCcSsQqTtAaZz0-9eE+.,\s-]+$/.test(v.d)&&(v.stroke===undefined||finite(v.stroke)&&v.stroke>0&&v.stroke<=200);
 const validMotion=(m:Motion)=>!!m&&['float','sway','pulse','turn','drift','gesture','pose'].includes(m.kind)&&['loop','pingpong','once','repeat'].includes(m.mode)&&finite(m.duration)&&m.duration>=.5&&m.duration<=60&&Number.isInteger(m.repeats)&&m.repeats>=1&&m.repeats<=20&&(m.trace===undefined||Array.isArray(m.trace)&&m.trace.length<=500&&m.trace.every(validPoint))&&(m.target===undefined||validPoint(m.target)&&finite(m.target.rotation)&&finite(m.target.scale)&&m.target.scale>0&&m.target.scale<=400);
+const validKey=(k:KeyPose)=>validPoint(k)&&finite(k.rotation)&&finite(k.scale)&&k.scale>=.0025&&k.scale<=400;
+const validTrack=(k:KeyTrack)=>!!k&&typeof k.enabled==='boolean'&&finite(k.duration)&&k.duration>=.5&&k.duration<=60&&['loop','pingpong','once'].includes(k.mode)&&Array.isArray(k.frames)&&k.frames.length>=2&&k.frames.length<=24&&k.frames.every(validKey)&&k.frames[0].x===0&&k.frames[0].y===0&&k.frames[0].rotation===0&&k.frames[0].scale===1;
 export function validateProject(raw:unknown,builtins:readonly Shado[]):Project{
  if(!raw||typeof raw!=='object')throw Error('Projet invalide.');
  const p=raw as Project;
@@ -36,7 +45,7 @@ export function validateProject(raw:unknown,builtins:readonly Shado[]):Project{
  let budget=100000;
  function item(n:Item,active:Set<string>,depth:number):boolean{
   if(--budget<0)return false;
-  if(!n||depth>32||typeof n.id!=='string'||typeof n.ref!=='string'||![n.x,n.y,n.scale,n.rotation].every(finite)||n.scale<=0||n.scale>20||![0,1,2].includes(n.plane)||!validPoint(n.pivot)||!Array.isArray(n.holes)||n.holes.length>200||(n.inlays!==undefined&&(!Array.isArray(n.inlays)||n.inlays.length>200))||(n.clips!==undefined&&(!Array.isArray(n.clips)||n.clips.length>30))||n.motion&&!validMotion(n.motion)||(n.animated!==undefined&&typeof n.animated!=='boolean')||(n.offset!==undefined&&(!finite(n.offset)||Math.abs(n.offset)>60))||(n.swarm!==undefined&&(!n.swarm||!Number.isInteger(n.swarm.count)||n.swarm.count<1||n.swarm.count>32||!finite(n.swarm.spread)||n.swarm.spread<40||n.swarm.spread>1000||!finite(n.swarm.size)||n.swarm.size<.05||n.swarm.size>1||!finite(n.swarm.duration)||n.swarm.duration<.5||n.swarm.duration>60||!['float','orbit','fall','wave'].includes(n.swarm.path)||!finite(n.swarm.stagger)||n.swarm.stagger<0||n.swarm.stagger>2)))return false;
+  if(!n||depth>32||typeof n.id!=='string'||typeof n.ref!=='string'||![n.x,n.y,n.scale,n.rotation].every(finite)||n.scale<=0||n.scale>20||![0,1,2].includes(n.plane)||!validPoint(n.pivot)||!Array.isArray(n.holes)||n.holes.length>200||(n.inlays!==undefined&&(!Array.isArray(n.inlays)||n.inlays.length>200))||(n.clips!==undefined&&(!Array.isArray(n.clips)||n.clips.length>30))||n.motion&&!validMotion(n.motion)||(n.keyframes!==undefined&&!validTrack(n.keyframes))||(n.motions!==undefined&&(!Array.isArray(n.motions)||n.motions.length>12||!n.motions.every(l=>l&&typeof l.enabled==='boolean'&&validMotion(l.motion))))||(n.animated!==undefined&&typeof n.animated!=='boolean')||(n.offset!==undefined&&(!finite(n.offset)||Math.abs(n.offset)>60))||(n.swarm!==undefined&&(!n.swarm||!Number.isInteger(n.swarm.count)||n.swarm.count<1||n.swarm.count>32||!finite(n.swarm.spread)||n.swarm.spread<40||n.swarm.spread>1000||!finite(n.swarm.size)||n.swarm.size<.05||n.swarm.size>1||!finite(n.swarm.duration)||n.swarm.duration<.5||n.swarm.duration>60||!['float','orbit','fall','wave'].includes(n.swarm.path)||!finite(n.swarm.stagger)||n.swarm.stagger<0||n.swarm.stagger>2)))return false;
   return component(n.ref,active,depth+1)&&n.holes.every(h=>item(h,active,depth+1))&&(n.inlays??[]).every(h=>item(h,active,depth+1))&&(n.clips??[]).every(h=>item(h,active,depth+1));
  }
  function component(id:string,active:Set<string>,depth:number):boolean{
@@ -83,7 +92,7 @@ export function inversePoint(n:Item,p:Point):Point{const a=-n.rotation*Math.PI/1
 // Ungroup a static container without changing the children's world transforms.
 export function ungroup(p:Project,scope:string[],id:string):{project:Project;ids:string[]}|null{
  const nodes=itemsAt(p,scope),n=nodes.find(a=>a.id===id),c=n&&groupAt(p,n.ref);
- if(!n||!c||n.swarm||n.motion||n.holes.length||n.inlays?.length||n.clips?.length)return null;
+ if(!n||!c||n.swarm||n.motion||n.keyframes?.enabled||n.motions?.some(l=>l.enabled)||n.holes.length||n.inlays?.length||n.clips?.length)return null;
  const children=c.items.map(a=>{const q=mapPoint(n,a);return {...structuredClone(a),id:uid(),x:q.x,y:q.y,scale:a.scale*n.scale,rotation:n.rotation+(n.flip?-a.rotation:a.rotation),flip:!!n.flip!==!!a.flip,plane:n.plane}});
  if(children.some(a=>a.scale>20))return null;
  return {project:replaceScope(p,scope,nodes.flatMap(a=>a.id===id?children:[a])),ids:children.map(a=>a.id)};
@@ -99,7 +108,7 @@ export function simplifyTrace(points:Point[],tolerance:number):Point[]{
 }
 export const defaultSwarm=():Swarm=>({count:12,spread:360,size:.24,duration:6,path:'float',stagger:.18});
 export function duplicateItems(p:Project,scope:string[],ids:string[],copies:number,spacing:number,offset:number,linked=false){
- const nodes=itemsAt(p,scope).map(n=>ids.includes(n.id)&&offset>0&&!n.motion&&!n.animated?{...n,motion:{kind:'sway' as const,duration:4,mode:'loop' as const,repeats:1}}:n),chosen=nodes.filter(n=>ids.includes(n.id));const added:Item[]=[];
+ const nodes=itemsAt(p,scope).map(n=>ids.includes(n.id)&&offset>0&&!motionLayers(n).some(l=>l.enabled)&&!n.keyframes?.enabled&&!n.animated?{...n,motion:{kind:'sway' as const,duration:4,mode:'loop' as const,repeats:1},motions:n.motions?[...motionLayers(n).filter(l=>l.motion.kind!=='sway'),{motion:{kind:'sway' as const,duration:4,mode:'loop' as const,repeats:1},enabled:true}]:undefined}:n),chosen=nodes.filter(n=>ids.includes(n.id));const added:Item[]=[];
  for(let i=1;i<=Math.max(1,Math.min(12,copies));i++)for(const n of chosen)added.push({...structuredClone(n),id:uid(),x:n.x+i*spacing,y:n.y,offset:Math.min(60,(n.offset??0)+i*offset)});
  return {project:replaceScope(p,scope,[...nodes,...added],linked),ids:added.map(n=>n.id)};
 }
@@ -110,4 +119,14 @@ export function intersectItems(p:Project,scope:string[],ids:string[],linked=fals
  const q=inversePoint(a,b),scale=b.scale/a.scale;if(scale>20||scale<=0||a.swarm)return null;
  const clip:Item={...structuredClone(b),id:uid(),x:q.x,y:q.y,scale,rotation:(a.flip?-1:1)*(b.rotation-a.rotation),flip:!!a.flip!==!!b.flip};
  return {project:replaceScope(p,scope,nodes.filter(n=>n.id!==b.id).map(n=>n.id===a.id?{...a,clips:[...(a.clips??[]),clip]}:n),linked),id:a.id};
+}
+
+// Absolute touch midpoint stays attached to the same point on the silhouette.
+export function transformGesture(n:Item,start:Point[],end:Point[]):Item{
+ if(start.length!==2||end.length!==2)return n;
+ const a=start[0],b=start[1],c=end[0],d=end[1],dx=b.x-a.x,dy=b.y-a.y,ex=d.x-c.x,ey=d.y-c.y,dist=Math.hypot(dx,dy);
+ if(dist<1e-6)return n;
+ const center={x:(a.x+b.x)/2,y:(a.y+b.y)/2},target={x:(c.x+d.x)/2,y:(c.y+d.y)/2},local=inversePoint(n,center);
+ const angle=Math.atan2(ey,ex)-Math.atan2(dy,dx),next={...n,rotation:n.rotation+Math.atan2(Math.sin(angle),Math.cos(angle))*180/Math.PI,scale:Math.max(.05,Math.min(20,n.scale*Math.hypot(ex,ey)/dist))},q=mapPoint(next,local);
+ return {...next,x:next.x+target.x-q.x,y:next.y+target.y-q.y};
 }

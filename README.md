@@ -33,3 +33,7 @@ Choisir → sélectionner deux ombres (ou groupes) → Métamorphoser → choisi
 - Choisir plusieurs ombres : grouper, métamorphoser, puis Plus pour multiplier ou intersecter. Dans un groupe : Local (copie à l'écriture) ou Liées (modifie la source partagée).
 - Le bouton ↻ en haut active le magnétisme 12/30/60 s : les cycles périodiques adoptent automatiquement un diviseur, les histoires finies ne sont pas forcées à boucler.
 - Algorithmes natifs inspirés des principes décrits par Paper.js, Flubber, Lottie, Anime.js, Theatre.js et Mo.js ; aucune dépendance nouvelle et aucun code tiers repris. L'articulation est une hiérarchie de composants rigides, sans IK.
+
+### V1.3 — théâtre magique
+Quatre commandes : **Poser · Enchanter · Assembler · Jouer**. Enchanter propose des mouvements cochables, superposables et un bouton Magie instantanée (mouvement naturel ou oscillation + effet secondaire, décalage entre ombres). On peut appliquer la magie à toute la scène. Les réglages de durée et de lecture sont dans Plus de possibilités.
+Créer mes poses : déplacer, pincer ou tourner l'ombre, mémoriser plusieurs poses, puis Jouer. Un fantôme indique la pose précédente. Les positions mémorisées sont relatives au composant ; elles se combinent avec ses effets, avec les animations de ses enfants et avec la caméra. Boucle, aller-retour ou une fois. Le pincement commencé sur le fond cadre la scène ; commencé sur une ombre, il transforme l'ombre. Lumière et Caméra restent accessibles dans le menu ⋯.
