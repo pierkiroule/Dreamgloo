@@ -40,3 +40,11 @@
 - Éditeur de tracés et groupes récursifs, gomme, déformation, bibliothèque personnelle, dessin libre. Récit par cartes de dessins clés et métamorphoses calculées, guide de correspondance et impulsion directionnelle, retouche d'un instant en dessin éditable, lecture fluide/stop-motion.
 - Sauvegarde IndexedDB distincte, JSON/SVG, export vidéo local conditionnel. L'ancien code reste dans l'historique et ses bases sont intactes.
 - Tests Node : 42/42 (32 anciens + 10 nouveaux), TypeScript et Vite OK. Test Chromium mobile 390×844 : exemple, guide, retouche instant, dessin, groupe imbriqué, export JSON, restauration IndexedDB réussis, aucune erreur JS. Qualité artistique et gestes physiques à évaluer ; Export WebM testé dans Chromium : 52 623 octets pour trois transitions courtes ; l’encodage MP4 annoncé par Chromium n’a pas donné de fichier, repli WebM réussi. Lecture du fichier et export sur smartphones restent à vérifier.
+
+## 2026-12-29 — Metamorpho•° V1.1 : l'encre vivante
+- 87 dessins originaux dont 16 nouvelles compositions du Cabinet poétique, ancienne collection conservée et enrichie de lavis.
+- Trois pigments (ocre, bleu minéral, terre cuite), dessin en couleur, encre sèche/humide/aquarelle, papier et grain discret. Épaisseur variable, bords organiques, pigments interpolés pendant les métamorphoses.
+- Sept effets procéduraux de transition, option globale. Pas de simulation hydrodynamique ni nouvelle dépendance.
+- Même moteur de marques pour SVG et Canvas, champs de peinture optionnels et anciens projets acceptés.
+- Tests Node : 47/47 ; build TypeScript/Vite réussi. Chromium 390×844 : choix des matières et effets, lecture, guide, retouche, dessin, groupes, JSON, sauvegarde IndexedDB. Rendu artistique et performances sur téléphone réel restent à évaluer.
+- Export vidéo : MediaRecorder seul n’a pas donné de média lors du test du nouveau rendu. Nouveau chemin déterministe WebM VP8 image par image ; fichier de 261 250 octets, 800×800, 24 i/s, 0,75 s vérifié par ffprobe et décodé par ffmpeg. MP4 reste conditionnel et non validé, même chose pour les longues vidéos et les téléphones.

@@ -11,7 +11,10 @@ Un projet contient des dessins clés ordonnés, une bibliothèque personnelle et
 6. Retoucher un instant : insertion de la géométrie interpolée en tant que Morpho autonome, préservation de la durée totale, recalcul des deux transitions. Le stop-motion est un échantillonnage temporel (8 images/s), pas un stockage de milliers d'images.
 
 ## Interaction
-Bibliothèque par catégorie/recherche, 71 figures au trait originales. Dessiner au doigt, raccord des extrémités proches, lissage RDP, gomme géométrique, déformation à influence locale, transformations et assemblage. Double-tap ou Entrer sur un groupe ; retour par niveau. Sauvegarder dans Mes Morpho. Une carte = un dessin statique ; les flèches ouvrent l'édition de la transition.
+Bibliothèque par catégorie/recherche, 87 figures au trait originales (dont 16 dans le Cabinet poétique). Dessiner au doigt, raccord des extrémités proches, lissage RDP, gomme géométrique, déformation à influence locale, transformations et assemblage. Double-tap ou Entrer sur un groupe ; retour par niveau. Sauvegarder dans Mes Morpho. Une carte = un dessin statique ; les flèches ouvrent l'édition de la transition.
  
 ## Export et tests
-JSON natif, SVG statique, vidéo sans audio via capture canvas et MediaRecorder (MP4 si disponible, sinon WebM). Export vidéo temps réel ≤ 60 s. PWA hors ligne après chargement, base IndexedDB indépendante. Tests Node, test UI mobile Chromium avec gestes souris. Les tests ne constituent pas une validation clinique.
+JSON natif, SVG statique, vidéo sans audio via encodage local du Canvas en WebP/VP8 et assemblage WebM à 24 i/s ; repli sur MediaRecorder MP4/WebM. Export ≤ 60 s. PWA hors ligne après chargement, base IndexedDB indépendante. Tests Node, test UI mobile Chromium avec gestes souris. Les tests ne constituent pas une validation clinique.
+
+## Matières et pigments — V1.1
+Chaque tracé peut porter trois coefficients de pigment, une intensité de lavis et une épaisseur de plume. Ces données facultatives préservent les anciens projets V1. La géométrie centrale reste éditable. Le moteur interpole les pigments et l'épaisseur des traits appariés. Trois matières (encre sèche, humide, aquarelle) ; sept effets de transition prédéfinis, choisis globalement. Les effets sont procéduraux : rubans d'épaisseur variable, courbes cubiques, lavis superposés, granulation et champs de déplacement contrôlés par la progression. Ce n'est pas une simulation de fluide. Un seul générateur de marques alimente le SVG et le Canvas vidéo ; tous les calculs sont locaux et déterministes.

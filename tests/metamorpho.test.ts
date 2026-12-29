@@ -7,7 +7,7 @@ const flower=LIBRARY.find(e=>e.name==='Fleur')!.node;
 const bird=LIBRARY.find(e=>e.name==='Oiseau')!.node;
 const pair=():Project=>({...empty(),frames:[frame('A',[{...cloneNode(flower),x:400,y:250}]),frame('B',[{...cloneNode(bird),x:400,y:250}])]});
 test('all original library entries have finite center-lines and unique IDs',()=>{
- assert.equal(LIBRARY.length,71);assert.equal(new Set(LIBRARY.map(e=>e.id)).size,LIBRARY.length);
+ assert.equal(LIBRARY.length,87);assert.equal(new Set(LIBRARY.map(e=>e.id)).size,LIBRARY.length);
  for(const e of LIBRARY){const s=flatten(e.node);assert.ok(s.length);assert.ok(s.every(a=>a.points.length>=2&&a.points.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y))));assert.doesNotThrow(()=>validate({...empty(),library:[e.node]}));}
 });
 test('minimum cost assignment avoids greedy conflict',()=>assert.deepEqual(assignment([[1,2],[1,100]]),[1,0]));

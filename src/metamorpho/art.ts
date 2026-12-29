@@ -1,0 +1,58 @@
+import {clamp,resample,length,pigmentOf,washOf,type Point,type Stroke,type ArtStyle,type Effect,type Pigment} from './engine.ts';
+export const INK='#302a26';
+export const PIGMENTS=['#c89b48','#527c8e','#b96555'] as const;
+export const STYLES:Record<ArtStyle,string>={dry:'Encre sèche',wet:'Encre humide',watercolor:'Aquarelle'};
+export const EFFECTS:Record<Effect,string>={liquid:'Encre liquide',diffusion:'Capillarité',washout:'Délavé',confluence:'Confluence',bloom:'Efflorescence',filament:'Filament',breath:'Respiration'};
+export type Mark={d:string;fill:string;opacity:number;stroke?:string;width?:number;kind:'wash'|'grain'|'ink'};
+export type ArtOptions={style:ArtStyle;effect?:Effect;progress?:number;time?:number;live?:boolean;width?:number;detail?:boolean};
+const TAU=Math.PI*2;
+const smooth=(t:number)=>t*t*(3-2*t);
+const f=(n:number)=>n.toFixed(2);
+const xy=(p:Point)=>f(p.x)+' '+f(p.y);
+const noise=(t:number)=>Math.sin(t*1.73)*.55+Math.sin(t*3.23+.6)*.3+Math.sin(t*.61+1.9)*.15;
+const lerp=(a:number,b:number,t:number)=>a+(b-a)*t;
+export function pigmentColor(v:Pigment):string{
+ const colors=[[200,155,72],[82,124,142],[185,101,85]],sum=v.reduce((s,n)=>s+n,0)||1;
+ return '#'+[0,1,2].map(i=>Math.round(clamp(colors.reduce((s,c,k)=>s+c[i]*v[k]/sum,0),0,255)).toString(16).padStart(2,'0')).join('');
+}
+// Cubic splines with bounded controls; preserve centre-lines as the editable source.
+export function smoothPath(pts:Point[],closed=false):string{
+ if(!pts.length)return'';if(pts.length<3)return 'M'+xy(pts[0])+(pts.length===2?'L'+xy(pts[1]):'')+(closed?'Z':'');
+ let d='M'+xy(pts[0]);const n=pts.length;
+ for(let i=0;i<(closed?n:n-1);i++){const a=pts[i],b=pts[(i+1)%n],prev=pts[closed?(i+n-1)%n:Math.max(0,i-1)],next=pts[closed?(i+2)%n:Math.min(n-1,i+2)],span=Math.hypot(b.x-a.x,b.y-a.y),limit=(x:number,y:number)=>{const mag=Math.hypot(x,y),fac=mag?Math.min(.18,span*.28/mag):0;return{x:x*fac,y:y*fac}},u=limit(b.x-prev.x,b.y-prev.y),v=limit(next.x-a.x,next.y-a.y);d+='C'+xy({x:a.x+u.x,y:a.y+u.y})+' '+xy({x:b.x-v.x,y:b.y-v.y})+' '+xy(b)}
+ return d+(closed?'Z':'');
+}
+function ribbon(pts:Point[],closed:boolean,width:number,phase:number,soft=false){const n=pts.length,left:Point[]=[],right:Point[]=[];for(let i=0;i<n;i++){const p=pts[i],a=pts[closed?(i+n-1)%n:Math.max(0,i-1)],b=pts[closed?(i+1)%n:Math.min(n-1,i+1)],dx=b.x-a.x,dy=b.y-a.y,norm=Math.hypot(dx,dy)||1,t=i/Math.max(1,n-1),taper=closed?1:.27+.73*Math.pow(Math.sin(Math.PI*t),.36),w=width*.5*taper*(1+noise(t*9+phase)*(soft?.42:.32));left.push({x:p.x-dy/norm*w,y:p.y+dx/norm*w});right.push({x:p.x+dy/norm*w,y:p.y-dx/norm*w})}
+ if(closed)return smoothPath(left,true)+smoothPath(right.reverse(),true);
+ return smoothPath([...left,...right.reverse()],true);
+}
+function expanded(pts:Point[],scale:number,rough:number,phase:number){let cx=0,cy=0;for(const p of pts){cx+=p.x;cy+=p.y}cx/=pts.length;cy/=pts.length;return pts.map((p,i)=>{const n=noise(i*.31+phase)*rough;return{x:cx+(p.x-cx)*(scale+n),y:cy+(p.y-cy)*(scale+noise(i*.31+phase+2)*rough)}})}
+const hash=(n:number)=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+export function artMarks(strokes:Stroke[],o:ArtOptions):Mark[]{
+ const wash:Mark[]=[],ink:Mark[]=[];const u=clamp(o.progress??0,0,1),mid=Math.sin(Math.PI*u),effect=o.effect??'liquid',tick=o.live?o.time??0:0,style=o.style??'watercolor',base=o.width??4.8,detail=o.detail!==false;
+ for(let k=0;k<strokes.length;k++){const s=strokes[k];if(s.points.length<2)continue;const opacity=s.opacity??1,closed=!!s.closed,len=length(s);if(opacity<.003||len<.2)continue;
+ const n=clamp(Math.ceil(len/(detail?8:15)),8,100),src=resample(s,n),phase=s.points[0].x*.007+s.points[0].y*.011;
+ const pressure=(s.weight??1)*base,water=style==='dry'?0:washOf(s),isWet=style!=='dry',motion=o.live?mid:0,flow=(effect==='liquid'?4:effect==='confluence'?7:effect==='filament'?2:1.6)*motion*(isWet?1:.3);
+ let pts=src.map((p,i)=>{const t=i/(closed?n:n-1),envelope=closed?1:Math.sin(Math.PI*t),ex=flow*envelope*noise(t*11+phase+tick*1.8),ey=flow*envelope*noise(t*10+phase+tick*1.8+3);return {x:p.x+ex,y:p.y+ey}});
+ if(effect==='confluence'&&motion){const center=pts[Math.floor(pts.length/2)];pts=pts.map(p=>({x:lerp(p.x,center.x,motion*.075),y:lerp(p.y,center.y,motion*.075)}))}
+ let alpha=opacity*(effect==='washout'?1-.65*motion:1),spread=1+(effect==='diffusion'?.65:effect==='bloom'?1:effect==='washout'?.4:.18)*motion;
+ const pulse=effect==='breath'&&o.live?1+.24*Math.sin(tick*2.7)*mid:1, color=pigmentColor(pigmentOf(s)),inkColor=(s.wash??0)>.8?color:INK,rich=style==='watercolor'?1:.45;
+ if(water>0){const strength=water*opacity*rich,wide=Math.min(pressure*11,Math.max(pressure*3,len*.11))*spread*(.55+water);
+  if(closed&&len>45){const edge=expanded(pts,1.025+(spread-1)*.045,.022,phase);wash.push({d:smoothPath(edge,true),fill:color,opacity:strength*.33,kind:'wash'});
+   wash.push({d:smoothPath(expanded(pts,.955+(spread-1)*.027,.032,phase+3),true),fill:color,opacity:strength*.26,kind:'wash'});
+   if(detail){const pool=expanded(pts,.66,.085,phase+8),c=pts[Math.floor(pts.length*.27)],mean=pts.reduce((a,p)=>({x:a.x+p.x/pts.length,y:a.y+p.y/pts.length}),{x:0,y:0});wash.push({d:smoothPath(pool.map(p=>({x:p.x+(c.x-mean.x)*.18,y:p.y+(c.y-mean.y)*.18})),true),fill:color,opacity:strength*.17,kind:'wash'});}
+   if(detail)wash.push({d:smoothPath(edge,true),fill:'none',stroke:color,width:Math.max(.7,pressure*.45),opacity:strength*.25,kind:'wash'});
+  }else if(len>18){wash.push({d:ribbon(pts,false,wide,phase,true),fill:color,opacity:strength*.26,kind:'wash'});if(detail)wash.push({d:ribbon(pts,false,wide*.61,phase+4,true),fill:color,opacity:strength*.30,kind:'wash'})}
+  if(detail&&strength>.18){let d='';const count=Math.min(19,Math.ceil(len/24));for(let i=0;i<count;i++){const j=Math.min(pts.length-1,Math.floor(hash(i+phase*13)*pts.length)),p=pts[j],angle=hash(i+phase*7)*TAU,r=(.7+hash(i+17+phase)*1.5)*Math.max(1,pressure*.31),off=(hash(i+31+phase)-.5)*wide*.7,x=p.x+Math.cos(angle)*off,y=p.y+Math.sin(angle)*off;d+='M'+f(x-r)+' '+f(y)+'a'+f(r)+' '+f(r*.7)+' 0 1 0 '+f(r*2)+' 0a'+f(r)+' '+f(r*.7)+' 0 1 0 '+f(-r*2)+' 0Z'}wash.push({d,fill:color,opacity:strength*.28,kind:'grain'})}
+ }
+ if(style==='wet'&&detail){ink.push({d:ribbon(pts,closed,pressure*(2.5+.7*motion),phase,true),fill:INK,opacity:alpha*.10,kind:'wash'})}
+ const reveal=effect==='filament'&&o.live?1-.48*mid:1,drawn=reveal<1?pts.slice(0,Math.max(3,Math.floor(pts.length*reveal))):pts,loop=closed&&reveal===1;
+ if(s.wash===1)alpha*=.57;
+ if(!detail)ink.push({d:smoothPath(drawn,loop),fill:'none',stroke:inkColor,width:pressure*pulse,opacity:alpha,kind:'ink'});
+ else {const wobble=style==='dry'?.3:1.1;const varying=drawn.map((p,i)=>({x:p.x+noise(i*.19+phase)*wobble,y:p.y+noise(i*.19+phase+2)*wobble}));ink.push({d:ribbon(varying,loop,pressure*pulse,phase,false),fill:inkColor,opacity:alpha*.93,kind:'ink'});}
+ }
+ return [...wash,...ink];
+}
+export function paperGrain(w=800,h=800){let d='';for(let i=0;i<480;i++){const x=hash(i+4)*w,y=hash(i+991)*h,r=.4+hash(i+81)*1.1;d+='M'+f(x)+' '+f(y)+'h'+f(r)}return d}
+export function svgMark(m:Mark){return '<path d="'+m.d+'" fill="'+m.fill+'" fill-rule="evenodd" opacity="'+m.opacity.toFixed(3)+'"'+(m.stroke?' stroke="'+m.stroke+'" stroke-width="'+(m.width??1)+'" stroke-linecap="round" stroke-linejoin="round"':'')+'/>'}
+export function paintMarks(ctx:CanvasRenderingContext2D,marks:Mark[]){ctx.lineJoin='round';ctx.lineCap='round';for(const m of marks){const path=new Path2D(m.d);ctx.globalAlpha=m.opacity;if(m.fill!=='none'){ctx.fillStyle=m.fill;ctx.fill(path,'evenodd')}if(m.stroke){ctx.strokeStyle=m.stroke;ctx.lineWidth=m.width??1;ctx.stroke(path)}}ctx.globalAlpha=1}
