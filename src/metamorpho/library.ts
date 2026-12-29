@@ -1,3 +1,4 @@
+import {oreo} from './oreo-data.ts';
 import {quickdraw} from './quickdraw-data.ts';
 import {naturalMotion} from './cinema.ts';
 import {centered,type Node,type Point,type Stroke,type Pigment} from './engine.ts';
@@ -242,3 +243,6 @@ export const SHADO_CATEGORIES=['Tout',...new Set(SHADO_LIBRARY.map(e=>e.category
 
 export const QUICKDRAW_LIBRARY=quickdraw.map(e=>{const strokes:Stroke[]=e.drawing.map(s=>({points:s[0].map((x,i)=>({x,y:s[1][i]})),closed:false}));const n=centered(e.name,strokes);return {id:e.id,name:e.name,category:e.category,node:{...n,id:e.id,x:0,y:0,scale:1.8,motion:naturalMotion(e.name,e.category)}}});
 export const QUICKDRAW_CATEGORIES=['Tout',...new Set(QUICKDRAW_LIBRARY.map(e=>e.category))];
+
+export const OREO_LIBRARY=oreo.map(e=>{const strokes=e.paths.flatMap(p=>sketch(p)).map(s=>({...s,points:s.points.map(p=>({x:p.x*5,y:p.y*5}))}));const n=centered(e.name,strokes);return {id:e.id,name:e.name,category:e.category,node:{...n,id:e.id,x:0,y:0,scale:1.8,motion:naturalMotion(e.name,e.category)}}}).filter(e=>e.node.strokes.length>0);
+export const OREO_CATEGORIES=['Tout',...new Set(OREO_LIBRARY.map(e=>e.category))];
