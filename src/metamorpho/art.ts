@@ -2,7 +2,7 @@ import {clamp,resample,length,bounds,pigmentOf,washOf,type Point,type Stroke,typ
 export const INK='#252724';
 export const PIGMENTS=['#C5C2BA','#92918C','#555653'] as const;
 export const STYLES:Record<ArtStyle,string>={dry:'Ombre',wet:'Osmose',watercolor:'Brume'};
-export const EFFECTS:Record<Effect,string>={liquid:'Morphose',diffusion:'Osmose',washout:'Émergence',confluence:'Confluence',bloom:'Éclosion',filament:'Constellation',breath:'Respiration'};
+export const EFFECTS:Record<Effect,string>={liquid:'Morphose',diffusion:'Osmose',washout:'Émergence',confluence:'Confluence',bloom:'Éclosion',filament:'Constellation',breath:'Respiration',inversion:'Figure-fond',cutout:'Évidement'};
 export type Mark={clip?:string;d:string;fill:string;opacity:number;stroke?:string;width?:number;kind:'wash'|'grain'|'ink'};
 export type ArtOptions={style:ArtStyle;effect?:Effect;progress?:number;time?:number;live?:boolean;width?:number;detail?:boolean;energy?:number};
 const TAU=Math.PI*2;
@@ -28,6 +28,33 @@ function ribbon(pts:Point[],closed:boolean,width:number,phase:number,soft=false)
 }
 function expanded(pts:Point[],scale:number,rough:number,phase:number){let cx=0,cy=0;for(const p of pts){cx+=p.x;cy+=p.y}cx/=pts.length;cy/=pts.length;return pts.map((p,i)=>{const n=noise(i*.31+phase)*rough;return{x:cx+(p.x-cx)*(scale+n),y:cy+(p.y-cy)*(scale+noise(i*.31+phase+2)*rough)}})}
 const hash=(n:number)=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+
+/** Signed Euclidean distance to polygon, negative inside. */
+export function signedDistance(p:Point,poly:Point[]):number{
+ let inside=false,d=Infinity;
+ for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+ const a=poly[j],b=poly[i],dx=b.x-a.x,dy=b.y-a.y,t=clamp(((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy||1),0,1);
+ d=Math.min(d,Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy));
+ if((a.y>p.y)!==(b.y>p.y)&&p.x<(b.x-a.x)*(p.y-a.y)/(b.y-a.y)+a.x)inside=!inside;
+ }return inside?-d:d;
+}
+export function smoothUnion(a:number,b:number,k:number){if(k<=0)return Math.min(a,b);const h=clamp(.5+.5*(b-a)/k,0,1);return b+(a-b)*h-k*h*(1-h)}
+/** Bounded raster SDF, extracted as interpolated marching-triangle polygons. */
+export function gestaltField(strokes:Stroke[],radius:number,cut=false):string{
+ const polys=strokes.filter(s=>s.closed&&s.points.length>2&&(s.opacity??1)>.05).slice(0,32).map(s=>({p:resample(s,32),alpha:s.opacity??1}));
+ if(!polys.length)return '';
+ const b=bounds(strokes.filter(s=>s.closed)),pad=radius+8,x0=b.x-pad,y0=b.y-pad,w=b.w+2*pad,h=b.h+2*pad,step=Math.max(2,Math.max(w,h)/72),nx=Math.ceil(w/step),ny=Math.ceil(h/step);
+ const values=new Float32Array((nx+1)*(ny+1));
+ for(let y=0;y<=ny;y++)for(let x=0;x<=nx;x++){
+ const p={x:x0+x*step,y:y0+y*step};let d=1e9;
+ for(let i=0;i<polys.length;i++){const q=polys[i],v=signedDistance(p,q.p)+(1-q.alpha)*radius;d=cut&&i>0?Math.max(d,-v):smoothUnion(d,v,radius);}
+ values[y*(nx+1)+x]=d;
+ }
+ let path='';const triangle=(p:Point[],v:number[])=>{const out:Point[]=[];for(let i=0;i<3;i++){const j=(i+1)%3;if(v[i]<=0)out.push(p[i]);if((v[i]<=0)!==(v[j]<=0)){const t=v[i]/(v[i]-v[j]);out.push({x:lerp(p[i].x,p[j].x,t),y:lerp(p[i].y,p[j].y,t)})}}if(out.length>=3)path+='M'+out.map(xy).join('L')+'Z'};
+ for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){const i=y*(nx+1)+x,j=i+nx+1,a={x:x0+x*step,y:y0+y*step},b={x:a.x+step,y:a.y},c={x:b.x,y:a.y+step},d={x:a.x,y:c.y};triangle([a,b,c],[values[i],values[i+1],values[j+1]]);triangle([a,c,d],[values[i],values[j+1],values[j]])}
+ return path;
+}
+
 export function artMarks(strokes:Stroke[],o:ArtOptions):Mark[]{
  const wash:Mark[]=[],ink:Mark[]=[];const u=clamp(o.progress??0,0,1),mid=Math.sin(Math.PI*u),effect=o.effect??'liquid',tick=o.live?o.time??0:0,style=o.style??'watercolor',base=(o.width??4.8)*(1+(o.energy??0)*.20),detail=o.detail!==false;
  for(let k=0;k<strokes.length;k++){const s=strokes[k];if(s.points.length<2)continue;const opacity=s.opacity??1,closed=!!s.closed,len=length(s);if(opacity<.003||len<.2)continue;
@@ -64,6 +91,9 @@ export function artMarks(strokes:Stroke[],o:ArtOptions):Mark[]{
  if(!detail)ink.push({d:smoothPath(drawn,loop),fill:'none',stroke:inkColor,width:pressure*pulse,opacity:alpha,kind:'ink'});
  else {const wobble=style==='dry'?.3:1.1;const varying=drawn.map((p,i)=>({x:p.x+noise(i*.19+phase)*wobble,y:p.y+noise(i*.19+phase+2)*wobble}));ink.push({d:ribbon(varying,loop,pressure*pulse,phase,false),fill:inkColor,opacity:alpha*.93,kind:'ink'});}
  }
+ if(effect==='confluence'&&mid>.02&&detail){const d=gestaltField(strokes,mid*(12+18*(o.energy??0)));if(d)return [...wash,...ink.map(m=>({...m,opacity:m.opacity*(1-mid)})),{d,fill:INK,opacity:mid,kind:'ink'}];}
+ if(effect==='inversion'&&mid>.001){const closed=strokes.filter(s=>s.closed&&(s.opacity??1)>.1);if(closed.length){const b=bounds(closed),pad=Math.max(b.w,b.h)*.22+20,d='M'+xy({x:b.x-pad,y:b.y-pad})+'h'+f(b.w+2*pad)+'v'+f(b.h+2*pad)+'h-'+f(b.w+2*pad)+'Z'+closed.map(s=>smoothPath(s.points,true)).join('');return [...wash,...ink.map(m=>({...m,opacity:m.opacity*(1-mid)})),{d,fill:INK,opacity:mid,kind:'ink'}];}}
+ if(effect==='cutout'&&mid>.001){const d=gestaltField(strokes,0,true);if(d)return [...wash,...ink.map(m=>({...m,opacity:m.opacity*(1-mid)})),{d,fill:INK,opacity:mid,kind:'ink'}];}
  return [...wash,...ink];
 }
 export function paperGrain(w=800,h=800){let d='';for(let i=0;i<480;i++){const x=hash(i+4)*w,y=hash(i+991)*h,r=.4+hash(i+81)*1.1;d+='M'+f(x)+' '+f(y)+'h'+f(r)}return d}
