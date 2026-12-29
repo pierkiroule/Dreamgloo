@@ -1,5 +1,5 @@
 import {clamp,resample,length,bounds,pigmentOf,washOf,type Point,type Stroke,type ArtStyle,type Effect,type Pigment} from './engine.ts';
-export const INK='#252724';
+export const INK='#000000';
 export const PIGMENTS=['#C5C2BA','#92918C','#555653'] as const;
 export const STYLES:Record<ArtStyle,string>={dry:'Ombre',wet:'Osmose',watercolor:'Brume'};
 export const EFFECTS:Record<Effect,string>={liquid:'Morphose',diffusion:'Osmose',washout:'Émergence',confluence:'Confluence',bloom:'Éclosion',filament:'Constellation',breath:'Respiration',inversion:'Figure-fond',cutout:'Évidement'};
@@ -69,7 +69,7 @@ export function artMarks(strokes:Stroke[],o:ArtOptions):Mark[]{
  if(mid>.001&&detail&&style!=='dry'){wash.push({d:smoothPath(expanded(pts,1+mid*.045,.008,phase),true),fill:INK,opacity:opacity*mid*.19,kind:'wash'});wash.push({d:smoothPath(expanded(pts,1+mid*.12,.015,phase+2),true),fill:INK,opacity:opacity*mid*.065,kind:'wash'});}
  const emergence=effect==='washout'?1-.8*mid:1;
  if(effect==='filament'&&mid>.001){const count=Math.min(48,pts.length);for(let j=0;j<count;j++){const q=pts[Math.floor(j*pts.length/count)],a=hash(j+k*53)*TAU,r=1.2+hash(j+71)*2.5,dist=mid*(12+hash(j+19)*50),x=q.x+Math.cos(a)*dist,y=q.y+Math.sin(a)*dist;ink.push({d:'M'+f(x-r)+' '+f(y)+'a'+f(r)+' '+f(r)+' 0 1 0 '+f(r*2)+' 0a'+f(r)+' '+f(r)+' 0 1 0 '+f(-r*2)+' 0Z',fill:INK,opacity:mid*opacity*.75,kind:'grain'});}}
- ink.push({d:smoothPath(pts,true),fill:INK,opacity:shadowAlpha*emergence*(effect==='filament'?1-.75*mid:1),kind:'ink'});
+ ink.push({d:smoothPath(pts,true),fill:s.cutout?'#ffffff':INK,opacity:1,kind:'ink'});
  continue;
  }
  if(water>0){const strength=water*opacity*rich*(1+(o.energy??0)*.40),wide=Math.min(pressure*11,Math.max(pressure*3,len*.11))*spread*(.55+water);
@@ -94,7 +94,7 @@ export function artMarks(strokes:Stroke[],o:ArtOptions):Mark[]{
  if(effect==='confluence'&&mid>.02&&detail){const d=gestaltField(strokes,mid*(12+18*(o.energy??0)));if(d)return [...wash,...ink.map(m=>({...m,opacity:m.opacity*(1-mid)})),{d,fill:INK,opacity:mid,kind:'ink'}];}
  if(effect==='inversion'&&mid>.001){const closed=strokes.filter(s=>s.closed&&(s.opacity??1)>.1);if(closed.length){const b=bounds(closed),pad=Math.max(b.w,b.h)*.22+20,d='M'+xy({x:b.x-pad,y:b.y-pad})+'h'+f(b.w+2*pad)+'v'+f(b.h+2*pad)+'h-'+f(b.w+2*pad)+'Z'+closed.map(s=>smoothPath(s.points,true)).join('');return [...wash,...ink.map(m=>({...m,opacity:m.opacity*(1-mid)})),{d,fill:INK,opacity:mid,kind:'ink'}];}}
  if(effect==='cutout'&&mid>.001){const d=gestaltField(strokes,0,true);if(d)return [...wash,...ink.map(m=>({...m,opacity:m.opacity*(1-mid)})),{d,fill:INK,opacity:mid,kind:'ink'}];}
- return [...wash,...ink];
+ return ink.filter(m=>m.opacity>.003).map(m=>({...m,fill:m.fill==='none'?'none':m.fill==='#ffffff'?'#ffffff':INK,stroke:m.stroke?INK:undefined,opacity:1}));
 }
 export function paperGrain(w=800,h=800){let d='';for(let i=0;i<480;i++){const x=hash(i+4)*w,y=hash(i+991)*h,r=.4+hash(i+81)*1.1;d+='M'+f(x)+' '+f(y)+'h'+f(r)}return d}
 export function svgMark(m:Mark,i=0){const id='washclip-'+i+'-'+Math.abs(Math.round(m.d.split('').reduce((a,c)=>((a*31+c.charCodeAt(0))|0),0)));return (m.clip?'<defs><clipPath id="'+id+'"><path d="'+m.clip+'"/></clipPath></defs><g clip-path="url(#'+id+')">':'')+'<path d="'+m.d+'" fill="'+m.fill+'" fill-rule="evenodd" opacity="'+m.opacity.toFixed(3)+'"'+(m.stroke?' stroke="'+m.stroke+'" stroke-width="'+(m.width??1)+'" stroke-linecap="round" stroke-linejoin="round"':'')+'/>'+(m.clip?'</g>':'')}
